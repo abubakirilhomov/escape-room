@@ -40,28 +40,38 @@
 - [ ] Panel styling
 - [ ] Batafsil: `team/abdurahmon.md`
 
-### Jahongir — Feedback Panel va Game Ending (`feature/feedback-ending`)
-- [ ] Feedback panel (Log sarlavha + xabar matni)
-- [ ] Game ending overlay (hidden, markazda panel)
-- [ ] Restart button
-- [ ] Overlay test va `hidden` qaytarish
-- [ ] Batafsil: `team/jahongir.md`
+### Jahongir — Feedback Panel va Game Ending (`feature/feedback-ending`) ✅ TAYYOR
+- [x] Feedback panel (Log sarlavha + xabar matni)
+- [x] Game ending overlay (hidden, markazda panel)
+- [x] Restart button
+- [x] Overlay test va `hidden` qaytarish
+- Batafsil: `team/jahongir.md`
 
-### Anisaxon — Start Screen (`feature/start-screen`)
-- [ ] O'yin nomi (Escape Room + Secret Laboratory)
-- [ ] Hikoya matni (qorong'i panelda)
-- [ ] "O'yinni boshlash" tugmasi (moviy, katta)
-- [ ] Responsive dizayn (telefon va kompyuter uchun)
-- [ ] Batafsil: `team/anisaxon.md`
+### Anisaxon — Start Screen (`feature/start-screen`) 🔄 TUZATISH KERAK
+- [x] O'yin nomi (Escape Room + Secret Laboratory)
+- [x] Hikoya matni (qorong'i panelda)
+- [x] "O'yinni boshlash" tugmasi (moviy, katta)
+- [x] Responsive dizayn (telefon va kompyuter uchun)
+- [ ] **Fix:** Tugmadagi `onmouseover`/`onmouseout` ni olib tashlab Tailwind `hover:` ishlatish
+- [ ] **Fix:** Matn va ranglardagi inline `style="..."` larni Tailwind class lariga o'tkazish
+- [ ] **Fix:** `tasks.md` da dublikat bo'lim qo'shmaslik
+- Batafsil: `team/anisaxon.md`
 
 ---
 
 ## Stage 2 — Player and room data
 
-- [ ] `gameState` object yaratish
-- [ ] 4 ta xonani array da aniqlash
-- [ ] Item larni array da aniqlash
-- [ ] Joriy xona nomi va tavsifini data dan ko'rsatish
+### Jahongir — Game State va Feedback Logic (`feature/game-state`)
+- [ ] `GAME_CONFIG` va `createInitialState()` yaratish (`src/main.js`)
+- [ ] `gameState` obyektini sozlash (`player`, `currentRoomId`, `timeLeft`, `status`, `progress`)
+- [ ] `renderFeedback(message)` funksiyasini yozish
+- [ ] `initializeGame()` bilan test qilish
+- [ ] Batafsil: `team/jahongir.md`
+
+### Keyingi vazifalar (Stage 1 tugagach taqsimlanadi)
+- [ ] 4 ta xonani array da aniqlash (`rooms`)
+- [ ] Item larni array da aniqlash (`items`)
+- [ ] Joriy xona nomi va tavsifini data dan ko'rsatish (`renderRoom`)
 
 ## Stage 3 — Inventory
 
