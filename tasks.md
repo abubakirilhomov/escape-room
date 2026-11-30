@@ -54,10 +54,10 @@
 ## Stage 2 — Player and room data
 
 ### Jahongir — Game State va Feedback Logic (`feature/game-state`)
-- [ ] `GAME_CONFIG` va `createInitialState()` yaratish (`src/main.js`)
-- [ ] `gameState` obyektini sozlash (`player`, `currentRoomId`, `timeLeft`, `status`, `progress`)
-- [ ] `renderFeedback(message)` funksiyasini yozish
-- [ ] `initializeGame()` bilan test qilish
+- [x] `GAME_CONFIG` va `createInitialState()` yaratish (`src/main.js`)
+- [x] `gameState` obyektini sozlash (`player`, `currentRoomId`, `timeLeft`, `status`, `progress`)
+- [x] `renderFeedback(message)` funksiyasini yozish
+- [x] `initializeGame()` bilan test qilish
 - [ ] Batafsil: `team/jahongir.md`
 
 ### Keyingi vazifalar (Stage 1 tugagach taqsimlanadi)
