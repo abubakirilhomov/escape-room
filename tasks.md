@@ -67,9 +67,9 @@
 - [ ] Batafsil: `team/jahongir.md`
 
 ### Anisaxon — Start Screen JS Logic (`feature/start-logic`)
-- [ ] `startGame()` funksiyasini yozish (`#start-screen` ga `hidden` qo'shish) (`src/main.js`)
-- [ ] `#start-button` ga `click` event listener ulash
-- [ ] `renderFeedback("O'yin boshlandi! Xonani tekshiring.")` chaqirish
+- [x] `startGame()` funksiyasini yozish (`#start-screen` ga `hidden` qo'shish) (`src/main.js`)
+- [x] `#start-button` ga `click` event listener ulash
+- [x] `renderFeedback("O'yin boshlandi! Xonani tekshiring.")` chaqirish
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Keyingi vazifalar (Stage 1 tugagach taqsimlanadi)

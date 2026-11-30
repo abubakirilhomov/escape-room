@@ -49,3 +49,18 @@ function initializeGame() {
 }
 
 initializeGame();
+
+function startGame() {
+  const startScreen = document.querySelector("#start-screen");
+  if (!startScreen) {
+    return;
+  }
+
+  startScreen.classList.add("hidden");
+  renderFeedback("O'yin boshlandi! Xonani tekshiring.");
+}
+
+const startButton = document.querySelector("#start-button");
+if (startButton) {
+  startButton.addEventListener("click", startGame);
+}
