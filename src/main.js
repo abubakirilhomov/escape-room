@@ -168,6 +168,179 @@ function collectItem(itemId) {
   renderFeedback("✅ " + item.name + " olindi!");
 }
 
+function canEnterRoom(targetRoomId) {
+  const currentRoom = getCurrentRoom();
+  if (!currentRoom) {
+    return false;
+  }
+
+  const exit = currentRoom.exits.find(function (currentExit) {
+    return currentExit.targetRoomId === targetRoomId;
+  });
+  if (!exit) {
+    return false;
+  }
+
+  if (!exit.requirement) {
+    return true;
+  }
+
+  if (exit.requirement.type === "item") {
+    return hasItem(exit.requirement.itemId);
+  }
+
+  if (exit.requirement.type === "puzzle") {
+    return gameState.progress[exit.requirement.flag] === true;
+  }
+
+  return false;
+}
+
+function moveToRoom(targetRoomId) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  const currentRoom = getCurrentRoom();
+  if (!currentRoom) {
+    renderFeedback("Joriy xona topilmadi.");
+    return;
+  }
+
+  const targetRoom = getRoomById(targetRoomId);
+  if (!targetRoom) {
+    renderFeedback("Tanlangan xona topilmadi.");
+    return;
+  }
+
+  const exit = currentRoom.exits.find(function (currentExit) {
+    return currentExit.targetRoomId === targetRoomId;
+  });
+  if (!exit) {
+    renderFeedback("Bu xonadan tanlangan yo'nalishga o'tib bo'lmaydi.");
+    return;
+  }
+
+  if (!canEnterRoom(targetRoomId)) {
+    if (exit.requirement && exit.requirement.type === "item") {
+      const neededItem = getItemById(exit.requirement.itemId);
+      const itemName = neededItem ? neededItem.name : exit.requirement.itemId;
+      renderFeedback("🔒 Eshik qulflangan! Kerakli buyum: " + itemName);
+      return;
+    }
+
+    if (exit.requirement && exit.requirement.type === "puzzle") {
+      if (exit.requirement.flag === "researchTerminalUnlocked") {
+        renderFeedback("🔒 Avval Research Terminal jumboqini yeching.");
+      } else if (exit.requirement.flag === "securityDisabled") {
+        renderFeedback("🔒 Avval Security Room dagi xavfsizlik tizimini o'chiring.");
+      } else {
+        renderFeedback("🔒 Avval kerakli jumboqni yeching.");
+      }
+      return;
+    }
+
+    renderFeedback("🔒 Eshik talabi bajarilmadi.");
+    return;
+  }
+
+  gameState.currentRoomId = targetRoomId;
+  renderRoom();
+  renderFeedback("🚪 Siz " + targetRoom.name + " xonasiga kirdingiz.");
+}
+
+function activateExit() {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  if (gameState.currentRoomId !== "emergency_exit") {
+    renderFeedback("Avval Emergency Exit xonasiga o'ting.");
+    return;
+  }
+
+  if (!gameState.progress.securityDisabled) {
+    renderFeedback("🔒 Avval Security Room dagi tizimni o'chiring!");
+    return;
+  }
+
+  endGame("won");
+}
+
+function createActionButton(label, onClickHandler) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "bg-gradient-to-r from-cyan-700 to-cyan-800 hover:from-cyan-600 hover:to-cyan-700 border border-cyan-200/20 text-white font-semibold py-3 px-5 rounded-xl shadow-lg shadow-cyan-950/40 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300";
+  button.textContent = label;
+  button.addEventListener("click", onClickHandler);
+  return button;
+}
+
+function renderRoom() {
+  const room = getCurrentRoom();
+  if (!room) {
+    renderFeedback("Joriy xona topilmadi.");
+    return;
+  }
+
+  const roomPanelElement = document.querySelector("#room-panel");
+  const titleElement = document.querySelector("#room-title");
+  const descriptionElement = document.querySelector("#room-description");
+  const actionsElement = document.querySelector("#room-actions");
+
+  if (!roomPanelElement || !titleElement || !descriptionElement || !actionsElement) {
+    console.error("Xona paneli uchun kerakli HTML elementlari topilmadi.");
+    return;
+  }
+
+  roomPanelElement.classList.remove("bg-gray-900", "rounded-lg", "border-gray-700");
+  roomPanelElement.classList.add("rounded-2xl", "border-cyan-200/20", "bg-slate-900/70", "shadow-2xl", "shadow-cyan-950/50", "backdrop-blur-md");
+  titleElement.classList.remove("text-lg", "text-cyan-300", "mb-2");
+  titleElement.classList.add("text-2xl", "text-cyan-100", "mb-3");
+  descriptionElement.classList.remove("text-gray-300", "mb-4");
+  descriptionElement.classList.add("text-slate-200", "leading-7", "mb-6");
+  actionsElement.classList.remove("gap-2");
+  actionsElement.classList.add("gap-3");
+
+  titleElement.textContent = room.name;
+  descriptionElement.textContent = room.description;
+  actionsElement.textContent = "";
+
+  room.itemIds.forEach(function (itemId) {
+    if (!hasItem(itemId)) {
+      const item = getItemById(itemId);
+      if (!item) {
+        console.error("Buyum ma'lumoti topilmadi:", itemId);
+        return;
+      }
+
+      const collectButton = createActionButton("🔍 " + item.name + " ni olish", function () {
+        collectItem(itemId);
+        renderRoom();
+      });
+      actionsElement.appendChild(collectButton);
+    }
+  });
+
+  room.exits.forEach(function (exit) {
+    const targetRoom = getRoomById(exit.targetRoomId);
+    if (!targetRoom) {
+      console.error("Chiqish uchun xona topilmadi:", exit.targetRoomId);
+      return;
+    }
+
+    const moveButton = createActionButton("🚪 " + targetRoom.name + " ga o'tish", function () {
+      moveToRoom(exit.targetRoomId);
+    });
+    actionsElement.appendChild(moveButton);
+  });
+
+  if (room.id === "emergency_exit") {
+    const exitButton = createActionButton("🏁 Laboratoriyadan chiqish", activateExit);
+    actionsElement.appendChild(exitButton);
+  }
+}
+
 // O'yinni bir marta tugatadi va yakuniy oynani ko'rsatadi
 function endGame(resultStatus) {
   if (gameState.status !== "playing") {
@@ -206,6 +379,7 @@ function restartGame() {
 // O'yinni boshlang'ich holatda ishga tushiradi
 function initializeGame() {
   gameState = createInitialState();
+  renderRoom();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   console.log("O'yin holati:", gameState);
 }
