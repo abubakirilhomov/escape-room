@@ -139,7 +139,7 @@ function getItemById(itemId) {
 function renderFeedback(message) {
   const feedbackElement = document.querySelector("#feedback-text");
   if (!feedbackElement) {
-    return;
+    throw new Error("Feedback panel uchun kerakli HTML elementi topilmadi.");
   }
   feedbackElement.textContent = message;
 }
@@ -156,6 +156,13 @@ function collectItem(itemId) {
 
   const item = getItemById(itemId);
   if (!item) {
+    renderFeedback("Bu buyum topilmadi.");
+    return;
+  }
+
+  const currentRoom = getCurrentRoom();
+  if (!currentRoom || !currentRoom.itemIds.includes(itemId)) {
+    renderFeedback("Bu buyum hozirgi xonada mavjud emas.");
     return;
   }
 
@@ -170,18 +177,20 @@ function collectItem(itemId) {
 
 // O'yinni bir marta tugatadi va yakuniy oynani ko'rsatadi
 function endGame(resultStatus) {
+  if (resultStatus !== "won" && resultStatus !== "lost") {
+    throw new Error("O'yin natijasi 'won' yoki 'lost' bo'lishi kerak.");
+  }
+
   if (gameState.status !== "playing") {
     return;
   }
-
-  gameState.status = resultStatus;
 
   const endingSection = document.querySelector("#game-ending");
   const endingTitle = document.querySelector("#ending-title");
   const endingMessage = document.querySelector("#ending-message");
 
   if (!endingSection || !endingTitle || !endingMessage) {
-    return;
+    throw new Error("O'yin yakuni uchun kerakli HTML elementlari topilmadi.");
   }
 
   if (resultStatus === "won") {
@@ -192,6 +201,7 @@ function endGame(resultStatus) {
     endingMessage.textContent = "Afsuski, laboratoriya bloklanib qoldi. Qaytadan urinib ko'ring!";
   }
 
+  gameState.status = resultStatus;
   endingSection.classList.remove("hidden");
 }
 
