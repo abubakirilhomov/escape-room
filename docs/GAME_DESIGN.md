@@ -95,8 +95,12 @@ Puzzles must be solvable from clues found in the game.
 - Initial countdown: 30 minutes (1800 seconds).
 - Timer decreases once per second while the game is active.
 - When remaining time reaches zero, status becomes `lost`.
-- If a future hazard reduces health to zero, status becomes `lost`.
-- MVP does not need random damage or combat. Do not invent damage rules without updating this document.
+- Damage rules (deterministic hazards):
+  - Entering 3 consecutive wrong terminal passwords deals `-15` health.
+  - Interacting carelessly with a room trap (e.g., broken electrical outlet) deals `-10` to `-20` health.
+  - Wrong color sequence press in Security Room deals `-10` health.
+  - Using `medkit` from inventory restores `+25` health (capped at 100).
+- If health reaches zero (`<= 0`), status becomes `lost`.
 
 ## 7. Victory and defeat
 

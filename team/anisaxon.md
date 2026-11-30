@@ -1,227 +1,112 @@
-# 🌸 Anisaxon — Xonalarni Ko'rsatish, Buyum Olish va Navigatsiya (Stage 2–4)
+# 🌸 Anisaxon — Interaktiv Xona Obyektlari va Ovoz Effektlari (Gameplay)
 
-> Sening `startGame()` funksiyang `main` ga qo'shildi! 👏 Endi Ibrohim yaratgan **Room Panel** (`#room-title`, `#room-description`, `#room-actions`) va Jahongir yaratgan `rooms` / `items` ma'lumotlarini bir-biriga ulaymiz. Shundan keyin o'yinchi haqiqatdan ham xonalar orasida yura oladi va buyumlarni yig'a oladi!
+> Sening `renderRoom()` va navigatsiya funksiyalaring `main` ga qo'shildi! 👏 Endi o'yinni oddiy matn + tugmalardan haqiqiy **interaktiv Escape Room** ga aylantiramiz:
+> 1. Har bir xonada **bosiladigan laboratoriya obyektlari** (`🗄️ Qabul stoli`, `📋 Devor e'loni`, `🔌 Buzilgan rozetka (-10 HP tuzoq!)`, `🔬 Mikroskop`, `🩺 Medkit (+25 HP)`, `📹 Kamera monitori`).
+> 2. **Web Audio API ovoz effektlari** (buyum olganda, xato bo'lganda, g'alaba qozonganda chiroyli ovozlar — kutubxonasiz!).
 
 ## 📋 Vazifa
 
-**Branch:** `feature/room-navigation`
+**Branch:** `feature/interactive-rooms`
 
 > ⚠️ **Muhim qoidalar:**
 > - `index.html` fayliga **tegma**! Faqat `src/main.js` va `tasks.md` ni o'zgartir.
-> - `AGENTS.md` qoidalariga rioya qil (`innerHTML` va inline JS ishlatma, `textContent` va `document.createElement` ishlat, `const`/`let`, ikkitalik qo'shtirnoq `"..."`).
+> - `AGENTS.md` qoidalariga rioya qil (`innerHTML` ishlatma, `textContent` va `document.createElement` ishlat, `const`/`let`, ikkitalik qo'shtirnoq `"..."`).
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/room-navigation
+git checkout feature/interactive-rooms
 ```
 
 ---
 
 ## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
 
-Agar AI agent (Copilot / Antigravity / Codex) ishlatsang, unga quyidagi xabarni ber:
+Agar AI agent ishlatsang, unga quyidagi xabarni ber:
 
 ```text
-AGENTS.md va team/anisaxon.md ni o'qi.
-Biz feature/room-navigation branchida ishlayapmiz.
+AGENTS.md, docs/GAME_DESIGN.md va team/anisaxon.md ni o'qi.
+Biz feature/interactive-rooms branchida ishlayapmiz.
 Faqat src/main.js va tasks.md ni o'zgartir (index.html ga tegma!).
 
 Vazifa (src/main.js da):
-1. canEnterRoom(targetRoomId) funksiyasini yoz:
-   - getCurrentRoom().exits ichidan targetRoomId ga mos chiqishni top.
-   - Agar requirement.type === "item" bo'lsa, hasItem(requirement.itemId) ni tekshir.
-   - Agar requirement.type === "puzzle" bo'lsa, gameState.progress[requirement.flag] ni tekshir.
-   - Ruxsat bo'lmasa false qaytar, ruxsat bo'lsa true qaytar.
-2. moveToRoom(targetRoomId) funksiyasini yoz:
-   - gameState.status !== "playing" bo'lsa to'xta.
-   - canEnterRoom(targetRoomId) false qaytarsa, renderFeedback() bilan qaysi buyum yoki jumboq yetishmayotganini ko'rsat va to'xta.
-   - Aks holda gameState.currentRoomId = targetRoomId, renderRoom() va renderFeedback() chaqir.
-3. activateExit() funksiyasini yoz:
-   - Faqat currentRoomId === "emergency_exit" va gameState.progress.securityDisabled === true bo'lsa endGame("won") ni chaqirsin.
-4. renderRoom() funksiyasini yoz:
-   - getCurrentRoom() dan room.name va room.description ni #room-title va #room-description ga textContent bilan yoz.
-   - #room-actions ni tozala (textContent = "").
-   - room.itemIds dagi hali olinmagan (!hasItem(itemId)) har bir buyum uchun button yarat (collectItem(itemId) + renderRoom() chaqirsin).
-   - room.exits dagi har bir chiqish uchun button yarat (moveToRoom(exit.targetRoomId) chaqirsin).
-   - Agar room.id === "emergency_exit" bo'lsa, "🏁 Laboratoriyadan chiqish" tugmasini yarat (activateExit() chaqirsin).
-5. initializeGame() ichida renderRoom() ni chaqir.
-6. tasks.md da Anisaxonning feature/room-navigation checkboxlarini [x] qil.
-7. npm run build bilan tekshir va feature/room-navigation branchiga commit & push qil (main ga tegma!).
+1. items massiviga medkit obyektini qo'sh:
+   { id: "medkit", name: "Medkit", description: "Birinchi yordam qutisi (+25 HP).", roomId: "research_lab" }
+   Va research_lab xonasining itemIds ga "medkit" ni qo'sh.
+2. playSound(type) funksiyasini yoz (Web Audio API — AudioContext yordamida, try/catch ichida):
+   - "collect": yoqimli yuqori ohang (520Hz -> 780Hz)
+   - "error": past ohang (180Hz)
+   - "damage": ogohlantirish ohangi (140Hz sawtooth)
+   - "win": g'alaba ohangi (523Hz, 659Hz, 784Hz)
+3. roomObjects massivini yarat — har bir xonadagi interaktiv obyektlar:
+   - reception: "🗄️ Qabul stoli" (item: "access_card"), "📋 Devor e'loni" (clue: "Eslatma: Research Lab ga kirish uchun Level 1 karta kerak."), "🔌 Buzilgan rozetka" (trap: -10 HP)
+   - research_lab: "📄 Laboratoriya jurnali" (item: "research_note"), "🔬 Mikroskop stoli" (item: "override_chip"), "🩺 Apteka qutisi" (item: "medkit"), "🧪 Xavfli kolba" (trap: -15 HP)
+   - security_room: "📹 Kamera monitori" (clue: "Xavfsizlik simlari tartibi: 🔵 Ko'k → 🟡 Sariq → 🔴 Qizil → 🟢 Yashil.")
+4. inspectObject(objectId) funksiyasini yoz:
+   - Agar object.type === "item" bo'lsa collectItem(object.itemId), playSound("collect"), renderRoom().
+   - Agar object.type === "clue" bo'lsa renderFeedback("💡 " + object.message).
+   - Agar object.type === "trap" bo'lsa playSound("damage"), renderFeedback("⚠️ " + object.message), agar typeof takeDamage === "function" bo'lsa takeDamage(object.damage) chaqirsin!
+5. renderRoom() ni yangilab, oddiy item tugmalari o'rniga shu xonaning roomObjects larini chiroyli kartochka-tugmalar ko'rinishida chiqar (bosilganda inspectObject(obj.id) ishlasin).
+6. tasks.md da Anisaxonning feature/interactive-rooms checkboxlarini [x] qil.
+7. npm run build bilan tekshir va feature/interactive-rooms branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
-## ✅ Qo'lda bajarish uchun namuna (`src/main.js`)
-
-### 1-qadam: Eshik talabini tekshirish (`canEnterRoom` va `moveToRoom`)
+## ✅ Qisqa namuna: `playSound(type)` (Web Audio API)
 
 ```js
-function canEnterRoom(targetRoomId) {
-  const currentRoom = getCurrentRoom();
-  if (!currentRoom) {
-    return false;
-  }
-
-  const exit = currentRoom.exits.find(function (item) {
-    return item.targetRoomId === targetRoomId;
-  });
-
-  if (!exit) {
-    return false;
-  }
-
-  if (!exit.requirement) {
-    return true;
-  }
-
-  if (exit.requirement.type === "item") {
-    return hasItem(exit.requirement.itemId);
-  }
-
-  if (exit.requirement.type === "puzzle") {
-    return gameState.progress[exit.requirement.flag] === true;
-  }
-
-  return false;
-}
-
-function moveToRoom(targetRoomId) {
-  if (gameState.status !== "playing") {
-    return;
-  }
-
-  if (!canEnterRoom(targetRoomId)) {
-    const currentRoom = getCurrentRoom();
-    const exit = currentRoom.exits.find(function (item) {
-      return item.targetRoomId === targetRoomId;
-    });
-
-    if (exit && exit.requirement && exit.requirement.type === "item") {
-      const neededItem = getItemById(exit.requirement.itemId);
-      const itemName = neededItem ? neededItem.name : exit.requirement.itemId;
-      renderFeedback("🔒 Eshik qulflangan! Kerakli buyum: " + itemName);
-    } else {
-      renderFeedback("🔒 Eshik qulflangan! Avval bu xonadagi tizimni oching.");
+function playSound(type) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      return;
     }
-    return;
-  }
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    gain.gain.value = 0.08;
 
-  gameState.currentRoomId = targetRoomId;
-  const nextRoom = getCurrentRoom();
-  renderRoom();
-  renderFeedback("🚪 Siz " + nextRoom.name + " xonasiga kirdingiz.");
-}
-```
-
-### 2-qadam: Chiqish eshigi (`activateExit`)
-
-```js
-function activateExit() {
-  if (gameState.status !== "playing") {
-    return;
-  }
-
-  if (gameState.currentRoomId !== "emergency_exit") {
-    return;
-  }
-
-  if (!gameState.progress.securityDisabled) {
-    renderFeedback("🔒 Avval Security Room dagi tizimni o'chirish kerak!");
-    return;
-  }
-
-  endGame("won");
-}
-```
-
-### 3-qadam: Xonani ekranga chiqarish (`renderRoom`)
-
-```js
-function createActionButton(label, onClickHandler) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "bg-cyan-700 hover:bg-cyan-600 text-white py-2 px-4 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400";
-  button.textContent = label;
-  button.addEventListener("click", onClickHandler);
-  return button;
-}
-
-function renderRoom() {
-  const room = getCurrentRoom();
-  if (!room) {
-    return;
-  }
-
-  const titleElement = document.querySelector("#room-title");
-  const descriptionElement = document.querySelector("#room-description");
-  const actionsElement = document.querySelector("#room-actions");
-
-  if (!titleElement || !descriptionElement || !actionsElement) {
-    return;
-  }
-
-  titleElement.textContent = room.name;
-  descriptionElement.textContent = room.description;
-  actionsElement.textContent = "";
-
-  room.itemIds.forEach(function (itemId) {
-    if (!hasItem(itemId)) {
-      const item = getItemById(itemId);
-      if (item) {
-        const takeButton = createActionButton("🔍 " + item.name + " ni olish", function () {
-          collectItem(itemId);
-          renderRoom();
-        });
-        actionsElement.appendChild(takeButton);
-      }
+    if (type === "collect") {
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.12);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.15);
+    } else if (type === "damage") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(140, ctx.currentTime);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    } else if (type === "error") {
+      osc.frequency.setValueAtTime(180, ctx.currentTime);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.18);
+    } else if (type === "win") {
+      osc.frequency.setValueAtTime(523, ctx.currentTime);
+      osc.frequency.setValueAtTime(659, ctx.currentTime + 0.12);
+      osc.frequency.setValueAtTime(784, ctx.currentTime + 0.24);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.45);
     }
-  });
-
-  room.exits.forEach(function (exit) {
-    const targetRoom = getRoomById(exit.targetRoomId);
-    if (targetRoom) {
-      const moveButton = createActionButton("🚪 " + targetRoom.name + " ga o'tish", function () {
-        moveToRoom(exit.targetRoomId);
-      });
-      actionsElement.appendChild(moveButton);
-    }
-  });
-
-  if (room.id === "emergency_exit") {
-    const exitButton = createActionButton("🏁 Laboratoriyadan chiqish", activateExit);
-    actionsElement.appendChild(exitButton);
+  } catch (error) {
+    // Brauzer audio ruxsati bo'lmasa xato bermasin
   }
-}
-```
-
-### 4-qadam: `initializeGame()` ni yangilash
-`initializeGame()` ichiga `renderRoom();` ni qo'sh:
-```js
-function initializeGame() {
-  gameState = createInitialState();
-  renderRoom();
-  renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
-  console.log("O'yin holati:", gameState);
 }
 ```
 
 ---
 
 ## 🧪 Tekshirish
-
-1. `npm run dev` ishga tushir.
-2. `"🚀 O'yinni boshlash"` tugmasini bos.
-3. Reception xonasida 2 ta tugma ko'rinishi kerak:
-   - `"🔍 Access Card ni olish"`
-   - `"🚪 Research Laboratory ga o'tish"`
-4. Avval `"🚪 Research Laboratory ga o'tish"` ni bos → Log da `"🔒 Eshik qulflangan! Kerakli buyum: Access Card"` chiqishi kerak.
-5. Endi `"🔍 Access Card ni olish"` ni bos → tugma yo'qoladi, Log da `"✅ Access Card olindi!"` chiqadi.
-6. Endi `"🚪 Research Laboratory ga o'tish"` ni bos → xona **Research Laboratory** ga o'zgaradi!
-7. `npm run build` xatosiz o'tsin.
-8. Commit va push qil:
+1. `npm run dev` da o'yinni boshla.
+2. Reception da `"🗄️ Qabul stoli"`, `"📋 Devor e'loni"`, `"🔌 Buzilgan rozetka"` kartochkalari chiqishi kerak.
+3. `"🔌 Buzilgan rozetka"` ni bossa ovoz chiqib, Log da ogohlantirish chiqadi (`-10 HP`).
+4. `"🗄️ Qabul stoli"` ni bossa `Access Card` olinadi va yoqimli ovoz eshitiladi!
+5. `npm run build` xatosiz o'tsin.
+6. Commit va push qil:
    ```bash
    git add src/main.js tasks.md
-   git commit -m "Stage 2-4: renderRoom, collectItem tugmalari va room navigation qo'shildi"
-   git push origin feature/room-navigation
+   git commit -m "feat: interaktiv xona obyektlari, tuzoqlar, medkit va ovoz effektlari qo'shildi"
+   git push origin feature/interactive-rooms
    ```

@@ -1,237 +1,139 @@
-# 🥋 Jahongir — O'yin Ma'lumotlari, Inventory va Ending Logic
+# 🥋 Jahongir — Rangli Simlar Mini-O'yini (Security Sequence Puzzle)
 
-> Sen `gameState` ni zo'r qilding! Endi o'yinni tezroq bitirish uchun **3 ta muhim bo'limni** bitta vazifada `src/main.js` ga qo'shasan:
-> 1. **Xonalar, buyumlar va jumboqlar bazasi** (`rooms`, `items`, `puzzles`)
-> 2. **Inventory funksiyalari** (`hasItem`, `collectItem`)
-> 3. **O'yin tugashi va Restart** (`endGame`, `restartGame`)
+> Sening `rooms`, `items`, `puzzles` va `endGame` logikang `main` ga qo'shildi! 👏 Endi o'yinni yanada qiziqarli qilish uchun **Security Room** ga **4 ta rangli tugma (`🔴 🔵 🟢 🟡`) mini-o'yini** qo'shasan!
+> O'yinchi ularni to'g'ri tartibda (`🔵 → 🟡 → 🔴 → 🟢`) bosmasa, signal chalinib **`-10 HP`** ketadi!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/game-logic`
+**Branch:** `feature/sequence-puzzle`
 
-> ⚠️ **Muhim:** `index.html` fayliga tegma! Faqat `src/main.js` da ishlaymiz.
+> ⚠️ **Muhim qoidalar:**
+> - `index.html` da **faqat `#room-panel` dan keyin** alohida `<section id="sequence-puzzle">` qo'sh (boshqalarning sectionlariga tegma!).
+> - `AGENTS.md` qoidalariga rioya qil (`const`/`let`, ikkitalik qo'shtirnoq `"..."`, `textContent` ishlat, inline JS yo'q).
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/game-logic
+git checkout feature/sequence-puzzle
 ```
 
 ---
 
-## ✅ 1-qism: Xonalar, buyumlar va jumboqlar (`src/main.js`)
+## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
 
-`GAME_CONFIG` dan keyin quyidagi ma'lumotlarni qo'sh:
+Agar AI agent ishlatsang, unga quyidagi xabarni ber:
 
-### 1-qadam: Buyumlar ro'yxati (`items`)
-```js
-const items = [
-  {
-    id: "access_card",
-    name: "Access Card",
-    description: "LEVEL 1 yozuvli xodim kartasi.",
-    roomId: "reception"
-  },
-  {
-    id: "research_note",
-    name: "Research Note",
-    description: "Stolda qolgan qog'oz: 'Parol — yulduz turkumi nomi: ORION'.",
-    roomId: "research_lab"
-  },
-  {
-    id: "override_chip",
-    name: "Override Chip",
-    description: "Xavfsizlik tizimini o'chirish uchun maxsus chip (kod: 4827).",
-    roomId: "research_lab"
-  }
-];
-```
+```text
+AGENTS.md, docs/GAME_DESIGN.md va team/jahongir.md ni o'qi.
+Biz feature/sequence-puzzle branchida ishlayapmiz.
+Faqat index.html (faqat #sequence-puzzle yangi sectioni), src/main.js va tasks.md ni o'zgartir.
 
-### 2-qadam: 4 ta xona ro'yxati (`rooms`)
-```js
-const rooms = [
-  {
-    id: "reception",
-    name: "Reception",
-    description: "Siz jim qolgan qabul xonasida uyg'ondingiz. Eshikda LEVEL 1 karta o'quvchi bor.",
-    itemIds: ["access_card"],
-    exits: [
-      {
-        targetRoomId: "research_lab",
-        requirement: { type: "item", itemId: "access_card" }
-      }
-    ]
-  },
-  {
-    id: "research_lab",
-    name: "Research Laboratory",
-    description: "Ilmiy laboratoriya. Stol ustida qog'oz va kompyuter terminali turibdi.",
-    itemIds: ["research_note", "override_chip"],
-    exits: [
-      {
-        targetRoomId: "security_room",
-        requirement: { type: "puzzle", flag: "researchTerminalUnlocked" }
-      }
-    ]
-  },
-  {
-    id: "security_room",
-    name: "Security Room",
-    description: "Xavfsizlik xonasi. Qizil chiroq miltillayapti, konsol kod kutmoqda.",
-    itemIds: [],
-    exits: [
-      {
-        targetRoomId: "emergency_exit",
-        requirement: { type: "puzzle", flag: "securityDisabled" }
-      }
-    ]
-  },
-  {
-    id: "emergency_exit",
-    name: "Emergency Exit",
-    description: "Favqulodda chiqish eshigi! Xavfsizlik o'chirilgan bo'lsa, chiqib ketishingiz mumkin.",
-    itemIds: [],
-    exits: []
-  }
-];
-```
-
-### 3-qadam: Jumboqlar (`puzzles`) va qidiruv funksiyalari
-```js
-const puzzles = [
-  {
-    id: "research_terminal",
-    title: "Research Terminal",
-    clue: "Research Note ni o'qing va parolni kiriting.",
-    answer: "ORION",
-    resultFlag: "researchTerminalUnlocked"
-  },
-  {
-    id: "security_override",
-    title: "Security Override",
-    clue: "Override Chip dagi 4 xonali kodni kiriting.",
-    answer: "4827",
-    resultFlag: "securityDisabled"
-  }
-];
-
-function getRoomById(roomId) {
-  return rooms.find(function (room) {
-    return room.id === roomId;
-  });
-}
-
-function getCurrentRoom() {
-  return getRoomById(gameState.currentRoomId);
-}
-
-function getItemById(itemId) {
-  return items.find(function (item) {
-    return item.id === itemId;
-  });
-}
+Vazifa:
+1. index.html da </section> (#room-panel yopilganidan keyin, <aside> dan oldin) alohida <section id="sequence-puzzle" class="hidden mt-4 ..."> qo'sh:
+   - Sarlavha: "⚡ Xavfsizlik Simlari (Tartib bilan bosing)"
+   - Progress matni: <p id="sequence-progress">Bosildi: 0 / 4</p>
+   - 4 ta rangli button (data-color="red", "blue", "green", "yellow"): 🔴 Qizil, 🔵 Ko'k, 🟢 Yashil, 🟡 Sariq.
+2. src/main.js ga qo'sh:
+   - const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
+   - let enteredSequence = [];
+   - renderSequencePuzzle(): agar currentRoomId === "security_room" va !gameState.progress.securityDisabled bo'lsa #sequence-puzzle dan "hidden" ni olib #sequence-progress ni yangilasin; aks holda "hidden" qo'shsin.
+   - pressColorButton(color): kutilayotgan rang SECURITY_SEQUENCE[enteredSequence.length] bilan solishtirsin.
+     - To'g'ri bo'lsa enteredSequence.push(color); agar 4 tasi ham to'g'ri bo'lsa gameState.progress.securityDisabled = true, renderFeedback("⚡ Simlar muvaffaqiyatli o'chirildi!"), renderSequencePuzzle(), renderRoom() chaqirsin.
+     - Noto'g'ri bo'lsa enteredSequence = [], renderFeedback("💥 Noto'g'ri sim! Elektr toki urdi (-10 HP)"), va typeof takeDamage === "function" bo'lsa takeDamage(10) chaqirsin!
+   - Tugmalarga click event listener ulash.
+3. tasks.md da Jahongirning feature/sequence-puzzle checkboxlarini [x] qil.
+4. npm run build bilan tekshir va feature/sequence-puzzle branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
-## ✅ 2-qism: Inventory funksiyalari
+## ✅ 1-qism: HTML (`index.html` — `#room-panel` va `<aside>` orasida)
 
-O'yinchi buyum olganda `gameState.player.inventory` ga qo'shamiz va ikki marta olishdan himoya qilamiz:
-
-```js
-function hasItem(itemId) {
-  return gameState.player.inventory.includes(itemId);
-}
-
-function collectItem(itemId) {
-  if (gameState.status !== "playing") {
-    return;
-  }
-
-  const item = getItemById(itemId);
-  if (!item) {
-    return;
-  }
-
-  if (hasItem(itemId)) {
-    renderFeedback(item.name + " allaqachon sumkangizda bor.");
-    return;
-  }
-
-  gameState.player.inventory.push(itemId);
-  renderFeedback("✅ " + item.name + " olindi!");
-}
+```html
+    <!-- ===== JAHONGIR: Sequence Mini-Game ===== -->
+    <section id="sequence-puzzle" class="hidden w-full bg-gray-900 rounded-lg border border-red-700/50 p-5">
+      <h3 class="text-md font-bold text-red-400 mb-1">⚡ Xavfsizlik Simlari</h3>
+      <p class="text-xs text-gray-400 mb-3">Tizimni o'chirish uchun tugmalarni to'g'ri tartibda bosing (maslahat: 🔵 → 🟡 → 🔴 → 🟢).</p>
+      <p id="sequence-progress" class="text-sm font-mono text-cyan-300 mb-3">Bosildi: 0 / 4</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" data-color="red" class="sequence-btn bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer">🔴 Qizil</button>
+        <button type="button" data-color="blue" class="sequence-btn bg-blue-700 hover:bg-blue-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer">🔵 Ko'k</button>
+        <button type="button" data-color="green" class="sequence-btn bg-green-700 hover:bg-green-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer">🟢 Yashil</button>
+        <button type="button" data-color="yellow" class="sequence-btn bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer">🟡 Sariq</button>
+      </div>
+    </section>
 ```
+> Eslatma: `<main>` da `flex-wrap` yoki `#sequence-puzzle` ni `<section id="room-panel">` ning tashqarisida emas, `<div class="flex-1 flex flex-col gap-4">` ichida `#room-panel` ostida joylashtirsa ham chiroyli chiqadi.
 
 ---
 
-## ✅ 3-qism: Game Ending va Restart (o'zing yaratgan overlay uchun!)
-
-Stage 1 da sen `#game-ending`, `#ending-title`, `#ending-message`, `#restart-button` ni yaratgan eding. Endi ularni jonlantiramiz:
+## ✅ 2-qism: JavaScript (`src/main.js` oxiriga)
 
 ```js
-function endGame(resultStatus) {
-  if (gameState.status !== "playing") {
+const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
+let enteredSequence = [];
+
+function renderSequencePuzzle() {
+  const sectionEl = document.querySelector("#sequence-puzzle");
+  const progressEl = document.querySelector("#sequence-progress");
+  if (!sectionEl || !progressEl) {
     return;
   }
 
-  gameState.status = resultStatus;
+  const shouldShow = gameState.currentRoomId === "security_room" && !gameState.progress.securityDisabled;
+  sectionEl.classList.toggle("hidden", !shouldShow);
+  progressEl.textContent = "Bosildi: " + enteredSequence.length + " / " + SECURITY_SEQUENCE.length;
+}
 
-  const endingSection = document.querySelector("#game-ending");
-  const endingTitle = document.querySelector("#ending-title");
-  const endingMessage = document.querySelector("#ending-message");
-
-  if (!endingSection || !endingTitle || !endingMessage) {
+function pressColorButton(color) {
+  if (gameState.status !== "playing" || gameState.progress.securityDisabled) {
     return;
   }
 
-  if (resultStatus === "won") {
-    endingTitle.textContent = "🏆 Tabriklaymiz!";
-    endingMessage.textContent = "Siz laboratoriyadan muvaffaqiyatli chiqdingiz!";
+  const expectedColor = SECURITY_SEQUENCE[enteredSequence.length];
+  if (color === expectedColor) {
+    enteredSequence.push(color);
+    renderSequencePuzzle();
+
+    if (enteredSequence.length === SECURITY_SEQUENCE.length) {
+      gameState.progress.securityDisabled = true;
+      renderFeedback("⚡ Xavfsizlik tizimi o'chirildi! Endi Emergency Exit ga o'ting!");
+      renderSequencePuzzle();
+    } else {
+      renderFeedback("✅ To'g'ri sim! Davom eting (" + enteredSequence.length + "/4).");
+    }
   } else {
-    endingTitle.textContent = "💥 Vaqt tugadi!";
-    endingMessage.textContent = "Afsuski, laboratoriya bloklanib qoldi. Qaytadan urinib ko'ring!";
+    enteredSequence = [];
+    renderSequencePuzzle();
+    renderFeedback("💥 Noto'g'ri sim! Elektr toki urdi (-10 HP)!");
+    if (typeof takeDamage === "function") {
+      takeDamage(10);
+    } else {
+      gameState.player.health = Math.max(0, gameState.player.health - 10);
+    }
   }
-
-  endingSection.classList.remove("hidden");
 }
 
-function restartGame() {
-  const endingSection = document.querySelector("#game-ending");
-  if (endingSection) {
-    endingSection.classList.add("hidden");
-  }
-  initializeGame();
-}
+document.querySelectorAll(".sequence-btn").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const color = button.getAttribute("data-color");
+    if (color) {
+      pressColorButton(color);
+    }
+  });
+});
 ```
-
-### Restart tugmasini ulash
-`src/main.js` ning eng pastida (fayl bir marta yuklanganda) `#restart-button` ga event listener qo'sh:
-
-```js
-const restartButton = document.querySelector("#restart-button");
-if (restartButton) {
-  restartButton.addEventListener("click", restartGame);
-}
-```
-> ⚠️ **Muhim:** `addEventListener` ni `initializeGame()` ichiga qo'yma! Aks holda har safar restart bosilganda ikkita listener ulanib qoladi.
 
 ---
 
-## 🧪 Brauzerda tekshirish
-
-1. `npm run dev` ishga tushir
-2. **F12 → Console** da quyidagilarni test qilish uchun `src/main.js` oxirida vaqtincha `window.testGame = { collectItem, endGame, restartGame, getCurrentRoom };` yozib ko'rishing mumkin (keyin commitdan oldin o'chirib tashla!):
-   - `getCurrentRoom()` → `{ id: "reception", name: "Reception", ... }` chiqishi kerak
-   - `collectItem("access_card")` → Log da `"✅ Access Card olindi!"` chiqadi
-   - Yana `collectItem("access_card")` → `"Access Card allaqachon sumkangizda bor."` chiqadi
-   - `endGame("won")` → Ekranda `"🏆 Tabriklaymiz!"` overlay chiqadi
-   - `"🔄 Qaytadan o'ynash"` tugmasini bos → overlay yopiladi va Log `"Laboratoriya qulflandi..."` ga qaytadi!
-3. Testdan keyin vaqtincha yozgan `window.testGame` qatorini o'chirib tashla.
-4. `npm run build` xatosiz o'tishini tekshir.
+## 🧪 Tekshirish
+1. `npm run dev` da Security Room ga o'tganda (yoki Console da `gameState.currentRoomId = "security_room"; renderSequencePuzzle();` qilib) 4 ta rangli tugma chiqishini tekshir.
+2. `🔵 → 🟡 → 🔴 → 🟢` ni bossa `"⚡ Xavfsizlik tizimi o'chirildi!"` chiqadi.
+3. Noto'g'ri rang bossa `enteredSequence` 0 ga tushadi va `-10 HP` ketadi.
+4. `npm run build` xatosiz o'tsin.
 5. Commit va push qil:
    ```bash
-   git add src/main.js tasks.md
-   git commit -m "Stage 2-3-6: rooms, items, puzzles, inventory va ending/restart logikasi qo'shildi"
-   git push origin feature/game-logic
+   git add index.html src/main.js tasks.md
+   git commit -m "feat: Security Room uchun rangli simlar mini-o'yini qo'shildi"
+   git push origin feature/sequence-puzzle
    ```

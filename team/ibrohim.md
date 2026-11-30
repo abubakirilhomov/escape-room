@@ -38,7 +38,7 @@ Vazifa:
 2. src/main.js oxiriga qo'sh:
    - getPuzzleForRoom(roomId): "research_lab" uchun "research_terminal", "security_room" uchun "security_override" ni puzzles dan topsin.
    - normalizeAnswer(text): text.trim().toUpperCase() qaytarsin.
-   - submitPuzzleAnswer(puzzleId, rawAnswer): bo'sh bo'lsa ogohlantirsin; to'g'ri bo'lsa gameState.progress[puzzle.resultFlag] = true qilib renderFeedback() va renderPuzzle() chaqirsin; noto'g'ri bo'lsa xato xabari chiqarsin.
+   - submitPuzzleAnswer(puzzleId, rawAnswer): bo'sh bo'lsa ogohlantirsin; to'g'ri bo'lsa gameState.progress[puzzle.resultFlag] = true qilib wrongAttempts = 0, renderFeedback(), renderPuzzle() va renderRoom() chaqirsin; noto'g'ri bo'lsa wrongAttempts++ qilsin, har 3 marta xato javobda elektr toki urib -15 HP (typeof takeDamage === "function" bo'lsa takeDamage(15)) bersin!
    - renderPuzzle(): hozirgi xonada yechilmagan jumboq bo'lsa #puzzle-box dan "hidden" ni olib, title/clue ni yozsin; aks holda "hidden" qo'shsin.
    - #puzzle-form ga "submit" event listener ulab (preventDefault bilan) submitPuzzleAnswer ni chaqirsin.
 3. tasks.md da Ibrohimning Stage 5 checkboxlarini [x] qil.

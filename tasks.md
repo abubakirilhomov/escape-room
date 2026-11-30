@@ -98,16 +98,29 @@
 ### Ibrohim — Jumboqlar UI va Logic (`feature/puzzles`)
 - [ ] `#room-panel` ichiga `#puzzle-box` (`#puzzle-form`, `#puzzle-input`) qo'shish (`index.html`)
 - [ ] `normalizeAnswer()`, `getPuzzleForRoom()`, `renderPuzzle()` funksiyalari (`src/main.js`)
-- [ ] `submitPuzzleAnswer(puzzleId, rawAnswer)` (`research_terminal` va `security_override`)
+- [ ] `submitPuzzleAnswer(puzzleId, rawAnswer)` + 3 xatoda `-15 HP` jarima
 - [ ] Yechilgan holatni `gameState.progress` da saqlash va `#puzzle-form` submit listener
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
+### Jahongir — Rangli Simlar Mini-O'yini (`feature/sequence-puzzle`)
+- [ ] `#sequence-puzzle` sectioni va 4 ta rangli tugma (`index.html`)
+- [ ] `SECURITY_SEQUENCE`, `renderSequencePuzzle()`, `pressColorButton(color)` (`src/main.js`)
+- [ ] Xato bosilganda `-10 HP` jarima va boshidan boshlash
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+
+### Anisaxon — Interaktiv Xona Obyektlari va Ovozlar (`feature/interactive-rooms`)
+- [ ] `medkit` buyumi va `roomObjects` (stol, e'lon, rozetka tuzoq, mikroskop, monitor)
+- [ ] `playSound(type)` (Web Audio API: collect, error, damage, win)
+- [ ] `inspectObject(objectId)` va `renderRoom()` ni interaktiv kartochkalarga o'tkazish
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+
 ## Stage 6 — Timer and game endings
 
-- [ ] Countdown timer
-- [ ] Vaqt formatlash
-- [ ] Victory va defeat panel lari
-- [ ] Restart funksiyasi
+### Sarvar — Header, Countdown Timer va Health (`feature/header-status`)
+- [ ] `#game-header` ichida title, health bar, timer va joriy xona (`index.html`)
+- [ ] `formatTime()`, `renderStatus()`, `startTimer()`, `stopTimer()` (`src/main.js`)
+- [ ] `takeDamage(amount)` va `healPlayer(amount)` (HP <= 0 da mag'lubiyat)
+- [ ] Batafsil: `team/sarvar.md`
 
 ## Stage 7 — Polish and playtesting
 

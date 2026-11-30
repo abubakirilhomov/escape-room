@@ -2,23 +2,22 @@
 
 ## A'zolar
 
-| Ism | Yosh | Qiziqishlari | Branch | Vazifa (Stage 1) |
+| Ism | Yosh | Qiziqishlari | Branch | Hozirgi vazifa (Gameplay Sprint) |
 |---|---|---|---|---|
-| Ibrohim | 15 | Futbol, PUBG | `feature/puzzles` | Stage 5: Puzzle UI (`#puzzle-box`) va `submitPuzzleAnswer` (`index.html`, `src/main.js`) |
-| Sarvar | 14 | IT, YouTube | `feature/header-status` | Header va Status Bar — health, timer |
-| Jahongir | 12 | Taekwondo, PUBG | `feature/game-logic` | Stage 2-3-6 tayyor — keyingi vazifa kutilmoqda |
-| Abdurahmon | 13 | Futbol, PUBG | `feature/inventory-panel` | Inventory Panel — buyumlar ro'yxati |
-| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/room-navigation` | Stage 2-4: `renderRoom`, `canEnterRoom`, `moveToRoom` (`src/main.js`) |
+| Sarvar | 14 | IT, YouTube | `feature/header-status` | Header, Health bar, `30:00` Timer, `takeDamage`/`healPlayer` |
+| Abdurahmon | 13 | Futbol, PUBG | `feature/inventory-panel` | Inventory UI, buyumlarni o'qish va `Medkit` ishlatish |
+| Ibrohim | 15 | Futbol, PUBG | `feature/puzzles` | Puzzle UI (`#puzzle-box`), parol tekshirish + 3 xatoda `-15 HP` |
+| Jahongir | 12 | Taekwondo, PUBG | `feature/sequence-puzzle` | Security Room: Rangli simlar mini-o'yini (`🔴 🔵 🟢 🟡`) |
+| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/interactive-rooms` | Interaktiv xona obyektlari (`roomObjects`), tuzoqlar va ovozlar |
 
 ## Ish tartibi
 
-1. `main` branch dan o'z branch ingni yarat:
+1. `main` branch dan o'z branch ingni yarat yoki mavjudiga o't:
    ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feature/[seniki]
+   git fetch origin
+   git checkout feature/[seniki]
    ```
-2. Faqat o'z vazifangni bajar — boshqalarning kodiga tegma
+2. Faqat o'z vazifangni bajar — boshqalarning sectioniga tegma
 3. Har bir kichik o'zgarishdan keyin commit qil:
    ```bash
    git add .
