@@ -4,7 +4,7 @@
 
 | Ism | Yosh | Qiziqishlari | Branch | Vazifa (Stage 1) |
 |---|---|---|---|---|
-| Ibrohim | 15 | Futbol, PUBG | `feature/room-panel` | Stage 1 tayyor — keyingi vazifa kutilmoqda |
+| Ibrohim | 15 | Futbol, PUBG | `feature/puzzles` | Stage 5: Puzzle UI (`#puzzle-box`) va `submitPuzzleAnswer` (`index.html`, `src/main.js`) |
 | Sarvar | 14 | IT, YouTube | `feature/header-status` | Header va Status Bar — health, timer |
 | Jahongir | 12 | Taekwondo, PUBG | `feature/game-logic` | Stage 2-3-6 tayyor — keyingi vazifa kutilmoqda |
 | Abdurahmon | 13 | Futbol, PUBG | `feature/inventory-panel` | Inventory Panel — buyumlar ro'yxati |

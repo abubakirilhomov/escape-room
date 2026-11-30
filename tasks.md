@@ -95,10 +95,12 @@
 
 ## Stage 5 — Puzzles
 
-- [ ] Research terminal puzzle
-- [ ] Javobni normalize qilish
-- [ ] Security override puzzle
-- [ ] Yechilgan holatni saqlash
+### Ibrohim — Jumboqlar UI va Logic (`feature/puzzles`)
+- [ ] `#room-panel` ichiga `#puzzle-box` (`#puzzle-form`, `#puzzle-input`) qo'shish (`index.html`)
+- [ ] `normalizeAnswer()`, `getPuzzleForRoom()`, `renderPuzzle()` funksiyalari (`src/main.js`)
+- [ ] `submitPuzzleAnswer(puzzleId, rawAnswer)` (`research_terminal` va `security_override`)
+- [ ] Yechilgan holatni `gameState.progress` da saqlash va `#puzzle-form` submit listener
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ## Stage 6 — Timer and game endings
 
