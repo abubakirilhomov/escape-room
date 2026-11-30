@@ -54,3 +54,11 @@
 ### Qabul qilingan ishlar
 
 - [x] **Jahongir** (`feature/feedback-ending`) — Feedback Panel (`#feedback-panel`) va Game Ending Overlay (`#game-ending`) qo'shildi va `main` ga birlashtirildi
+
+---
+
+## Stage 2 — Player and room data (jarayonda) — 2026-11-30
+
+### Qabul qilingan ishlar
+
+- [x] **Jahongir** (`feature/game-state`) — `GAME_CONFIG`, `createInitialState()`, `gameState`, `renderFeedback()` va `initializeGame()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
