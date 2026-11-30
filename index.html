@@ -21,8 +21,19 @@
   <main class="max-w-5xl mx-auto p-4 flex flex-col md:flex-row gap-4 mt-4">
 
     <!-- ===== IBROHIM: Room Panel ===== -->
-    <section id="room-panel" class="flex-1" aria-labelledby="room-title">
-      <!-- TODO: Room title, description, action buttons -->
+    <section id="room-panel" class="flex-1 bg-gray-900 rounded-lg border border-gray-700 p-6" aria-labelledby="room-title">
+      <h2 id="room-title" class="text-lg font-bold text-cyan-300 mb-2">Reception</h2>
+      <p id="room-description" class="text-gray-300 mb-4">
+        Siz jim qolgan qabul xonasida uyg'ondingiz. Devorga biriktirilgan monitor "LOCKDOWN" deb miltillayapti.
+      </p>
+      <div id="room-actions" class="flex flex-wrap gap-2">
+        <button type="button" class="bg-cyan-700 hover:bg-cyan-600 text-white py-2 px-4 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+          🔍 Tekshirish
+        </button>
+        <button type="button" class="bg-cyan-700 hover:bg-cyan-600 text-white py-2 px-4 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+          🚪 Eshikni ochish
+        </button>
+      </div>
     </section>
 
     <!-- ===== SIDEBAR ===== -->

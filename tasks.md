@@ -19,10 +19,10 @@
 - [ ] Batafsil: `team/sarvar.md`
 
 ### Ibrohim — Room Panel (`feature/room-panel`)
-- [ ] Room title va description qo'shish
-- [ ] Action button lar (Tekshirish, Eshik ochish)
-- [ ] Panel styling (bg-gray-900, rounded, border)
-- [ ] Hover effect lar
+- [x] Room title va description qo'shish
+- [x] Action button lar (Tekshirish, Eshik ochish)
+- [x] Panel styling (bg-gray-900, rounded, border)
+- [x] Hover effect lar
 - [ ] Batafsil: `team/ibrohim.md`
 
 ### Abdurahmon — Inventory Panel (`feature/inventory-panel`)
