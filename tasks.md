@@ -18,12 +18,12 @@
 - [ ] Responsive layout (flex, justify-between)
 - [ ] Batafsil: `team/sarvar.md`
 
-### Ibrohim — Room Panel (`feature/room-panel`)
+### Ibrohim — Room Panel (`feature/room-panel`) ✅ TAYYOR
 - [x] Room title va description qo'shish
 - [x] Action button lar (Tekshirish, Eshik ochish)
 - [x] Panel styling (bg-gray-900, rounded, border)
 - [x] Hover effect lar
-- [ ] Batafsil: `team/ibrohim.md`
+- Batafsil: `team/ibrohim.md`
 
 ### Abdurahmon — Inventory Panel (`feature/inventory-panel`)
 - [ ] Inventory sarlavha va ro'yxat
@@ -72,8 +72,12 @@
 - [x] `renderFeedback("O'yin boshlandi! Xonani tekshiring.")` chaqirish
 - Batafsil: `team/anisaxon.md`
 
-### Keyingi vazifalar (Stage 1 tugagach taqsimlanadi)
-- [ ] Joriy xona nomi va tavsifini data dan ko'rsatish (`renderRoom`)
+### Anisaxon — Xonalarni ko'rsatish va Navigatsiya (`feature/room-navigation`)
+- [ ] `canEnterRoom(targetRoomId)` va `moveToRoom(targetRoomId)` funksiyalari (`src/main.js`)
+- [ ] `activateExit()` funksiyasi (`emergency_exit` da g'alaba)
+- [ ] `renderRoom()` funksiyasi (xona nomi, tavsifi, buyum va eshik tugmalari)
+- [ ] `initializeGame()` ichida `renderRoom()` ni chaqirish
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ## Stage 3 — Inventory
 
