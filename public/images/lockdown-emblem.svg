@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="frame" x1="30" y1="20" x2="95" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="door" x1="64" y1="28" x2="64" y2="101" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164458"/>
+      <stop offset="1" stop-color="#0A1D2A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="#071724" fill-opacity=".92" stroke="#22D3EE" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M37 24h54a5 5 0 0 1 5 5v76H32V29a5 5 0 0 1 5-5Z" fill="url(#frame)"/>
+  <path d="M41 30h46v68H41z" fill="url(#door)" stroke="#A5F3FC" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M64 31v66" stroke="#67E8F9" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M50 43h28v18H50z" fill="#08202C" stroke="#38BDF8" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M55 49h18m-18 6h12" stroke="#67E8F9" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="76" cy="76" r="4" fill="#FDE68A"/>
+  <path d="M59 78a5 5 0 0 1 10 0v7H59v-7Z" stroke="#FDE68A" stroke-width="2"/>
+  <rect x="56" y="83" width="16" height="13" rx="3" fill="#FBBF24"/>
+  <circle cx="64" cy="89" r="1.5" fill="#713F12"/>
+  <path d="M47 108h34" stroke="#22D3EE" stroke-linecap="round" stroke-width="3"/>
+  <path d="M54 15h20" stroke="#F87171" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="64" cy="15" r="8" fill="#F87171" fill-opacity=".18"/>
+</svg>

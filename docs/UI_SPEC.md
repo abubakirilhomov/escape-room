@@ -65,7 +65,7 @@ Feedback should be visible without requiring the player to inspect the browser c
 
 ## 3. Screens / overlays
 
-1. **Start screen** (optional): title, short story, Start button.
+1. **Start screen** (optional): title, short story, local illustrated laboratory background, bright yellow Start button.
 2. **Playing screen**: room, status, inventory and interactions.
 3. **Puzzle dialog/panel**: clue, text input and submit button.
 4. **Victory screen**: success message and Restart.

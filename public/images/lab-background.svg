@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="800" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071724"/>
+      <stop offset=".58" stop-color="#0B2433"/>
+      <stop offset="1" stop-color="#06121D"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="180" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#123244"/>
+      <stop offset="1" stop-color="#071723"/>
+    </linearGradient>
+    <linearGradient id="door" x1="800" y1="200" x2="800" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#173B4B"/>
+      <stop offset="1" stop-color="#0A1D29"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="800" y1="650" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102B38"/>
+      <stop offset="1" stop-color="#06111A"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(0 420 -700 0 800 360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#light)" d="M0 0h1600v900H0z"/>
+  <path fill="#0A1C28" d="M0 0h1600v120L1030 230H570L0 120z"/>
+  <path fill="url(#wall)" d="M0 120 570 230v420L0 790z"/>
+  <path fill="url(#wall)" d="m1600 120-570 110v420l570 140z"/>
+  <path stroke="#2DD4BF" stroke-opacity=".35" stroke-width="5" d="M0 126 570 236m1030-110-570 110"/>
+  <path stroke="#38BDF8" stroke-opacity=".32" stroke-width="3" d="M70 160v510m146-481v480m116-453v450m105-429v428m977-428v428m105-450v450m116-480v480m146-510v510"/>
+  <path fill="#0C2633" stroke="#38BDF8" stroke-opacity=".42" stroke-width="4" d="M520 190h560v490H520z"/>
+  <path fill="url(#door)" stroke="#67E8F9" stroke-opacity=".58" stroke-width="3" d="M562 232h476v448H562z"/>
+  <path fill="#0B202C" stroke="#22D3EE" stroke-opacity=".5" stroke-width="2" d="M590 258h206v384H590zm218 0h202v384H808z"/>
+  <path stroke="#67E8F9" stroke-opacity=".2" stroke-width="3" d="M693 258v384m216-384v384M562 642h476"/>
+  <path fill="#0E3342" stroke="#22D3EE" stroke-opacity=".5" stroke-width="3" d="M635 300h118v78H635z"/>
+  <path stroke="#67E8F9" stroke-opacity=".7" stroke-width="5" d="M654 322h78m-78 17h57m-57 17h67"/>
+  <circle cx="988" cy="466" r="8" fill="#FDE68A"/>
+  <circle cx="988" cy="466" r="22" stroke="#FDE68A" stroke-opacity=".35" stroke-width="2"/>
+  <path fill="#102B38" stroke="#38BDF8" stroke-opacity=".35" stroke-width="3" d="M112 360h170v206H112z"/>
+  <path fill="#071923" d="M130 381h134v134H130z"/>
+  <path stroke="#22D3EE" stroke-opacity=".6" stroke-width="4" d="M150 408h94m-94 24h72m-72 24h84m-84 24h55"/>
+  <path fill="#102B38" stroke="#38BDF8" stroke-opacity=".35" stroke-width="3" d="M1318 326h170v240h-170z"/>
+  <path fill="#071923" d="M1336 347h134v145h-134z"/>
+  <path stroke="#2DD4BF" stroke-opacity=".65" stroke-width="4" d="M1354 376h98m-98 23h62m-62 23h82m-82 23h49"/>
+  <path fill="url(#floor)" d="M0 790 570 650h460l570 140v110H0z"/>
+  <path stroke="#38BDF8" stroke-opacity=".2" stroke-width="3" d="m0 820 600-134m-600 190 760-226m840 170-600-134m600 190-760-226M800 672v228M620 672l-85 228m445-228 85 228M420 672 250 900m760-228 170 228"/>
+  <path fill="#67E8F9" fill-opacity=".72" d="M741 162h118v8H741z"/>
+  <path fill="#FDE68A" fill-opacity=".7" d="M772 186h56v5h-56z"/>
+  <text x="800" y="733" fill="#A5F3FC" fill-opacity=".72" font-family="monospace" font-size="18" letter-spacing="8" text-anchor="middle">RESEARCH WING · LEVEL 07</text>
+</svg>
