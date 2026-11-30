@@ -39,14 +39,13 @@
 - [x] Overlay test va `hidden` qaytarish
 - Batafsil: `team/jahongir.md`
 
-### Anisaxon — Start Screen (`feature/start-screen`) 🔄 TUZATISH KERAK
+### Anisaxon — Start Screen (`feature/start-screen`) ✅ TAYYOR
 - [x] O'yin nomi (Escape Room + Secret Laboratory)
 - [x] Hikoya matni (qorong'i panelda)
-- [x] "O'yinni boshlash" tugmasi (moviy, katta)
+- [x] "O'yinni boshlash" tugmasi (sariq, katta)
 - [x] Responsive dizayn (telefon va kompyuter uchun)
-- [ ] **Fix:** Tugmadagi `onmouseover`/`onmouseout` ni olib tashlab Tailwind `hover:` ishlatish
-- [ ] **Fix:** Matn va ranglardagi inline `style="..."` larni Tailwind class lariga o'tkazish
-- [ ] **Fix:** `tasks.md` da dublikat bo'lim qo'shmaslik
+- [x] Laboratoriya rasmi va emblemasi (`public/images/*.svg`)
+- [x] Tailwind class larga to'liq o'tkazildi, inline JS olib tashlandi
 - Batafsil: `team/anisaxon.md`
 
 ---

@@ -54,6 +54,7 @@
 ### Qabul qilingan ishlar
 
 - [x] **Jahongir** (`feature/feedback-ending`) — Feedback Panel (`#feedback-panel`) va Game Ending Overlay (`#game-ending`) qo'shildi va `main` ga birlashtirildi
+- [x] **Anisaxon** (`feature/start-screen`) — Start Screen (`#start-screen`) va laboratoriya SVG rasmlari (`public/images/lab-background.svg`, `lockdown-emblem.svg`) qo'shildi va `main` ga birlashtirildi
 
 ---
 
