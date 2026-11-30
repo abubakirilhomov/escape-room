@@ -73,10 +73,10 @@
 - Batafsil: `team/anisaxon.md`
 
 ### Anisaxon — Xonalarni ko'rsatish va Navigatsiya (`feature/room-navigation`)
-- [ ] `canEnterRoom(targetRoomId)` va `moveToRoom(targetRoomId)` funksiyalari (`src/main.js`)
-- [ ] `activateExit()` funksiyasi (`emergency_exit` da g'alaba)
-- [ ] `renderRoom()` funksiyasi (xona nomi, tavsifi, buyum va eshik tugmalari)
-- [ ] `initializeGame()` ichida `renderRoom()` ni chaqirish
+- [x] `canEnterRoom(targetRoomId)` va `moveToRoom(targetRoomId)` funksiyalari (`src/main.js`)
+- [x] `activateExit()` funksiyasi (`emergency_exit` da g'alaba)
+- [x] `renderRoom()` funksiyasi (xona nomi, tavsifi, buyum va eshik tugmalari)
+- [x] `initializeGame()` ichida `renderRoom()` ni chaqirish
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ## Stage 3 — Inventory
