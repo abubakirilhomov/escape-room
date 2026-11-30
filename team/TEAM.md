@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Ibrohim | 15 | Futbol, PUBG | `feature/room-panel` | Room Panel — asosiy o'yin ekrani |
 | Sarvar | 14 | IT, YouTube | `feature/header-status` | Header va Status Bar — health, timer |
-| Jahongir | 12 | Taekwondo, PUBG | `feature/game-state` | Stage 2: `gameState` va `renderFeedback()` (`src/main.js`) |
+| Jahongir | 12 | Taekwondo, PUBG | `feature/game-logic` | Stage 2-3-6: `rooms`, `items`, `puzzles`, `collectItem`, `endGame`, `restartGame` |
 | Abdurahmon | 13 | Futbol, PUBG | `feature/inventory-panel` | Inventory Panel — buyumlar ro'yxati |
 | Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/start-screen` | Start Screen — boshlang'ich ekran |
 

@@ -60,9 +60,14 @@
 - [x] `initializeGame()` bilan test qilish
 - Batafsil: `team/jahongir.md`
 
+### Jahongir — O'yin ma'lumotlari, Inventory va Ending (`feature/game-logic`)
+- [ ] `items`, `rooms` (4 ta xona) va `puzzles` massivlarini yaratish (`src/main.js`)
+- [ ] `getRoomById()`, `getCurrentRoom()`, `getItemById()` funksiyalari
+- [ ] `hasItem(itemId)` va `collectItem(itemId)` funksiyalari (dublikat himoyasi bilan)
+- [ ] `endGame(status)` va `restartGame()` funksiyalari (`#game-ending` va `#restart-button`)
+- [ ] Batafsil: `team/jahongir.md`
+
 ### Keyingi vazifalar (Stage 1 tugagach taqsimlanadi)
-- [ ] 4 ta xonani array da aniqlash (`rooms`)
-- [ ] Item larni array da aniqlash (`items`)
 - [ ] Joriy xona nomi va tavsifini data dan ko'rsatish (`renderRoom`)
 
 ## Stage 3 — Inventory
