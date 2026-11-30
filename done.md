@@ -63,3 +63,4 @@
 ### Qabul qilingan ishlar
 
 - [x] **Jahongir** (`feature/game-state`) — `GAME_CONFIG`, `createInitialState()`, `gameState`, `renderFeedback()` va `initializeGame()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Anisaxon** (`feature/start-logic`) — `startGame()` funksiyasi va `#start-button` click listener (`src/main.js`) qo'shildi va `main` ga birlashtirildi
