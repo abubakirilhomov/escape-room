@@ -72,12 +72,12 @@
 - [x] `renderFeedback("O'yin boshlandi! Xonani tekshiring.")` chaqirish
 - Batafsil: `team/anisaxon.md`
 
-### Anisaxon — Xonalarni ko'rsatish va Navigatsiya (`feature/room-navigation`)
+### Anisaxon — Xonalarni ko'rsatish va Navigatsiya (`feature/room-navigation`) ✅ TAYYOR
 - [x] `canEnterRoom(targetRoomId)` va `moveToRoom(targetRoomId)` funksiyalari (`src/main.js`)
 - [x] `activateExit()` funksiyasi (`emergency_exit` da g'alaba)
 - [x] `renderRoom()` funksiyasi (xona nomi, tavsifi, buyum va eshik tugmalari)
 - [x] `initializeGame()` ichida `renderRoom()` ni chaqirish
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ## Stage 3 — Inventory
 
@@ -86,12 +86,12 @@
 - [ ] Inventory ni state dan render qilish
 - [ ] Bo'sh inventory holati
 
-## Stage 4 — Room navigation
+## Stage 4 — Room navigation ✅ TAYYOR
 
-- [ ] Eshik / xona navigatsiyasi
-- [ ] Eshik talablarini tekshirish
-- [ ] Qulflangan eshik uchun feedback
-- [ ] Ruxsat bo'lgandagina xona almashtirish
+- [x] Eshik / xona navigatsiyasi
+- [x] Eshik talablarini tekshirish
+- [x] Qulflangan eshik uchun feedback
+- [x] Ruxsat bo'lgandagina xona almashtirish
 
 ## Stage 5 — Puzzles
 

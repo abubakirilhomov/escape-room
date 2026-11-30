@@ -66,3 +66,4 @@
 - [x] **Jahongir** (`feature/game-state`) — `GAME_CONFIG`, `createInitialState()`, `gameState`, `renderFeedback()` va `initializeGame()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Anisaxon** (`feature/start-logic`) — `startGame()` funksiyasi va `#start-button` click listener (`src/main.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Jahongir** (`feature/game-logic`) — `items`, `rooms`, `puzzles`, `collectItem()`, `endGame()` va `restartGame()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Anisaxon** (`feature/room-navigation`) — `renderRoom()`, `canEnterRoom()`, `moveToRoom()`, `activateExit()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi (Stage 4 tayyor!)
