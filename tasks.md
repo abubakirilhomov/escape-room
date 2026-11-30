@@ -66,6 +66,12 @@
 - [ ] `endGame(status)` va `restartGame()` funksiyalari (`#game-ending` va `#restart-button`)
 - [ ] Batafsil: `team/jahongir.md`
 
+### Anisaxon — Start Screen JS Logic (`feature/start-logic`)
+- [ ] `startGame()` funksiyasini yozish (`#start-screen` ga `hidden` qo'shish) (`src/main.js`)
+- [ ] `#start-button` ga `click` event listener ulash
+- [ ] `renderFeedback("O'yin boshlandi! Xonani tekshiring.")` chaqirish
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+
 ### Keyingi vazifalar (Stage 1 tugagach taqsimlanadi)
 - [ ] Joriy xona nomi va tavsifini data dan ko'rsatish (`renderRoom`)
 
