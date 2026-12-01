@@ -82,6 +82,25 @@
           🚪 Eshikni ochish
         </button>
       </div>
+      <div id="puzzle-box" class="hidden mt-6 pt-4 border-t border-gray-700">
+        <h3 id="puzzle-title" class="text-md font-bold text-amber-400 mb-1">Terminal</h3>
+        <p id="puzzle-clue" class="text-sm text-gray-400 mb-3"></p>
+        <form id="puzzle-form" class="flex flex-col sm:flex-row gap-2">
+          <label for="puzzle-input" class="sr-only">Parol yoki kod kiriting</label>
+          <input
+            id="puzzle-input"
+            type="text"
+            placeholder="Parolni kiriting..."
+            class="flex-1 bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-gray-100 font-mono focus:outline-none focus:border-cyan-400"
+          >
+          <button
+            type="submit"
+            class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-4 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            🔓 Tasdiqlash
+          </button>
+        </form>
+      </div>
     </section>
 
     <!-- ===== SIDEBAR ===== -->

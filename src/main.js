@@ -118,6 +118,7 @@ function createInitialState() {
 }
 
 let gameState = createInitialState();
+let wrongAttempts = 0;
 
 function getRoomById(roomId) {
   return rooms.find(function (room) {
@@ -339,6 +340,8 @@ function renderRoom() {
     const exitButton = createActionButton("🏁 Laboratoriyadan chiqish", activateExit);
     actionsElement.appendChild(exitButton);
   }
+
+  renderPuzzle();
 }
 
 // O'yinni bir marta tugatadi va yakuniy oynani ko'rsatadi
@@ -379,6 +382,7 @@ function restartGame() {
 // O'yinni boshlang'ich holatda ishga tushiradi
 function initializeGame() {
   gameState = createInitialState();
+  wrongAttempts = 0;
   renderRoom();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   console.log("O'yin holati:", gameState);
@@ -405,4 +409,112 @@ function startGame() {
 const startButton = document.querySelector("#start-button");
 if (startButton) {
   startButton.addEventListener("click", startGame);
+}
+
+// ============================================
+// Stage 5 — Puzzle UI va Logic (Ibrohim)
+// ============================================
+
+function getPuzzleForRoom(roomId) {
+  const roomPuzzleIds = {
+    research_lab: "research_terminal",
+    security_room: "security_override"
+  };
+
+  const puzzleId = roomPuzzleIds[roomId];
+  if (!puzzleId) {
+    return null;
+  }
+
+  return puzzles.find(function (puzzle) {
+    return puzzle.id === puzzleId;
+  });
+}
+
+function normalizeAnswer(text) {
+  return text.trim().toUpperCase();
+}
+
+function renderPuzzle() {
+  const puzzleBox = document.querySelector("#puzzle-box");
+  const titleElement = document.querySelector("#puzzle-title");
+  const clueElement = document.querySelector("#puzzle-clue");
+  const inputElement = document.querySelector("#puzzle-input");
+
+  if (!puzzleBox || !titleElement || !clueElement || !inputElement) {
+    return;
+  }
+
+  const puzzle = getPuzzleForRoom(gameState.currentRoomId);
+  if (!puzzle || gameState.progress[puzzle.resultFlag] === true) {
+    puzzleBox.classList.add("hidden");
+    return;
+  }
+
+  titleElement.textContent = "🔐 " + puzzle.title;
+  clueElement.textContent = puzzle.clue;
+  inputElement.value = "";
+  puzzleBox.classList.remove("hidden");
+}
+
+function applyPuzzleShockDamage(amount) {
+  // Agar Sarvarning takeDamage funksiyasi mavjud bo'lsa, o'shani chaqiramiz
+  if (typeof takeDamage === "function") {
+    takeDamage(amount);
+    return;
+  }
+
+  gameState.player.health = Math.max(0, gameState.player.health - amount);
+  if (gameState.player.health <= 0) {
+    endGame("lost");
+  }
+}
+
+function submitPuzzleAnswer(puzzleId, rawAnswer) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  const puzzle = puzzles.find(function (item) {
+    return item.id === puzzleId;
+  });
+  if (!puzzle) {
+    return;
+  }
+
+  const cleanedAnswer = normalizeAnswer(rawAnswer);
+  if (cleanedAnswer === "") {
+    renderFeedback("⚠️ Iltimos, avval javobni kiriting!");
+    return;
+  }
+
+  if (cleanedAnswer === normalizeAnswer(puzzle.answer)) {
+    gameState.progress[puzzle.resultFlag] = true;
+    wrongAttempts = 0;
+    renderFeedback("✅ To'g'ri! " + puzzle.title + " ochildi!");
+    renderPuzzle();
+    renderRoom();
+  } else {
+    wrongAttempts = wrongAttempts + 1;
+    // Har 3 marta noto'g'ri urinishda elektr toki -15 HP zarar beradi
+    if (wrongAttempts % 3 === 0) {
+      applyPuzzleShockDamage(15);
+      renderFeedback("⚡ 3 marta xato javob! Elektr toki urdi (-15 HP).");
+    } else {
+      renderFeedback("❌ Noto'g'ri parol. Maslahatni qayta o'qing!");
+    }
+  }
+}
+
+const puzzleForm = document.querySelector("#puzzle-form");
+if (puzzleForm) {
+  puzzleForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const puzzle = getPuzzleForRoom(gameState.currentRoomId);
+    const inputElement = document.querySelector("#puzzle-input");
+    if (!puzzle || !inputElement) {
+      return;
+    }
+    submitPuzzleAnswer(puzzle.id, inputElement.value);
+  });
 }
