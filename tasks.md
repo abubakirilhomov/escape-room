@@ -81,8 +81,8 @@
 
 ## Stage 3 — Inventory
 
-- [ ] Item yig'ish funksiyasi
-- [ ] Takroriy yig'ishni oldini olish
+- [x] Item yig'ish funksiyasi
+- [x] Takroriy yig'ishni oldini olish
 - [ ] Inventory ni state dan render qilish
 - [ ] Bo'sh inventory holati
 
