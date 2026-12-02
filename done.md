@@ -76,3 +76,4 @@
 
 - [x] **Ibrohim** (`feature/puzzles`) — `#puzzle-box` UI, `normalizeAnswer()`, `renderPuzzle()`, `submitPuzzleAnswer()` va 3 xatoda `-15 HP` (`applyPuzzleShockDamage`) qo'shildi va `main` ga birlashtirildi
 - [x] **Jahongir** (`feature/game-logic` fix) — `collectItem()` da joriy xona tekshiruvi va `endGame()` validatsiyasi qo'shildi va `main` ga birlashtirildi
+- [x] **Anisaxon** (`feature/interactive-rooms`) — `medkit`, `roomObjects` (interaktiv kartochkalar, tuzoqlar), `playSound()`, `inspectObject()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
