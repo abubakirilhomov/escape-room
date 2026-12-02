@@ -1,16 +1,130 @@
 import * as THREE from "three";
+import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Fundament — Sarvar kengaytiradi)
+// 3D SCENE ENGINE (Sarvar — feature/3d-engine)
 // ============================================
+
+const SCENE_CONFIG = {
+  eyeHeight: 1.6,
+  startX: 0,
+  startZ: 5,
+  moveSpeed: 5,
+  playerRadius: 0.4,
+  playerMinY: 0.2,
+  playerMaxY: 1.8,
+  maxDeltaSeconds: 0.1
+};
 
 let scene = null;
 let camera = null;
 let renderer = null;
+let controls = null;
+let colliders = [];
 let isInitialized = false;
 
+const movementState = {
+  forward: false,
+  backward: false,
+  left: false,
+  right: false
+};
+
+function setColliders(newColliders) {
+  if (Array.isArray(newColliders)) {
+    colliders = newColliders;
+  }
+}
+
+function resetMovementState() {
+  movementState.forward = false;
+  movementState.backward = false;
+  movementState.left = false;
+  movementState.right = false;
+}
+
+function handleKeyChange(eventCode, isPressed) {
+  if (eventCode === "KeyW" || eventCode === "ArrowUp") {
+    movementState.forward = isPressed;
+  } else if (eventCode === "KeyS" || eventCode === "ArrowDown") {
+    movementState.backward = isPressed;
+  } else if (eventCode === "KeyA" || eventCode === "ArrowLeft") {
+    movementState.left = isPressed;
+  } else if (eventCode === "KeyD" || eventCode === "ArrowRight") {
+    movementState.right = isPressed;
+  }
+}
+
+// O'yinchining (x, z) nuqtasidagi hitbox devor colliderlariga urilishini tekshiradi
+function collidesAt(targetX, targetZ) {
+  const playerBox = new THREE.Box3(
+    new THREE.Vector3(
+      targetX - SCENE_CONFIG.playerRadius,
+      SCENE_CONFIG.playerMinY,
+      targetZ - SCENE_CONFIG.playerRadius
+    ),
+    new THREE.Vector3(
+      targetX + SCENE_CONFIG.playerRadius,
+      SCENE_CONFIG.playerMaxY,
+      targetZ + SCENE_CONFIG.playerRadius
+    )
+  );
+
+  for (let i = 0; i < colliders.length; i++) {
+    const collider = colliders[i];
+    if (collider && typeof collider.intersectsBox === "function" && collider.intersectsBox(playerBox)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Qulflangan rejimda WASD bo'yicha kamerani x va z o'qlarida alohida siljitadi
+function updatePlayerMovement(deltaSeconds) {
+  if (!controls || controls.isLocked !== true || !camera) {
+    return;
+  }
+
+  const forwardInput = Number(movementState.forward) - Number(movementState.backward);
+  const rightInput = Number(movementState.right) - Number(movementState.left);
+  if (forwardInput === 0 && rightInput === 0) {
+    return;
+  }
+
+  const forwardVector = new THREE.Vector3();
+  camera.getWorldDirection(forwardVector);
+  forwardVector.y = 0;
+  if (forwardVector.lengthSq() > 0) {
+    forwardVector.normalize();
+  }
+
+  const rightVector = new THREE.Vector3();
+  rightVector.crossVectors(forwardVector, camera.up);
+  if (rightVector.lengthSq() > 0) {
+    rightVector.normalize();
+  }
+
+  const moveDirection = new THREE.Vector3();
+  moveDirection.addScaledVector(forwardVector, forwardInput);
+  moveDirection.addScaledVector(rightVector, rightInput);
+  if (moveDirection.lengthSq() > 0) {
+    moveDirection.normalize();
+  }
+
+  const stepDistance = SCENE_CONFIG.moveSpeed * deltaSeconds;
+  const nextX = camera.position.x + moveDirection.x * stepDistance;
+  if (!collidesAt(nextX, camera.position.z)) {
+    camera.position.x = nextX;
+  }
+
+  const nextZ = camera.position.z + moveDirection.z * stepDistance;
+  if (!collidesAt(camera.position.x, nextZ)) {
+    camera.position.z = nextZ;
+  }
+}
+
 export function getWorldContext() {
-  return { scene, camera, renderer };
+  return { scene, camera, renderer, controls, setColliders };
 }
 
 export function init3DScene(options = {}) {
@@ -33,7 +147,28 @@ export function init3DScene(options = {}) {
     0.1,
     100
   );
-  camera.position.set(0, 1.6, 4);
+  camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
+
+  controls = new PointerLockControls(camera, document.body);
+  scene.add(controls.object);
+
+  canvas.addEventListener("click", function () {
+    if (controls && controls.isLocked !== true) {
+      controls.lock();
+    }
+  });
+
+  controls.addEventListener("unlock", resetMovementState);
+
+  window.addEventListener("keydown", function (event) {
+    handleKeyChange(event.code, true);
+  });
+
+  window.addEventListener("keyup", function (event) {
+    handleKeyChange(event.code, false);
+  });
+
+  window.addEventListener("blur", resetMovementState);
 
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -51,7 +186,7 @@ export function init3DScene(options = {}) {
   scene.add(grid);
 
   if (typeof options.onReady === "function") {
-    options.onReady({ scene, camera, renderer });
+    options.onReady({ scene, camera, renderer, controls, setColliders });
   }
 
   window.addEventListener("resize", function () {
@@ -63,8 +198,12 @@ export function init3DScene(options = {}) {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
+  const clock = new THREE.Clock();
+
   function animate() {
     requestAnimationFrame(animate);
+    const delta = Math.min(clock.getDelta(), SCENE_CONFIG.maxDeltaSeconds);
+    updatePlayerMovement(delta);
     if (typeof options.onUpdate === "function") {
       options.onUpdate();
     }

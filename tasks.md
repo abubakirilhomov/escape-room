@@ -151,10 +151,10 @@
 - [x] `src/world/` (`scene.js`, `rooms3d.js`, `props3d.js`, `interactions.js`) yaratildi
 - [x] `docs/DECISIONS.md` (ADR-009, ADR-010) va `docs/ARCHITECTURE.md` yangilandi
 
-### Sarvar — 3D Engine (`feature/3d-engine`)
-- [ ] `PointerLockControls` va WASD harakatlanish (`src/world/scene.js`)
-- [ ] Devor colliderlari (`THREE.Box3`) bilan to'qnashuvni tekshirish
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Engine (`feature/3d-engine`) ✅ TAYYOR
+- [x] `PointerLockControls` va WASD harakatlanish (`src/world/scene.js`)
+- [x] Devor colliderlari (`THREE.Box3`) bilan to'qnashuvni tekshirish
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — 4 ta 3D Laboratoriya Xonasi (`feature/3d-rooms`)
 - [ ] 4 ta xona (pol, shift, devorlar, shift chiroqlari) (`src/world/rooms3d.js`)
