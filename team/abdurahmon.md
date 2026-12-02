@@ -1,146 +1,61 @@
-# 🎒 Abdurahmon — Inventory UI, Maslahat O'qish va Medkit Ishlatish (Stage 1 + Stage 3)
+# 🎒 Abdurahmon — 3D Buyumlar/Mebellar va Inventory UI
 
-> PUBG da backpack ochib dori (First Aid Kit) bossang HP tiklanadi, xarita/qog'oz o'qisang ma'lumot chiqadi. Sen ham **Inventory Panel** ni yaratasan va sumkadagi har bir buyumni **bosib ishlatadigan** qilasan!
+> Endi sening 2 ta zo'r vazifang bor:
+> 1. **3D Dunyoga buyumlar va mebellarni qo'yish** (`src/world/props3d.js` — Stol, Access Card, Buzilgan rozetka, Mikroskop, Medkit, Kolba, Terminal, Kamera monitori).
+> 2. **Inventory Panelni (`#inventory-panel` + `renderInventory`)** tugatish — sumkadagi buyumlarni ko'rish va `Medkit` ni bosib `+25 HP` tiklash!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/inventory-panel`
+**Branch:** `feature/3d-props`
 
-> ⚠️ **Muhim qoidalar:**
-> - `index.html` da faqat **o'zingning `<!-- ===== ABDURAHMON: Inventory Panel ===== -->` (`#inventory-panel`)** qismini to'ldir!
-> - `AGENTS.md` qoidalariga rioya qil (`innerHTML` ishlatma, `textContent` va `document.createElement` ishlat, `const`/`let`, ikkitalik qo'shtirnoq `"..."`).
+> ⚠️ **Muhim:** Faqat `src/world/props3d.js`, `index.html` (faqat `#inventory-panel`), `src/main.js` (`renderInventory`/`useInventoryItem`) va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/inventory-panel
+git checkout feature/3d-props
 ```
 
 ---
 
 ## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
 
-Agar AI agent ishlatsang, unga quyidagi xabarni ber:
-
 ```text
-AGENTS.md va team/abdurahmon.md ni o'qi.
-Biz feature/inventory-panel branchida ishlayapmiz.
-Faqat index.html (faqat #inventory-panel ichi), src/main.js va tasks.md ni o'zgartir.
+AGENTS.md, docs/DECISIONS.md va team/abdurahmon.md ni o'qi.
+Biz feature/3d-props branchida ishlayapmiz.
 
 Vazifa:
-1. index.html dagi #inventory-panel ga Tailwind class lar (bg-gray-900 rounded-lg border border-gray-700 p-4) va ichiga:
-   - <h3 class="text-md font-bold text-cyan-300 mb-2">🎒 Inventory</h3>
-   - <ul id="inventory-list" class="space-y-2">
-2. src/main.js ga qo'sh:
-   - renderInventory(): #inventory-list ni tozala (textContent = ""). Agar gameState.player.inventory bo'sh bo'lsa, "Hech narsa yo'q" li qo'sh. Aks holda har bir itemId uchun getItemById(itemId) dan item topib, ichida <button type="button"> yarating — bosilganda useInventoryItem(itemId) ni chaqirsin!
-   - useInventoryItem(itemId): agar itemId === "medkit" bo'lsa, healPlayer mavjud bo'lsa healPlayer(25) chaqirib, itemni inventory dan olib tashlasin va renderInventory() + renderFeedback("💊 Medkit ishlatildi! +25 HP") chaqirsin. Aks holda renderFeedback("🔎 " + item.name + ": " + item.description) ko'rsatsin.
-   - collectItem() va initializeGame() ichida renderInventory() chaqir.
-3. tasks.md da Abdurahmonning Stage 1 va Stage 3 checkboxlarini [x] qil.
-4. npm run build bilan tekshir va feature/inventory-panel branchiga commit & push qil (main ga tegma!).
+1. src/world/props3d.js da buildLaboratoryProps(scene) funksiyasini yoz (three dan * as THREE import qil):
+   Xona koordinatalariga mos 3D obyektlarni yarat va har bir interaktiv Mesh ning userData siga objectId va label ber:
+   - Reception (z: 0..10):
+     - Qabul stoli (x: 2.5, z: 5) + ustida yaltiroq ko'k Access Card: userData = { objectId: "reception_desk", label: "🗄️ Access Card ni olish" }
+     - Devor e'loni (x: -4.8, y: 1.8, z: 4): userData = { objectId: "wall_notice", label: "📋 Devor e'lonini o'qish" }
+     - Buzilgan rozetka (x: 4.8, y: 1.0, z: 2): userData = { objectId: "broken_outlet", label: "🔌 Buzilgan rozetka" }
+   - Research Lab (z: -10..0):
+     - Laboratoriya jurnali (x: -2.5, z: -4): userData = { objectId: "lab_journal", label: "📄 Laboratoriya jurnali" }
+     - Mikroskop + Override Chip (x: 2.5, z: -5): userData = { objectId: "microscope_table", label: "🔬 Mikroskop stoli" }
+     - Apteka qutisi Medkit (x: -4.6, y: 1.5, z: -7): userData = { objectId: "medicine_cabinet", label: "🩺 Medkit olish" }
+     - Xavfli kolba (x: 0, z: -6): userData = { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" }
+     - 3D Kompyuter Terminali (x: 3.5, z: -8.5): userData = { actionType: "puzzle", label: "💻 Terminal parolini kiritish" }
+   - Security Room (z: -20..-10):
+     - Kamera monitori (x: -3.5, z: -14): userData = { objectId: "camera_monitor", label: "📹 Kamera monitori" }
+     - Xavfsizlik konsoli (x: 3.5, z: -15): userData = { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" }
+   - Yaratilgan barcha interaktiv Mesh larni massivda qaytar.
+2. index.html dagi #inventory-panel ichiga sarlavha ("🎒 Inventory") va <ul id="inventory-list"> qo'sh.
+3. src/main.js da renderInventory() va useInventoryItem(itemId) (Medkit +25 HP, qolgan buyumlar tavsifini Log da chiqarish) ni qo'sh va collectItem() hamda initializeGame() ga ula.
+4. tasks.md da Abdurahmonning checkboxlarini [x] qil.
+5. npm run build bilan tekshir va feature/3d-props branchiga commit & push qil (main ga tegma!).
 ```
-
----
-
-## ✅ 1-qism: HTML (`index.html` — faqat `#inventory-panel` ichi)
-
-```html
-      <!-- ===== ABDURAHMON: Inventory Panel ===== -->
-      <section id="inventory-panel" class="bg-gray-900 rounded-lg border border-gray-700 p-4">
-        <h3 class="text-md font-bold text-cyan-300 mb-2">🎒 Inventory</h3>
-        <ul id="inventory-list" class="space-y-2">
-          <li class="text-gray-500 text-sm italic">Hech narsa yo'q</li>
-        </ul>
-      </section>
-```
-
----
-
-## ✅ 2-qism: JavaScript (`src/main.js`)
-
-```js
-function useInventoryItem(itemId) {
-  if (gameState.status !== "playing") {
-    return;
-  }
-
-  const item = getItemById(itemId);
-  if (!item) {
-    return;
-  }
-
-  if (itemId === "medkit") {
-    if (gameState.player.health >= GAME_CONFIG.initialHealth) {
-      renderFeedback("❤️ Joningiz allaqachon to'liq (100 HP).");
-      return;
-    }
-
-    if (typeof healPlayer === "function") {
-      healPlayer(25);
-    } else {
-      gameState.player.health = Math.min(GAME_CONFIG.initialHealth, gameState.player.health + 25);
-    }
-
-    gameState.player.inventory = gameState.player.inventory.filter(function (id) {
-      return id !== "medkit";
-    });
-    renderInventory();
-    renderFeedback("🩺 Medkit ishlatildi! +25 HP tiklandi.");
-    return;
-  }
-
-  renderFeedback("🔎 " + item.name + ": " + item.description);
-}
-
-function renderInventory() {
-  const listElement = document.querySelector("#inventory-list");
-  if (!listElement) {
-    return;
-  }
-
-  listElement.textContent = "";
-
-  if (gameState.player.inventory.length === 0) {
-    const emptyItem = document.createElement("li");
-    emptyItem.className = "text-gray-500 text-sm italic";
-    emptyItem.textContent = "Hech narsa yo'q";
-    listElement.appendChild(emptyItem);
-    return;
-  }
-
-  gameState.player.inventory.forEach(function (itemId) {
-    const item = getItemById(itemId);
-    if (!item) {
-      return;
-    }
-
-    const listItem = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "w-full text-left text-gray-200 text-sm bg-gray-800 hover:bg-gray-700 rounded-lg p-2.5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400";
-    button.textContent = "📦 " + item.name;
-    button.addEventListener("click", function () {
-      useInventoryItem(itemId);
-    });
-
-    listItem.appendChild(button);
-    listElement.appendChild(listItem);
-  });
-}
-```
-Shuningdek:
-- `collectItem()` oxirida `renderInventory();` chaqir.
-- `initializeGame()` ichida `renderInventory();` chaqir.
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da o'yinni boshla → Inventory da `"Hech narsa yo'q"` ko'rinadi.
-2. `"Access Card ni olish"` ni bos → Inventory da `"📦 Access Card"` paydo bo'ladi!
-3. `"📦 Access Card"` ni bos → **📋 Log** da `"🔎 Access Card: LEVEL 1 yozuvli xodim kartasi."` chiqadi!
-4. `npm run build` xatosiz o'tsin.
-5. Commit va push qil:
+1. `npm run dev` da xonalar ichida 3D stol, karta, medkit, kolba va terminallar ko'rinadi.
+2. Buyum olinganda o'ng tarafdagi `#inventory-panel` da paydo bo'ladi, `Medkit` bosilganda `+25 HP` tiklanadi.
+3. `npm run build` xatosiz o'tsin.
+4. Commit va push:
    ```bash
-   git add index.html src/main.js tasks.md
-   git commit -m "Stage 1-3: inventory panel, renderInventory va useInventoryItem qo'shildi"
-   git push origin feature/inventory-panel
+   git add src/world/props3d.js index.html src/main.js tasks.md
+   git commit -m "feat(3d): 3D buyumlar, mebellar va Inventory UI qo'shildi"
+   git push origin feature/3d-props
    ```

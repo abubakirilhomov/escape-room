@@ -1,4 +1,8 @@
 import "./style.css";
+import { init3DScene } from "./world/scene.js";
+import { buildLaboratoryRooms } from "./world/rooms3d.js";
+import { buildLaboratoryProps } from "./world/props3d.js";
+import { init3DInteractions } from "./world/interactions.js";
 
 // ============================================
 // ESCAPE ROOM: SECRET LABORATORY
@@ -762,8 +766,36 @@ function startGame() {
   }
 
   startScreen.classList.add("hidden");
+
+  const crosshair = document.querySelector("#crosshair");
+  if (crosshair) {
+    crosshair.classList.remove("hidden");
+  }
+
+  let updateInteractions = null;
+  init3DScene({
+    onReady: function (ctx) {
+      const wallColliders = buildLaboratoryRooms(ctx.scene);
+      const interactableMeshes = buildLaboratoryProps(ctx.scene);
+      updateInteractions = init3DInteractions(ctx.camera, interactableMeshes, {
+        inspectObject: inspectObject,
+        moveToRoom: moveToRoom,
+        activateExit: activateExit,
+        openPuzzle: renderPuzzle
+      });
+      if (ctx.setColliders && Array.isArray(wallColliders)) {
+        ctx.setColliders(wallColliders);
+      }
+    },
+    onUpdate: function () {
+      if (typeof updateInteractions === "function") {
+        updateInteractions();
+      }
+    }
+  });
+
   startTimer();
-  renderFeedback("O'yin boshlandi! Xonani tekshiring.");
+  renderFeedback("O'yin boshlandi! WASD bilan yuring, sichqoncha bilan qarang.");
 }
 
 const startButton = document.querySelector("#start-button");

@@ -140,3 +140,38 @@
 
 - [ ] `localStorage` bilan best time
 - [ ] Qo'shimcha xonalar
+
+---
+
+## Stage 9 — 3D Escape Room Sprint (Three.js) ⬅️ hozirgi bosqich
+
+### Fundament ✅ TAYYOR
+- [x] `three` kutubxonasi o'rnatildi (`package.json`)
+- [x] `index.html` ga `<canvas id="game-canvas">`, `#crosshair` va 3D HUD overlay qo'shildi
+- [x] `src/world/` (`scene.js`, `rooms3d.js`, `props3d.js`, `interactions.js`) yaratildi
+- [x] `docs/DECISIONS.md` (ADR-009, ADR-010) va `docs/ARCHITECTURE.md` yangilandi
+
+### Sarvar — 3D Engine (`feature/3d-engine`)
+- [ ] `PointerLockControls` va WASD harakatlanish (`src/world/scene.js`)
+- [ ] Devor colliderlari (`THREE.Box3`) bilan to'qnashuvni tekshirish
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Anisaxon — 4 ta 3D Laboratoriya Xonasi (`feature/3d-rooms`)
+- [ ] 4 ta xona (pol, shift, devorlar, shift chiroqlari) (`src/world/rooms3d.js`)
+- [ ] 3 ta eshik va Chiqish eshigi (`userData.actionType`) + colliderlar
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+
+### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`)
+- [ ] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
+- [ ] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+
+### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`)
+- [ ] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
+- [ ] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
+- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+
+### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`)
+- [ ] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
+- [ ] `#sequence-puzzle` (4 ta rangli tugma `🔵→🟡→🔴→🟢`, xatoda `-10 HP`)
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`

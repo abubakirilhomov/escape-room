@@ -1,59 +1,61 @@
-# 🌸 Anisaxon — Ovozni Boshqarish Tugmasi (Sound Toggle — Stage 8)
+# 🌸 Anisaxon — 4 ta 3D Laboratoriya Xonasi va Eshiklar
 
-> Sening interaktiv xona obyektlaring va Web Audio ovoz effektlaring `main` ga qo'shildi! 👏 Endi o'yinchi xohlasa ovozni o'chirib-yoqa olishi uchun **Sound Toggle** tugmasini qo'shamiz (`docs/ROADMAP.md` Stage 8).
+> Sening interaktiv kartochkalaring va ovozlaring `main` ga qo'shildi! 👏 Endi **Three.js da 4 ta haqiqiy 3D laboratoriya xonasi** ni quramiz (`src/world/rooms3d.js`)!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/sound-toggle`
+**Branch:** `feature/3d-rooms`
 
-> ⚠️ **Muhim qoidalar:**
-> - `index.html` fayliga **tegma**! Tugmani `src/main.js` orqali `#feedback-panel` ichiga qo'shamiz, shunda boshqalar bilan merge conflict chiqmaydi.
-> - `AGENTS.md` qoidalariga rioya qil (`const`/`let`, ikkitalik qo'shtirnoq `"..."`, `textContent` ishlat, inline JS yo'q).
+> ⚠️ **Muhim:** Faqat `src/world/rooms3d.js` va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/sound-toggle
+git checkout feature/3d-rooms
 ```
+
+---
+
+## 🗺️ 3D Xarita Koordinatalari (Jamoa kelishuvi)
+
+Barcha 4 ta xona `z` o'qi bo'ylab ketma-ket joylashadi (kengligi `10m`: `x = -5 .. +5`, balandligi `4m`: `y = 0 .. 4`):
+1. **Reception (`reception`):** `z = 0` dan `z = 10` gacha. Eshik `z = 0` da (`x = -1..+1`).
+2. **Research Lab (`research_lab`):** `z = -10` dan `z = 0` gacha. Eshik `z = -10` da.
+3. **Security Room (`security_room`):** `z = -20` dan `z = -10` gacha. Eshik `z = -20` da.
+4. **Emergency Exit (`emergency_exit`):** `z = -28` dan `z = -20` gacha (`x = -4..+4`). Chiqish eshigi `z = -28` da.
 
 ---
 
 ## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
 
-Agar AI agent ishlatsang, unga quyidagi xabarni ber:
-
 ```text
-AGENTS.md va team/anisaxon.md ni o'qi.
-Biz feature/sound-toggle branchida ishlayapmiz.
-Faqat src/main.js va tasks.md ni o'zgartir (index.html ga tegma!).
+AGENTS.md, docs/DECISIONS.md va team/anisaxon.md ni o'qi.
+Biz feature/3d-rooms branchida ishlayapmiz.
+Faqat src/world/rooms3d.js va tasks.md ni o'zgartir.
 
-Vazifa (src/main.js da):
-1. let isSoundEnabled = true; holat o'zgaruvchisini qo'sh.
-2. playSound(type) funksiyasining eng boshiga tekshiruv qo'sh:
-   if (!isSoundEnabled) { return; }
-3. renderSoundToggle() funksiyasini yoz:
-   - #sound-toggle-btn tugmasini top; agar hali yaratilmagan bo'lsa, document.createElement("button") bilan yaratib, #feedback-panel ning oxiriga (appendChild) qo'shsin va click listenerda toggleSound() ni chaqirsin.
-   - Tugma matni: isSoundEnabled bo'lsa "🔊 Ovoz: Yoqilgan", aks holda "🔇 Ovoz: O'chirilgan".
-   - Tailwind klasslari: mt-3 w-full text-xs font-semibold py-2 px-3 rounded-lg border border-gray-700 bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors cursor-pointer.
-4. toggleSound() funksiyasini yoz:
-   - isSoundEnabled = !isSoundEnabled;
-   - renderSoundToggle();
-   - Agar isSoundEnabled bo'lsa playSound("collect") va renderFeedback("🔊 Ovoz effektlari yoqildi."), aks holda renderFeedback("🔇 Ovoz effektlari o'chirildi.").
-5. initializeGame() ichida renderSoundToggle() ni chaqir.
-6. tasks.md da Anisaxonning Stage 8 (Sound toggle) checkboxini [x] qil.
-7. npm run build bilan tekshir va feature/sound-toggle branchiga commit & push qil (main ga tegma!).
+Vazifa (src/world/rooms3d.js da):
+1. three dan * as THREE ni import qil.
+2. buildLaboratoryRooms(scene) funksiyasini yoz:
+   - 4 ta xonaning pol, shift, chap/o'ng/orqa devorlarini MeshStandardMaterial (ilmiy laboratoriya ranglari: to'q kulrang, cyan chiziqlar) bilan qur.
+   - Har bir xonaga shiftdan PointLight qo'sh (Reception: cyan, Research Lab: oq-moviy, Security Room: qizil/amber, Emergency Exit: yashil).
+   - Xonalar orasidagi devorlarda eshik teshigi (kengligi 2m, x: -1..+1) va eshik Mesh ini yarat:
+     - Eshik 1 (z = 0): userData = { actionType: "door", targetRoomId: "research_lab", label: "🚪 Research Lab eshigi" }
+     - Eshik 2 (z = -10): userData = { actionType: "door", targetRoomId: "security_room", label: "🚪 Security Room eshigi" }
+     - Eshik 3 (z = -20): userData = { actionType: "door", targetRoomId: "emergency_exit", label: "🚪 Emergency Exit eshigi" }
+     - Chiqish eshigi (z = -27.8): userData = { actionType: "exit", label: "🏁 Laboratoriyadan chiqish" }
+   - Devorlar uchun THREE.Box3 colliderlar massivini yaratib qaytar (eshik ochilganda uning colliderini o'chirish uchun eshik meshiga userData.collider biriktir).
+3. tasks.md da Anisaxonning feature/3d-rooms checkboxlarini [x] qil.
+4. npm run build bilan tekshir va feature/3d-rooms branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da o'yinni och → **Log** paneli ostida `"🔊 Ovoz: Yoqilgan"` tugmasi ko'rinadi.
-2. Tugmani bos → `"🔇 Ovoz: O'chirilgan"` ga o'zgaradi va buyum/tuzoq bosilganda ovoz chiqmaydi.
-3. Yana bos → `"🔊 Ovoz: Yoqilgan"` ga qaytadi va ovoz ishlaydi!
-4. `npm run build` xatosiz o'tsin.
-5. Commit va push qil:
+1. `npm run dev` da o'yinni boshla → 3D laboratoriya xonalari, devorlar, shift chiroqlari va eshiklar ko'rinishi kerak!
+2. `npm run build` xatosiz o'tsin.
+3. Commit va push:
    ```bash
-   git add src/main.js tasks.md
-   git commit -m "Stage 8: ovozni o'chirib-yoqish tugmasi (sound toggle) qo'shildi"
-   git push origin feature/sound-toggle
+   git add src/world/rooms3d.js tasks.md
+   git commit -m "feat(3d): 4 ta 3D laboratoriya xonasi, yorug'lik va eshiklar qo'shildi"
+   git push origin feature/3d-rooms
    ```

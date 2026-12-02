@@ -82,24 +82,15 @@ escape-room/
 │   └── sounds/
 └── src/
     ├── style.css
-    ├── main.js
-    ├── data/
-    │   ├── rooms.js
-    │   ├── items.js
-    │   └── puzzles.js
-    ├── state/
-    │   └── gameState.js
-    ├── logic/
-    │   ├── inventory.js
-    │   ├── navigation.js
-    │   ├── puzzles.js
-    │   └── timer.js
-    └── ui/
-        ├── render.js
-        └── events.js
+    ├── main.js          ← gameState, logic, HUD rendering, events
+    └── world/
+        ├── scene.js         ← Three.js scene, camera, PointerLockControls, WASD
+        ├── rooms3d.js       ← 4 ta 3D laboratoriya xonasi va devor colliderlari
+        ├── props3d.js       ← 3D buyumlar, mebellar va tuzoqlar
+        └── interactions.js  ← Raycaster (+ nishon) va E/click o'zaro ta'sir
 ```
 
-Do not create this modular structure before students understand functions, objects, arrays and imports/exports.
+Existing `gameState` remains the single source of truth; the 3D world reads state and calls existing game logic functions (`inspectObject`, `moveToRoom`, `collectItem`, `takeDamage`).
 
 ## 4. Responsibilities
 

@@ -108,3 +108,30 @@ This file records decisions that should not be changed silently.
 - Each new library must be recorded as a decision in this file.
 - Libraries must not replace JavaScript fundamentals the student needs to practice.
 - Prefer lightweight, well-documented libraries.
+
+## ADR-009 — Use Three.js for 3D WebGL Rendering
+
+**Status:** Accepted
+
+**Decision:** Use Three.js (`three`) for 3D first-person exploration in the laboratory.
+
+**Reason:** A 3D playable environment with WASD movement (`PointerLockControls`) and object targeting (`Raycaster`) significantly improves gameplay while keeping Vanilla JS + Vite architecture. Three.js is lightweight, well-documented, and supported well by AI coding assistants.
+
+**Consequences:**
+- `three` is a production dependency in `package.json`.
+- A full-screen `<canvas id="game-canvas">` renders behind the Tailwind HUD overlay.
+- Existing `gameState`, items, rooms, puzzles, timer, and audio logic remain the source of truth.
+
+## ADR-010 — Modularize 3D World Code into `src/world/`
+
+**Status:** Accepted
+
+**Decision:** Place 3D engine, rooms, props, and raycaster interactions in ES modules under `src/world/`.
+
+**Reason:** 3D scene setup, room geometry, and interaction logic would make `src/main.js` too large and cause merge conflicts between team members.
+
+**Consequences:**
+- `src/world/scene.js` manages Three.js engine, camera, lighting, and movement.
+- `src/world/rooms3d.js` builds the 4 laboratory rooms and wall colliders.
+- `src/world/props3d.js` builds interactive 3D props and items.
+- `src/world/interactions.js` handles Raycaster targeting and `E` / click actions.

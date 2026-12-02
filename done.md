@@ -85,3 +85,16 @@
 ### Qabul qilingan ishlar
 
 - [x] **Sarvar** (`feature/header-status`) — `#game-header` (Health bar, `30:00` countdown timer, joriy xona), `formatTime()`, `renderStatus()`, `startTimer()`, `stopTimer()`, `takeDamage()`, `healPlayer()` qo'shildi va `main` ga birlashtirildi
+
+---
+
+## Stage 9 — 3D Escape Room Fundament (Three.js) — 2026-12-02
+
+### Tayyorlangan fundament
+
+- [x] `three` kutubxonasi o'rnatildi (`package.json`, `package-lock.json`)
+- [x] `index.html` — `<canvas id="game-canvas">`, `#crosshair`, `#interaction-prompt` va 3D HUD overlay qatlami
+- [x] `src/world/scene.js`, `rooms3d.js`, `props3d.js`, `interactions.js` modullari yaratildi
+- [x] `src/main.js` — `startGame()` ichida 3D sahna ishga tushirildi
+- [x] `docs/DECISIONS.md` (ADR-009, ADR-010) va `docs/ARCHITECTURE.md` yangilandi
+- [x] Barcha 5 o'quvchi uchun 3D branchlar va AI agent promptlari (`team/*.md`) tayyorlandi
