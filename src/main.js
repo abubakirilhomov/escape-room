@@ -9,7 +9,11 @@ import "./style.css";
 const GAME_CONFIG = {
   initialHealth: 100,
   initialTimeSeconds: 1800,
-  startingRoomId: "reception"
+  startingRoomId: "reception",
+  mediumHealthThreshold: 50,
+  lowHealthThreshold: 25,
+  warningTimeSeconds: 60,
+  timerTickMs: 1000
 };
 
 // Buyumlar ro'yxati
@@ -203,6 +207,7 @@ function createInitialState() {
 
 let gameState = createInitialState();
 let wrongAttempts = 0;
+let timerIntervalId = null;
 let audioContext = null;
 
 function playSound(type) {
@@ -289,6 +294,100 @@ function renderFeedback(message) {
     throw new Error("Feedback panel uchun kerakli HTML elementi topilmadi.");
   }
   feedbackElement.textContent = message;
+}
+
+// Sekundlarni MM:SS ko'rinishiga o'tkazadi
+function formatTime(totalSeconds) {
+  const safeSeconds = Math.max(0, totalSeconds);
+  const minutes = Math.floor(safeSeconds / 60);
+  const seconds = safeSeconds % 60;
+  const minText = String(minutes).padStart(2, "0");
+  const secText = String(seconds).padStart(2, "0");
+  return minText + ":" + secText;
+}
+
+// Yuqori status panelini (health, timer, joriy xona) yangilaydi
+function renderStatus() {
+  const healthValueEl = document.querySelector("#health-value");
+  const healthBarEl = document.querySelector("#health-bar");
+  const timerValueEl = document.querySelector("#timer-value");
+  const roomNameEl = document.querySelector("#current-room-name");
+
+  if (healthValueEl) {
+    healthValueEl.textContent = String(gameState.player.health);
+  }
+  if (healthBarEl) {
+    healthBarEl.style.width = gameState.player.health + "%";
+    healthBarEl.classList.remove("bg-green-500", "bg-amber-500", "bg-red-500");
+    if (gameState.player.health > GAME_CONFIG.mediumHealthThreshold) {
+      healthBarEl.classList.add("bg-green-500");
+    } else if (gameState.player.health > GAME_CONFIG.lowHealthThreshold) {
+      healthBarEl.classList.add("bg-amber-500");
+    } else {
+      healthBarEl.classList.add("bg-red-500");
+    }
+  }
+  if (timerValueEl) {
+    timerValueEl.textContent = formatTime(gameState.timeLeft);
+    timerValueEl.classList.toggle("text-red-400", gameState.timeLeft <= GAME_CONFIG.warningTimeSeconds);
+    timerValueEl.classList.toggle("text-amber-400", gameState.timeLeft > GAME_CONFIG.warningTimeSeconds);
+  }
+  if (roomNameEl) {
+    const room = getCurrentRoom();
+    if (room) {
+      roomNameEl.textContent = room.name;
+    }
+  }
+}
+
+// Faol taymerni to'xtatadi
+function stopTimer() {
+  if (timerIntervalId !== null) {
+    clearInterval(timerIntervalId);
+    timerIntervalId = null;
+  }
+}
+
+// Har soniyada orqaga sanovchi taymerni ishga tushiradi
+function startTimer() {
+  stopTimer();
+  timerIntervalId = setInterval(function () {
+    if (gameState.status !== "playing") {
+      stopTimer();
+      return;
+    }
+    gameState.timeLeft = gameState.timeLeft - 1;
+    if (gameState.timeLeft <= 0) {
+      gameState.timeLeft = 0;
+      renderStatus();
+      stopTimer();
+      endGame("lost");
+      return;
+    }
+    renderStatus();
+  }, GAME_CONFIG.timerTickMs);
+}
+
+// O'yinchi sog'lig'ini kamaytiradi va 0 ga tushsa o'yinni tugatadi
+function takeDamage(amount) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+  gameState.player.health = Math.max(0, gameState.player.health - amount);
+  renderStatus();
+  if (gameState.player.health <= 0) {
+    stopTimer();
+    endGame("lost");
+  }
+}
+
+// O'yinchi sog'lig'ini tiklaydi (boshlang'ich qiymatdan oshmaydi)
+function healPlayer(amount) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+  gameState.player.health = Math.min(GAME_CONFIG.initialHealth, gameState.player.health + amount);
+  renderStatus();
 }
 
 function hasItem(itemId) {
@@ -405,6 +504,7 @@ function moveToRoom(targetRoomId) {
 
   gameState.currentRoomId = targetRoomId;
   renderRoom();
+  renderStatus();
   renderFeedback("🚪 Siz " + targetRoom.name + " xonasiga kirdingiz.");
 }
 
@@ -602,6 +702,7 @@ function endGame(resultStatus) {
   if (resultStatus === "won") {
     playSound("win");
   }
+  stopTimer();
 
   const endingSection = document.querySelector("#game-ending");
   const endingTitle = document.querySelector("#ending-title");
@@ -614,6 +715,9 @@ function endGame(resultStatus) {
   if (resultStatus === "won") {
     endingTitle.textContent = "🏆 Tabriklaymiz!";
     endingMessage.textContent = "Siz laboratoriyadan muvaffaqiyatli chiqdingiz!";
+  } else if (gameState.player.health <= 0) {
+    endingTitle.textContent = "💀 Sog'lig'ingiz tugadi!";
+    endingMessage.textContent = "Afsuski, sog'lig'ingiz 0 ga tushib qoldi. Qaytadan urinib ko'ring!";
   } else {
     endingTitle.textContent = "💥 Vaqt tugadi!";
     endingMessage.textContent = "Afsuski, laboratoriya bloklanib qoldi. Qaytadan urinib ko'ring!";
@@ -629,13 +733,16 @@ function restartGame() {
     endingSection.classList.add("hidden");
   }
   initializeGame();
+  startTimer();
 }
 
 // O'yinni boshlang'ich holatda ishga tushiradi
 function initializeGame() {
+  stopTimer();
   gameState = createInitialState();
   wrongAttempts = 0;
   renderRoom();
+  renderStatus();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   console.log("O'yin holati:", gameState);
 }
@@ -655,6 +762,7 @@ function startGame() {
   }
 
   startScreen.classList.add("hidden");
+  startTimer();
   renderFeedback("O'yin boshlandi! Xonani tekshiring.");
 }
 

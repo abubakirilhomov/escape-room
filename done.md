@@ -77,3 +77,11 @@
 - [x] **Ibrohim** (`feature/puzzles`) — `#puzzle-box` UI, `normalizeAnswer()`, `renderPuzzle()`, `submitPuzzleAnswer()` va 3 xatoda `-15 HP` (`applyPuzzleShockDamage`) qo'shildi va `main` ga birlashtirildi
 - [x] **Jahongir** (`feature/game-logic` fix) — `collectItem()` da joriy xona tekshiruvi va `endGame()` validatsiyasi qo'shildi va `main` ga birlashtirildi
 - [x] **Anisaxon** (`feature/interactive-rooms`) — `medkit`, `roomObjects` (interaktiv kartochkalar, tuzoqlar), `playSound()`, `inspectObject()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
+
+---
+
+## Stage 6 — Timer and game endings — 2026-12-02
+
+### Qabul qilingan ishlar
+
+- [x] **Sarvar** (`feature/header-status`) — `#game-header` (Health bar, `30:00` countdown timer, joriy xona), `formatTime()`, `renderStatus()`, `startTimer()`, `stopTimer()`, `takeDamage()`, `healPlayer()` qo'shildi va `main` ga birlashtirildi
