@@ -62,7 +62,23 @@
 
   <!-- ===== SARVAR: Header va Status Bar ===== -->
   <header id="game-header" class="bg-gray-900 border-b border-gray-700 p-4">
-    <!-- TODO: Game title, health display, timer display -->
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <h1 class="text-xl font-bold text-cyan-400">🔬 Secret Laboratory</h1>
+      <div class="flex flex-wrap items-center gap-5">
+        <div id="current-room-label" class="text-sm text-gray-400">
+          📍 <span id="current-room-name" class="text-gray-200 font-semibold">Reception</span>
+        </div>
+        <div id="health-display" class="flex items-center gap-2 text-sm">
+          <span>❤️ <span id="health-value" class="font-mono font-bold text-green-400">100</span></span>
+          <div class="w-20 h-2.5 bg-gray-800 rounded-full overflow-hidden border border-gray-700">
+            <div id="health-bar" class="h-full bg-green-500 transition-all" style="width: 100%"></div>
+          </div>
+        </div>
+        <div id="timer-display" class="text-sm">
+          ⏱️ <span id="timer-value" class="font-mono font-bold text-amber-400">30:00</span>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- ===== MAIN GAME LAYOUT ===== -->

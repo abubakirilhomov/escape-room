@@ -11,12 +11,12 @@
 
 ## Stage 1 — Static game interface ⬅️ hozirgi bosqich
 
-### Sarvar — Header va Status Bar (`feature/header-status`)
-- [ ] Game title qo'shish
-- [ ] Health display (❤️ 100, yashil)
-- [ ] Timer display (⏱️ 30:00, sariq)
-- [ ] Responsive layout (flex, justify-between)
-- [ ] Batafsil: `team/sarvar.md`
+### Sarvar — Header va Status Bar (`feature/header-status`) ✅ TAYYOR
+- [x] Game title qo'shish
+- [x] Health display (❤️ 100, yashil)
+- [x] Timer display (⏱️ 30:00, sariq)
+- [x] Responsive layout (flex, justify-between)
+- [x] Batafsil: `team/sarvar.md`
 
 ### Ibrohim — Room Panel (`feature/room-panel`) ✅ TAYYOR
 - [x] Room title va description qo'shish
@@ -116,11 +116,11 @@
 
 ## Stage 6 — Timer and game endings
 
-### Sarvar — Header, Countdown Timer va Health (`feature/header-status`)
-- [ ] `#game-header` ichida title, health bar, timer va joriy xona (`index.html`)
-- [ ] `formatTime()`, `renderStatus()`, `startTimer()`, `stopTimer()` (`src/main.js`)
-- [ ] `takeDamage(amount)` va `healPlayer(amount)` (HP <= 0 da mag'lubiyat)
-- [ ] Batafsil: `team/sarvar.md`
+### Sarvar — Header, Countdown Timer va Health (`feature/header-status`) ✅ TAYYOR
+- [x] `#game-header` ichida title, health bar, timer va joriy xona (`index.html`)
+- [x] `formatTime()`, `renderStatus()`, `startTimer()`, `stopTimer()` (`src/main.js`)
+- [x] `takeDamage(amount)` va `healPlayer(amount)` (HP <= 0 da mag'lubiyat)
+- [x] Batafsil: `team/sarvar.md`
 
 ## Stage 7 — Polish and playtesting
 
