@@ -31,6 +31,12 @@ const items = [
     name: "Override Chip",
     description: "Xavfsizlik tizimini o'chirish uchun maxsus chip (kod: 4827).",
     roomId: "research_lab"
+  },
+  {
+    id: "medkit",
+    name: "Medkit",
+    description: "Birinchi yordam qutisi (+25 HP).",
+    roomId: "research_lab"
   }
 ];
 
@@ -52,7 +58,7 @@ const rooms = [
     id: "research_lab",
     name: "Research Laboratory",
     description: "Ilmiy laboratoriya. Stol ustida qog'oz va kompyuter terminali turibdi.",
-    itemIds: ["research_note", "override_chip"],
+    itemIds: ["research_note", "override_chip", "medkit"],
     exits: [
       {
         targetRoomId: "security_room",
@@ -78,6 +84,83 @@ const rooms = [
     description: "Favqulodda chiqish eshigi! Xavfsizlik o'chirilgan bo'lsa, chiqib ketishingiz mumkin.",
     itemIds: [],
     exits: []
+  }
+];
+
+const roomObjects = [
+  {
+    id: "reception_desk",
+    roomId: "reception",
+    name: "Qabul stoli",
+    icon: "🗄️",
+    description: "Stol ustidagi xodim kartasini tekshiring.",
+    type: "item",
+    itemId: "access_card"
+  },
+  {
+    id: "wall_notice",
+    roomId: "reception",
+    name: "Devor e'loni",
+    icon: "📋",
+    description: "E'londagi muhim ko'rsatmani o'qing.",
+    type: "clue",
+    message: "Eslatma: Research Lab ga kirish uchun Level 1 karta kerak."
+  },
+  {
+    id: "broken_outlet",
+    roomId: "reception",
+    name: "Buzilgan rozetka",
+    icon: "🔌",
+    description: "Uchqun chiqayotgan rozetkaga ehtiyot bo'ling!",
+    type: "trap",
+    damage: 10,
+    message: "Rozetkadan tok urdi! -10 HP. Bu tuzoq endi zararsiz."
+  },
+  {
+    id: "lab_journal",
+    roomId: "research_lab",
+    name: "Laboratoriya jurnali",
+    icon: "📄",
+    description: "Stoldagi tadqiqot qaydlarini toping.",
+    type: "item",
+    itemId: "research_note"
+  },
+  {
+    id: "microscope_table",
+    roomId: "research_lab",
+    name: "Mikroskop stoli",
+    icon: "🔬",
+    description: "Mikroskop yonidagi xavfsizlik chipini oling.",
+    type: "item",
+    itemId: "override_chip"
+  },
+  {
+    id: "medicine_cabinet",
+    roomId: "research_lab",
+    name: "Apteka qutisi",
+    icon: "🩺",
+    description: "Favqulodda yordam qutisini toping.",
+    type: "item",
+    itemId: "medkit"
+  },
+  {
+    id: "hazardous_flask",
+    roomId: "research_lab",
+    name: "Xavfli kolba",
+    icon: "🧪",
+    description: "Yorlig'i shikastlangan kolbaga tegmang.",
+    type: "trap",
+    damage: 15,
+    message: "Kolba yorilib, xavfli bug' tarqaldi! -15 HP. Xavf bartaraf etildi."
+  },
+  {
+    id: "camera_monitor",
+    roomId: "security_room",
+    name: "Kamera monitori",
+    icon: "📹",
+    description: "Kuzatuv yozuvidagi simlar ketma-ketligini ko'ring.",
+    type: "clue",
+    message: "Xavfsizlik simlari tartibi: 🔵 Ko'k → 🟡 Sariq → 🔴 Qizil → 🟢 Yashil."
   }
 ];
 
@@ -110,6 +193,7 @@ function createInitialState() {
     currentRoomId: GAME_CONFIG.startingRoomId,
     timeLeft: GAME_CONFIG.initialTimeSeconds,
     status: "playing",
+    inspectedObjectIds: [],
     progress: {
       researchTerminalUnlocked: false,
       securityDisabled: false
@@ -118,6 +202,68 @@ function createInitialState() {
 }
 
 let gameState = createInitialState();
+let audioContext = null;
+
+function playSound(type) {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    console.warn("Bu brauzer Web Audio API ni qo'llab-quvvatlamaydi.");
+    return;
+  }
+
+  try {
+    if (!audioContext) {
+      audioContext = new AudioContextConstructor();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume().catch(function (error) {
+        console.error("Ovoz kontekstini ishga tushirib bo'lmadi:", error);
+      });
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const startTime = audioContext.currentTime;
+    let duration = 0.2;
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.07, startTime + 0.02);
+
+    if (type === "collect") {
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(520, startTime);
+      oscillator.frequency.exponentialRampToValueAtTime(780, startTime + 0.12);
+      duration = 0.16;
+    } else if (type === "error") {
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(180, startTime);
+    } else if (type === "damage") {
+      oscillator.type = "sawtooth";
+      oscillator.frequency.setValueAtTime(140, startTime);
+      duration = 0.28;
+    } else if (type === "win") {
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(523, startTime);
+      oscillator.frequency.setValueAtTime(659, startTime + 0.12);
+      oscillator.frequency.setValueAtTime(784, startTime + 0.24);
+      duration = 0.48;
+    } else {
+      console.error("Noma'lum ovoz effekti:", type);
+      oscillator.disconnect();
+      gain.disconnect();
+      return;
+    }
+
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    oscillator.start(startTime);
+    oscillator.stop(startTime + duration);
+  } catch (error) {
+    console.error("Ovoz effektini ijro etib bo'lmadi:", error);
+  }
+}
 
 function getRoomById(roomId) {
   return rooms.find(function (room) {
@@ -151,21 +297,22 @@ function hasItem(itemId) {
 // Buyumni dublikatsiz ravishda inventarga qo'shadi
 function collectItem(itemId) {
   if (gameState.status !== "playing") {
-    return;
+    return false;
   }
 
   const item = getItemById(itemId);
   if (!item) {
-    return;
+    return false;
   }
 
   if (hasItem(itemId)) {
     renderFeedback(item.name + " allaqachon sumkangizda bor.");
-    return;
+    return false;
   }
 
   gameState.player.inventory.push(itemId);
   renderFeedback("✅ " + item.name + " olindi!");
+  return true;
 }
 
 function canEnterRoom(targetRoomId) {
@@ -203,12 +350,14 @@ function moveToRoom(targetRoomId) {
 
   const currentRoom = getCurrentRoom();
   if (!currentRoom) {
+    playSound("error");
     renderFeedback("Joriy xona topilmadi.");
     return;
   }
 
   const targetRoom = getRoomById(targetRoomId);
   if (!targetRoom) {
+    playSound("error");
     renderFeedback("Tanlangan xona topilmadi.");
     return;
   }
@@ -217,11 +366,13 @@ function moveToRoom(targetRoomId) {
     return currentExit.targetRoomId === targetRoomId;
   });
   if (!exit) {
+    playSound("error");
     renderFeedback("Bu xonadan tanlangan yo'nalishga o'tib bo'lmaydi.");
     return;
   }
 
   if (!canEnterRoom(targetRoomId)) {
+    playSound("error");
     if (exit.requirement && exit.requirement.type === "item") {
       const neededItem = getItemById(exit.requirement.itemId);
       const itemName = neededItem ? neededItem.name : exit.requirement.itemId;
@@ -260,11 +411,64 @@ function activateExit() {
   }
 
   if (!gameState.progress.securityDisabled) {
+    playSound("error");
     renderFeedback("🔒 Avval Security Room dagi tizimni o'chiring!");
     return;
   }
 
   endGame("won");
+}
+
+function inspectObject(objectId) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  const object = roomObjects.find(function (roomObject) {
+    return roomObject.id === objectId && roomObject.roomId === gameState.currentRoomId;
+  });
+  if (!object) {
+    playSound("error");
+    renderFeedback("Bu xona obyekti topilmadi.");
+    return;
+  }
+
+  if (object.type === "item") {
+    if (collectItem(object.itemId)) {
+      playSound("collect");
+      renderRoom();
+    } else {
+      playSound("error");
+    }
+    return;
+  }
+
+  if (object.type === "clue") {
+    renderFeedback("💡 " + object.message);
+    return;
+  }
+
+  if (object.type === "trap") {
+    if (gameState.inspectedObjectIds.includes(object.id)) {
+      renderFeedback("✅ Bu tuzoq allaqachon zararsizlantirilgan.");
+      return;
+    }
+
+    gameState.inspectedObjectIds.push(object.id);
+    playSound("damage");
+    renderFeedback("⚠️ " + object.message);
+
+    if (typeof takeDamage === "function") {
+      takeDamage(object.damage);
+    } else {
+      gameState.player.health = Math.max(0, gameState.player.health - object.damage);
+      if (gameState.player.health === 0) {
+        endGame("lost");
+      }
+    }
+
+    renderRoom();
+  }
 }
 
 function createActionButton(label, onClickHandler) {
@@ -274,6 +478,40 @@ function createActionButton(label, onClickHandler) {
   button.textContent = label;
   button.addEventListener("click", onClickHandler);
   return button;
+}
+
+function createObjectCard(object) {
+  const card = document.createElement("button");
+  const icon = document.createElement("span");
+  const title = document.createElement("span");
+  const description = document.createElement("span");
+
+  card.type = "button";
+  card.className = "group flex min-h-36 w-full flex-col items-start gap-3 rounded-2xl border p-4 text-left shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 sm:flex-1";
+
+  if (object.type === "trap") {
+    card.classList.add("border-rose-300/25", "bg-rose-950/35", "hover:border-rose-300/50", "hover:shadow-rose-950/40");
+  } else if (object.type === "clue") {
+    card.classList.add("border-amber-200/25", "bg-amber-950/25", "hover:border-amber-200/50", "hover:shadow-amber-950/30");
+  } else {
+    card.classList.add("border-cyan-200/20", "bg-slate-950/65", "hover:border-cyan-200/50", "hover:shadow-cyan-950/50");
+  }
+
+  icon.className = "text-3xl transition-transform duration-200 group-hover:scale-110";
+  icon.textContent = object.icon;
+  title.className = "font-bold text-slate-100";
+  title.textContent = object.name;
+  description.className = "text-sm leading-5 text-slate-300";
+  description.textContent = object.description;
+
+  card.appendChild(icon);
+  card.appendChild(title);
+  card.appendChild(description);
+  card.addEventListener("click", function () {
+    inspectObject(object.id);
+  });
+
+  return card;
 }
 
 function renderRoom() {
@@ -306,20 +544,20 @@ function renderRoom() {
   descriptionElement.textContent = room.description;
   actionsElement.textContent = "";
 
-  room.itemIds.forEach(function (itemId) {
-    if (!hasItem(itemId)) {
-      const item = getItemById(itemId);
-      if (!item) {
-        console.error("Buyum ma'lumoti topilmadi:", itemId);
-        return;
-      }
-
-      const collectButton = createActionButton("🔍 " + item.name + " ni olish", function () {
-        collectItem(itemId);
-        renderRoom();
-      });
-      actionsElement.appendChild(collectButton);
+  roomObjects.forEach(function (object) {
+    if (object.roomId !== room.id) {
+      return;
     }
+
+    if (object.type === "item" && hasItem(object.itemId)) {
+      return;
+    }
+
+    if (object.type === "trap" && gameState.inspectedObjectIds.includes(object.id)) {
+      return;
+    }
+
+    actionsElement.appendChild(createObjectCard(object));
   });
 
   room.exits.forEach(function (exit) {
@@ -345,6 +583,10 @@ function renderRoom() {
 function endGame(resultStatus) {
   if (gameState.status !== "playing") {
     return;
+  }
+
+  if (resultStatus === "won") {
+    playSound("win");
   }
 
   gameState.status = resultStatus;

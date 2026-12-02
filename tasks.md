@@ -109,10 +109,10 @@
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
 
 ### Anisaxon — Interaktiv Xona Obyektlari va Ovozlar (`feature/interactive-rooms`)
-- [ ] `medkit` buyumi va `roomObjects` (stol, e'lon, rozetka tuzoq, mikroskop, monitor)
-- [ ] `playSound(type)` (Web Audio API: collect, error, damage, win)
-- [ ] `inspectObject(objectId)` va `renderRoom()` ni interaktiv kartochkalarga o'tkazish
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- [x] `medkit` buyumi va `roomObjects` (stol, e'lon, rozetka tuzoq, mikroskop, monitor)
+- [x] `playSound(type)` (Web Audio API: collect, error, damage, win)
+- [x] `inspectObject(objectId)` va `renderRoom()` ni interaktiv kartochkalarga o'tkazish
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ## Stage 6 — Timer and game endings
 
