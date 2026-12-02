@@ -103,10 +103,10 @@
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Jahongir — Rangli Simlar Mini-O'yini (`feature/sequence-puzzle`)
-- [ ] `#sequence-puzzle` sectioni va 4 ta rangli tugma (`index.html`)
-- [ ] `SECURITY_SEQUENCE`, `renderSequencePuzzle()`, `pressColorButton(color)` (`src/main.js`)
-- [ ] Xato bosilganda `-10 HP` jarima va boshidan boshlash
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+- [x] `#sequence-puzzle` sectioni va 4 ta rangli tugma (`index.html`)
+- [x] `SECURITY_SEQUENCE`, `renderSequencePuzzle()`, `pressColorButton(color)` (`src/main.js`)
+- [x] Xato bosilganda `-10 HP` jarima va boshidan boshlash
+- [x] Batafsil va AI agent prompti: `team/jahongir.md`
 
 ### Anisaxon — Interaktiv Xona Obyektlari va Ovozlar (`feature/interactive-rooms`)
 - [ ] `medkit` buyumi va `roomObjects` (stol, e'lon, rozetka tuzoq, mikroskop, monitor)
