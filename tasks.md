@@ -125,10 +125,10 @@
 ## Stage 7 — Polish and playtesting
 
 ### Ibrohim — Vizual feedback, O'zbekcha lokalizatsiya va Playtesting (`feature/polish-playtest`)
-- [ ] O'yinni to'liq o'zbekcha qilish (ekrandagi barcha inglizcha so'zlar, ID larsiz)
-- [ ] Vizual feedback yaxshilash (`flashRoomPanel` — zarar va muvaffaqiyat effekti)
-- [ ] Barcha yo'llarni test qilish (`docs/TEST_PLAN.md`)
-- [ ] Topilgan bug larni tuzatish
+- [x] O'yinni to'liq o'zbekcha qilish (ekrandagi barcha inglizcha so'zlar, ID larsiz)
+- [x] Vizual feedback yaxshilash (`flashRoomPanel` — zarar va muvaffaqiyat effekti)
+- [x] Barcha yo'llarni test qilish (`docs/TEST_PLAN.md`)
+- [x] Topilgan bug larni tuzatish
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ## Stage 8 — Optional extensions

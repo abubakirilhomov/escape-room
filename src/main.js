@@ -24,19 +24,19 @@ const GAME_CONFIG = {
 const items = [
   {
     id: "access_card",
-    name: "Access Card",
-    description: "LEVEL 1 yozuvli xodim kartasi.",
+    name: "Kirish Kartasi",
+    description: "1-darajali ruxsatga ega xodim kartasi.",
     roomId: "reception"
   },
   {
     id: "research_note",
-    name: "Research Note",
+    name: "Tadqiqot Qog'ozi",
     description: "Stolda qolgan qog'oz: 'Parol — yulduz turkumi nomi: ORION'.",
     roomId: "research_lab"
   },
   {
     id: "override_chip",
-    name: "Override Chip",
+    name: "Boshqaruv Chipi",
     description: "Xavfsizlik tizimini o'chirish uchun maxsus chip (kod: 4827).",
     roomId: "research_lab"
   },
@@ -52,8 +52,8 @@ const items = [
 const rooms = [
   {
     id: "reception",
-    name: "Reception",
-    description: "Siz jim qolgan qabul xonasida uyg'ondingiz. Eshikda LEVEL 1 karta o'quvchi bor.",
+    name: "Qabulxona",
+    description: "Siz jim qolgan qabulxonada uyg'ondingiz. Eshikda 1-darajali karta o'quvchi bor.",
     itemIds: ["access_card"],
     exits: [
       {
@@ -64,7 +64,7 @@ const rooms = [
   },
   {
     id: "research_lab",
-    name: "Research Laboratory",
+    name: "Tadqiqot Laboratoriyasi",
     description: "Ilmiy laboratoriya. Stol ustida qog'oz va kompyuter terminali turibdi.",
     itemIds: ["research_note", "override_chip", "medkit"],
     exits: [
@@ -76,7 +76,7 @@ const rooms = [
   },
   {
     id: "security_room",
-    name: "Security Room",
+    name: "Xavfsizlik Xonasi",
     description: "Xavfsizlik xonasi. Qizil chiroq miltillayapti, konsol kod kutmoqda.",
     itemIds: [],
     exits: [
@@ -88,7 +88,7 @@ const rooms = [
   },
   {
     id: "emergency_exit",
-    name: "Emergency Exit",
+    name: "Favqulodda Chiqish",
     description: "Favqulodda chiqish eshigi! Xavfsizlik o'chirilgan bo'lsa, chiqib ketishingiz mumkin.",
     itemIds: [],
     exits: []
@@ -176,15 +176,15 @@ const roomObjects = [
 const puzzles = [
   {
     id: "research_terminal",
-    title: "Research Terminal",
-    clue: "Research Note ni o'qing va parolni kiriting.",
+    title: "Tadqiqot Terminali",
+    clue: "Tadqiqot Qog'ozini o'qing va parolni kiriting.",
     answer: "ORION",
     resultFlag: "researchTerminalUnlocked"
   },
   {
     id: "security_override",
-    title: "Security Override",
-    clue: "Override Chip dagi 4 xonali kodni kiriting.",
+    title: "Xavfsizlik Konsoli",
+    clue: "Boshqaruv Chipidagi 4 xonali kodni kiriting.",
     answer: "4827",
     resultFlag: "securityDisabled"
   }
@@ -194,7 +194,7 @@ const puzzles = [
 function createInitialState() {
   return {
     player: {
-      name: "Player",
+      name: "O'yinchi",
       health: GAME_CONFIG.initialHealth,
       inventory: []
     },
@@ -564,9 +564,9 @@ function moveToRoom(targetRoomId) {
 
     if (exit.requirement && exit.requirement.type === "puzzle") {
       if (exit.requirement.flag === "researchTerminalUnlocked") {
-        renderFeedback("🔒 Avval Research Terminal jumboqini yeching.");
+        renderFeedback("🔒 Avval Tadqiqot Terminali jumboqini yeching.");
       } else if (exit.requirement.flag === "securityDisabled") {
-        renderFeedback("🔒 Avval Security Room dagi xavfsizlik tizimini o'chiring.");
+        renderFeedback("🔒 Avval Xavfsizlik Xonasidagi xavfsizlik tizimini o'chiring.");
       } else {
         renderFeedback("🔒 Avval kerakli jumboqni yeching.");
       }
@@ -589,13 +589,13 @@ function activateExit() {
   }
 
   if (gameState.currentRoomId !== "emergency_exit") {
-    renderFeedback("Avval Emergency Exit xonasiga o'ting.");
+    renderFeedback("Avval Favqulodda Chiqish xonasiga o'ting.");
     return;
   }
 
   if (!gameState.progress.securityDisabled) {
     playSound("error");
-    renderFeedback("🔒 Avval Security Room dagi tizimni o'chiring!");
+    renderFeedback("🔒 Avval Xavfsizlik Xonasidagi tizimni o'chiring!");
     return;
   }
 
@@ -921,7 +921,22 @@ function renderPuzzle() {
   puzzleBox.classList.remove("hidden");
 }
 
+function flashRoomPanel(ringColorClass) {
+  const roomPanel = document.querySelector("#room-panel");
+  if (!roomPanel) {
+    return;
+  }
+
+  roomPanel.classList.remove("ring-red-500", "ring-green-500");
+  roomPanel.classList.add("ring-2", ringColorClass);
+  setTimeout(function () {
+    roomPanel.classList.remove("ring-2", ringColorClass);
+  }, 400);
+}
+
 function applyPuzzleShockDamage(amount) {
+  flashRoomPanel("ring-red-500");
+
   // Agar Sarvarning takeDamage funksiyasi mavjud bo'lsa, o'shani chaqiramiz
   if (typeof takeDamage === "function") {
     takeDamage(amount);
@@ -955,6 +970,7 @@ function submitPuzzleAnswer(puzzleId, rawAnswer) {
   if (cleanedAnswer === normalizeAnswer(puzzle.answer)) {
     gameState.progress[puzzle.resultFlag] = true;
     wrongAttempts = 0;
+    flashRoomPanel("ring-green-500");
     renderFeedback("✅ To'g'ri! " + puzzle.title + " ochildi!");
     renderPuzzle();
     renderRoom();
