@@ -95,12 +95,12 @@
 
 ## Stage 5 — Puzzles
 
-### Ibrohim — Jumboqlar UI va Logic (`feature/puzzles`)
+### Ibrohim — Jumboqlar UI va Logic (`feature/puzzles`) ✅ TAYYOR
 - [x] `#room-panel` ichiga `#puzzle-box` (`#puzzle-form`, `#puzzle-input`) qo'shish (`index.html`)
 - [x] `normalizeAnswer()`, `getPuzzleForRoom()`, `renderPuzzle()` funksiyalari (`src/main.js`)
 - [x] `submitPuzzleAnswer(puzzleId, rawAnswer)` + 3 xatoda `-15 HP` jarima
 - [x] Yechilgan holatni `gameState.progress` da saqlash va `#puzzle-form` submit listener
-- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+- Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Jahongir — Rangli Simlar Mini-O'yini (`feature/sequence-puzzle`)
 - [ ] `#sequence-puzzle` sectioni va 4 ta rangli tugma (`index.html`)

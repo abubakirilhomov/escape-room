@@ -67,3 +67,12 @@
 - [x] **Anisaxon** (`feature/start-logic`) — `startGame()` funksiyasi va `#start-button` click listener (`src/main.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Jahongir** (`feature/game-logic`) — `items`, `rooms`, `puzzles`, `collectItem()`, `endGame()` va `restartGame()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Anisaxon** (`feature/room-navigation`) — `renderRoom()`, `canEnterRoom()`, `moveToRoom()`, `activateExit()` (`src/main.js`) qo'shildi va `main` ga birlashtirildi (Stage 4 tayyor!)
+
+---
+
+## Stage 5 — Puzzles (jarayonda) — 2026-12-02
+
+### Qabul qilingan ishlar
+
+- [x] **Ibrohim** (`feature/puzzles`) — `#puzzle-box` UI, `normalizeAnswer()`, `renderPuzzle()`, `submitPuzzleAnswer()` va 3 xatoda `-15 HP` (`applyPuzzleShockDamage`) qo'shildi va `main` ga birlashtirildi
+- [x] **Jahongir** (`feature/game-logic` fix) — `collectItem()` da joriy xona tekshiruvi va `endGame()` validatsiyasi qo'shildi va `main` ga birlashtirildi
