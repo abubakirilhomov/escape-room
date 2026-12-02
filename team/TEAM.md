@@ -8,7 +8,7 @@
 | Abdurahmon | 13 | Futbol, PUBG | `feature/inventory-panel` | Inventory UI, buyumlarni o'qish va `Medkit` ishlatish |
 | Ibrohim | 15 | Futbol, PUBG | `feature/polish-playtest` | Stage 7: Vizual feedback (`flashRoomPanel`) va playtesting (`docs/TEST_PLAN.md`) |
 | Jahongir | 12 | Taekwondo, PUBG | `feature/sequence-puzzle` | Security Room: Rangli simlar mini-o'yini (`🔴 🔵 🟢 🟡`) |
-| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/interactive-rooms` | Interaktiv xona obyektlari (`roomObjects`), tuzoqlar va ovozlar |
+| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/sound-toggle` | Stage 8: Ovozni o'chirib-yoqish tugmasi (`toggleSound`, `src/main.js`) |
 
 ## Ish tartibi
 
