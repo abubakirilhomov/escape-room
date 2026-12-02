@@ -108,3 +108,16 @@ This file records decisions that should not be changed silently.
 - Each new library must be recorded as a decision in this file.
 - Libraries must not replace JavaScript fundamentals the student needs to practice.
 - Prefer lightweight, well-documented libraries.
+
+## ADR-009 — Add Three.js for future 3D scenes
+
+**Status:** Accepted
+
+**Decision:** Add Three.js as a project dependency for future browser-based 3D scenes.
+
+**Reason:** The user requested installing Three.js for the Escape Room project.
+
+**Consequences:**
+- Installing the package alone does not add 3D content to the game.
+- Any Three.js scene should be added as a separate, clearly scoped feature.
+- Keep core game rules and beginner JavaScript practice in Vanilla JavaScript.
