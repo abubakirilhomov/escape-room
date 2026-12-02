@@ -124,9 +124,11 @@
 
 ## Stage 7 — Polish and playtesting
 
-- [ ] Vizual feedback yaxshilash
-- [ ] Barcha yo'llarni test qilish
-- [ ] Bug fix
+### Ibrohim — Vizual feedback va Playtesting (`feature/polish-playtest`)
+- [ ] Vizual feedback yaxshilash (`flashRoomPanel` — zarar va muvaffaqiyat effekti)
+- [ ] Barcha yo'llarni test qilish (`docs/TEST_PLAN.md`)
+- [ ] Topilgan bug larni tuzatish
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ## Stage 8 — Optional extensions
 

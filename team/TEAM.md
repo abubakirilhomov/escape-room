@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Sarvar | 14 | IT, YouTube | `feature/header-status` | Header, Health bar, `30:00` Timer, `takeDamage`/`healPlayer` |
 | Abdurahmon | 13 | Futbol, PUBG | `feature/inventory-panel` | Inventory UI, buyumlarni o'qish va `Medkit` ishlatish |
-| Ibrohim | 15 | Futbol, PUBG | `feature/puzzles` | Puzzle UI (`#puzzle-box`), parol tekshirish + 3 xatoda `-15 HP` |
+| Ibrohim | 15 | Futbol, PUBG | `feature/polish-playtest` | Stage 7: Vizual feedback (`flashRoomPanel`) va playtesting (`docs/TEST_PLAN.md`) |
 | Jahongir | 12 | Taekwondo, PUBG | `feature/sequence-puzzle` | Security Room: Rangli simlar mini-o'yini (`🔴 🔵 🟢 🟡`) |
 | Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/interactive-rooms` | Interaktiv xona obyektlari (`roomObjects`), tuzoqlar va ovozlar |
 
