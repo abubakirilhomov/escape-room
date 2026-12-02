@@ -275,6 +275,10 @@ function playSound(type) {
   }
 }
 
+// Security Room rangli simlar mini-o'yini sozlamalari
+const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
+let enteredSequence = [];
+
 function getRoomById(roomId) {
   return rooms.find(function (room) {
     return room.id === roomId;
@@ -762,6 +766,52 @@ function renderRoom() {
   }
 
   renderPuzzle();
+  renderSequencePuzzle();
+}
+
+function renderSequencePuzzle() {
+  const sectionEl = document.querySelector("#sequence-puzzle");
+  const progressEl = document.querySelector("#sequence-progress");
+  if (!sectionEl || !progressEl) {
+    return;
+  }
+
+  const shouldShow = gameState.currentRoomId === "security_room" && !gameState.progress.securityDisabled;
+  sectionEl.classList.toggle("hidden", !shouldShow);
+  progressEl.textContent = "Bosildi: " + enteredSequence.length + " / " + SECURITY_SEQUENCE.length;
+}
+
+function pressColorButton(color) {
+  if (gameState.status !== "playing" || gameState.currentRoomId !== "security_room" || gameState.progress.securityDisabled) {
+    return;
+  }
+
+  const expectedColor = SECURITY_SEQUENCE[enteredSequence.length];
+  if (color === expectedColor) {
+    enteredSequence.push(color);
+    renderSequencePuzzle();
+
+    if (enteredSequence.length === SECURITY_SEQUENCE.length) {
+      gameState.progress.securityDisabled = true;
+      renderFeedback("⚡ Xavfsizlik tizimi o'chirildi! Endi Emergency Exit ga o'ting!");
+      renderSequencePuzzle();
+      renderRoom();
+    } else {
+      renderFeedback("✅ To'g'ri sim! Davom eting (" + enteredSequence.length + "/" + SECURITY_SEQUENCE.length + ").");
+    }
+  } else {
+    enteredSequence = [];
+    renderSequencePuzzle();
+    renderFeedback("💥 Noto'g'ri sim! Elektr toki urdi (-10 HP)!");
+    if (typeof takeDamage === "function") {
+      takeDamage(10);
+    } else {
+      gameState.player.health = Math.max(0, gameState.player.health - 10);
+      if (gameState.player.health <= 0) {
+        endGame("lost");
+      }
+    }
+  }
 }
 
 // O'yinni bir marta tugatadi va yakuniy oynani ko'rsatadi
@@ -816,6 +866,7 @@ function initializeGame() {
   stopTimer();
   gameState = createInitialState();
   wrongAttempts = 0;
+  enteredSequence = [];
   renderRoom();
   renderStatus();
   renderInventory();
@@ -828,6 +879,15 @@ const restartButton = document.querySelector("#restart-button");
 if (restartButton) {
   restartButton.addEventListener("click", restartGame);
 }
+
+document.querySelectorAll(".sequence-btn").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const color = button.getAttribute("data-color");
+    if (color) {
+      pressColorButton(color);
+    }
+  });
+});
 
 initializeGame();
 

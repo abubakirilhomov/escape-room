@@ -93,8 +93,9 @@
   <!-- ===== MAIN GAME HUD LAYOUT ===== -->
   <main class="relative z-10 pointer-events-none max-w-6xl mx-auto p-4 flex flex-col md:flex-row justify-between gap-4 mt-2">
 
-    <!-- ===== IBROHIM: Room Panel ===== -->
-    <section id="room-panel" class="pointer-events-auto max-w-md bg-gray-900/80 backdrop-blur-md rounded-lg border border-gray-700/80 p-5 self-start" aria-labelledby="room-title">
+    <div class="pointer-events-auto max-w-md flex flex-col gap-4 self-start">
+      <!-- ===== IBROHIM: Room Panel ===== -->
+      <section id="room-panel" class="w-full bg-gray-900/80 backdrop-blur-md rounded-lg border border-gray-700/80 p-5" aria-labelledby="room-title">
       <h2 id="room-title" class="text-lg font-bold text-cyan-300 mb-2">Qabulxona</h2>
       <p id="room-description" class="text-gray-300 mb-4">
         Siz jim qolgan qabulxonada uyg'ondingiz. Devorga biriktirilgan monitor "BLOKIROVKA" deb miltillayapti.
@@ -127,6 +128,20 @@
         </form>
       </div>
     </section>
+
+      <!-- ===== JAHONGIR: Sequence Mini-Game ===== -->
+      <section id="sequence-puzzle" class="hidden w-full bg-gray-900/80 backdrop-blur-md rounded-lg border border-red-700/50 p-5" aria-labelledby="sequence-title">
+        <h3 id="sequence-title" class="text-md font-bold text-red-400 mb-1">⚡ Xavfsizlik Simlari</h3>
+        <p class="text-xs text-gray-400 mb-3">Tizimni o'chirish uchun tugmalarni to'g'ri tartibda bosing (maslahat: 🔵 → 🟡 → 🔴 → 🟢).</p>
+        <p id="sequence-progress" class="text-sm font-mono text-cyan-300 mb-3">Bosildi: 0 / 4</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-color="red" class="sequence-btn bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🔴 Qizil</button>
+          <button type="button" data-color="blue" class="sequence-btn bg-blue-700 hover:bg-blue-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🔵 Ko'k</button>
+          <button type="button" data-color="green" class="sequence-btn bg-green-700 hover:bg-green-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🟢 Yashil</button>
+          <button type="button" data-color="yellow" class="sequence-btn bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🟡 Sariq</button>
+        </div>
+      </section>
+    </div>
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="pointer-events-auto w-full md:w-72 flex flex-col gap-4">
