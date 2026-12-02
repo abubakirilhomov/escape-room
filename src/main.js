@@ -164,9 +164,80 @@ function collectItem(itemId) {
     return;
   }
 
-  gameState.player.inventory.push(itemId);
+   gameState.player.inventory.push(itemId);
+  renderInventory();
   renderFeedback("✅ " + item.name + " olindi!");
 }
+
+function useInventoryItem(itemId) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  const item = getItemById(itemId);
+  if (!item) {
+    return;
+  }
+
+  if (itemId === "medkit") {
+    if (gameState.player.health >= GAME_CONFIG.initialHealth) {
+      renderFeedback("❤️ Joningiz allaqachon to'liq (100 HP).");
+      return;
+    }
+
+    if (typeof healPlayer === "function") {
+      healPlayer(25);
+    } else {
+      gameState.player.health = Math.min(GAME_CONFIG.initialHealth, gameState.player.health + 25);
+    }
+
+    gameState.player.inventory = gameState.player.inventory.filter(function (id) {
+      return id !== "medkit";
+    });
+    renderInventory();
+    renderFeedback("🩺 Medkit ishlatildi! +25 HP tiklandi.");
+    return;
+  }
+
+  renderFeedback("🔎 " + item.name + ": " + item.description);
+}
+
+function renderInventory() {
+  const listElement = document.querySelector("#inventory-list");
+  if (!listElement) {
+    return;
+  }
+
+  listElement.textContent = "";
+
+  if (gameState.player.inventory.length === 0) {
+    const emptyItem = document.createElement("li");
+    emptyItem.className = "text-gray-500 text-sm italic";
+    emptyItem.textContent = "Hech narsa yo'q";
+    listElement.appendChild(emptyItem);
+    return;
+  }
+
+  gameState.player.inventory.forEach(function (itemId) {
+    const item = getItemById(itemId);
+    if (!item) {
+      return;
+    }
+
+    const listItem = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "w-full text-left text-gray-200 text-sm bg-gray-800 hover:bg-gray-700 rounded-lg p-2.5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400";
+    button.textContent = "📦 " + item.name;
+    button.addEventListener("click", function () {
+      useInventoryItem(itemId);
+    });
+
+    listItem.appendChild(button);
+    listElement.appendChild(listItem);
+  });
+}
+
 
 function canEnterRoom(targetRoomId) {
   const currentRoom = getCurrentRoom();
@@ -380,6 +451,7 @@ function restartGame() {
 function initializeGame() {
   gameState = createInitialState();
   renderRoom();
+  renderInventory();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   console.log("O'yin holati:", gameState);
 }
