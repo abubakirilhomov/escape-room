@@ -171,7 +171,7 @@
 - [ ] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
 - [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
-### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`)
-- [ ] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
-- [ ] `#sequence-puzzle` (4 ta rangli tugma `🔵→🟡→🔴→🟢`, xatoda `-10 HP`)
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`) ✅ TAYYOR
+- [x] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
+- [x] `#sequence-puzzle` (4 ta rangli tugma `🔵→🟡→🔴→🟢`, xatoda `-10 HP`)
+- Batafsil va AI agent prompti: `team/jahongir.md`
