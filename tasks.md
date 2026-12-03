@@ -157,8 +157,8 @@
 - [ ] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — 4 ta 3D Laboratoriya Xonasi (`feature/3d-rooms`)
-- [ ] 4 ta xona (pol, shift, devorlar, shift chiroqlari) (`src/world/rooms3d.js`)
-- [ ] 3 ta eshik va Chiqish eshigi (`userData.actionType`) + colliderlar
+- [x] 4 ta xona (pol, shift, devorlar, shift chiroqlari) (`src/world/rooms3d.js`)
+- [x] 3 ta eshik va Chiqish eshigi (`userData.actionType`) + colliderlar
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`)
