@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Sarvar — feature/3d-flashlight)
+// 3D SCENE ENGINE (Sarvar — feature/3d-footsteps)
 // ============================================
 
 const SCENE_CONFIG = {
@@ -15,6 +15,12 @@ const SCENE_CONFIG = {
   sprintBobSpeed: 14,
   bobAmplitude: 0.045,
   bobReturnSpeed: 10,
+  walkStepInterval: 0.45,
+  sprintStepInterval: 0.28,
+  footstepStartFreq: 95,
+  footstepEndFreq: 45,
+  footstepDuration: 0.06,
+  footstepGain: 0.04,
   flashlightColor: 0xe0f2fe,
   flashlightIntensity: 4.5,
   flashlightDistance: 18,
@@ -32,11 +38,13 @@ let camera = null;
 let renderer = null;
 let controls = null;
 let flashlight = null;
+let footstepAudioContext = null;
 let colliders = [];
 let isInitialized = false;
 let isSprinting = false;
 let isFlashlightOn = true;
 let bobTimer = 0;
+let footstepCooldown = 0;
 
 const movementState = {
   forward: false,
@@ -57,6 +65,45 @@ function resetMovementState() {
   movementState.left = false;
   movementState.right = false;
   isSprinting = false;
+  footstepCooldown = 0;
+}
+
+// Web Audio API orqali qisqa past chastotali qadam ovozini chaladi
+function playFootstepSound() {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    return;
+  }
+
+  try {
+    if (!footstepAudioContext) {
+      footstepAudioContext = new AudioContextConstructor();
+    }
+
+    if (footstepAudioContext.state === "suspended") {
+      footstepAudioContext.resume().catch(function () {});
+    }
+
+    const oscillator = footstepAudioContext.createOscillator();
+    const gainNode = footstepAudioContext.createGain();
+    const startTime = footstepAudioContext.currentTime;
+    const endTime = startTime + SCENE_CONFIG.footstepDuration;
+
+    oscillator.type = "triangle";
+    oscillator.frequency.setValueAtTime(SCENE_CONFIG.footstepStartFreq, startTime);
+    oscillator.frequency.exponentialRampToValueAtTime(SCENE_CONFIG.footstepEndFreq, endTime);
+
+    gainNode.gain.setValueAtTime(SCENE_CONFIG.footstepGain, startTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+    oscillator.connect(gainNode);
+    gainNode.connect(footstepAudioContext.destination);
+
+    oscillator.start(startTime);
+    oscillator.stop(endTime);
+  } catch (error) {
+    console.warn("Qadam ovozini chalishda xatolik:", error);
+  }
 }
 
 function handleKeyChange(eventCode, isPressed) {
@@ -124,8 +171,17 @@ function updatePlayerMovement(deltaSeconds) {
   const isMoving = forwardInput !== 0 || rightInput !== 0;
 
   if (!controls || controls.isLocked !== true || !isMoving) {
+    footstepCooldown = 0;
     updateHeadBobbing(deltaSeconds, false);
     return;
+  }
+
+  footstepCooldown -= deltaSeconds;
+  if (footstepCooldown <= 0) {
+    playFootstepSound();
+    footstepCooldown = isSprinting
+      ? SCENE_CONFIG.sprintStepInterval
+      : SCENE_CONFIG.walkStepInterval;
   }
 
   const forwardVector = new THREE.Vector3();
