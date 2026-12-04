@@ -212,8 +212,8 @@
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Ibrohim — 3D Highlight va Olingan Buyumni Yashirish (`feature/3d-highlight`)
-- [ ] Nishon ostidagi 3D obyektni yoritish (`setHighlight`) (`src/world/interactions.js`)
-- [ ] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
+- [x] Nishon ostidagi 3D obyektni yoritish (`setHighlight`) (`src/world/interactions.js`)
+- [x] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Sarvar — 3D Crouch (`C`) va Restart Pozitsiyasi (`feature/3d-crouch-restart`)
