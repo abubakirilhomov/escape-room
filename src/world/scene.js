@@ -2,15 +2,17 @@ import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Sarvar — feature/3d-footsteps)
+// 3D SCENE ENGINE (Sarvar — feature/3d-crouch-restart)
 // ============================================
 
 const SCENE_CONFIG = {
   eyeHeight: 1.6,
+  crouchHeight: 1.0,
   startX: 0,
   startZ: 5,
   walkSpeed: 4.5,
   sprintSpeed: 7.5,
+  crouchSpeed: 2.5,
   walkBobSpeed: 9,
   sprintBobSpeed: 14,
   bobAmplitude: 0.045,
@@ -42,6 +44,7 @@ let footstepAudioContext = null;
 let colliders = [];
 let isInitialized = false;
 let isSprinting = false;
+let isCrouching = false;
 let isFlashlightOn = true;
 let bobTimer = 0;
 let footstepCooldown = 0;
@@ -106,7 +109,7 @@ function playFootstepSound() {
   }
 }
 
-function handleKeyChange(eventCode, isPressed) {
+function handleKeyChange(eventCode, isPressed, isRepeat = false) {
   if (eventCode === "KeyW" || eventCode === "ArrowUp") {
     movementState.forward = isPressed;
   } else if (eventCode === "KeyS" || eventCode === "ArrowDown") {
@@ -117,6 +120,8 @@ function handleKeyChange(eventCode, isPressed) {
     movementState.right = isPressed;
   } else if (eventCode === "ShiftLeft" || eventCode === "ShiftRight") {
     isSprinting = isPressed;
+  } else if (eventCode === "KeyC" && isPressed && !isRepeat) {
+    isCrouching = !isCrouching;
   }
 }
 
@@ -144,23 +149,26 @@ function collidesAt(targetX, targetZ) {
   return false;
 }
 
-// Yurish paytida kamera tebranishini (head bobbing) va to'xtaganda silliq qaytishni boshqaradi
+// Yurish paytida kamera tebranishini (head bobbing), o'tirish balandligini va silliq qaytishni boshqaradi
 function updateHeadBobbing(deltaSeconds, isMoving) {
   if (!camera) {
     return;
   }
 
+  const targetHeight = isCrouching ? SCENE_CONFIG.crouchHeight : SCENE_CONFIG.eyeHeight;
+
   if (controls && controls.isLocked === true && isMoving) {
-    const bobSpeed = isSprinting ? SCENE_CONFIG.sprintBobSpeed : SCENE_CONFIG.walkBobSpeed;
+    const effectiveSprint = isSprinting && !isCrouching;
+    const bobSpeed = effectiveSprint ? SCENE_CONFIG.sprintBobSpeed : SCENE_CONFIG.walkBobSpeed;
     bobTimer += deltaSeconds * bobSpeed;
-    camera.position.y = SCENE_CONFIG.eyeHeight + Math.sin(bobTimer) * SCENE_CONFIG.bobAmplitude;
+    camera.position.y = targetHeight + Math.sin(bobTimer) * SCENE_CONFIG.bobAmplitude;
   } else {
     const returnFactor = Math.min(1, deltaSeconds * SCENE_CONFIG.bobReturnSpeed);
-    camera.position.y += (SCENE_CONFIG.eyeHeight - camera.position.y) * returnFactor;
+    camera.position.y += (targetHeight - camera.position.y) * returnFactor;
   }
 }
 
-// Qulflangan rejimda WASD + Shift bo'yicha kamerani harakatlantiradi
+// Qulflangan rejimda WASD + Shift + Crouch bo'yicha kamerani harakatlantiradi
 function updatePlayerMovement(deltaSeconds) {
   if (!camera) {
     return;
@@ -176,10 +184,12 @@ function updatePlayerMovement(deltaSeconds) {
     return;
   }
 
+  const effectiveSprint = isSprinting && !isCrouching;
+
   footstepCooldown -= deltaSeconds;
   if (footstepCooldown <= 0) {
     playFootstepSound();
-    footstepCooldown = isSprinting
+    footstepCooldown = effectiveSprint
       ? SCENE_CONFIG.sprintStepInterval
       : SCENE_CONFIG.walkStepInterval;
   }
@@ -204,7 +214,13 @@ function updatePlayerMovement(deltaSeconds) {
     moveDirection.normalize();
   }
 
-  const currentSpeed = isSprinting ? SCENE_CONFIG.sprintSpeed : SCENE_CONFIG.walkSpeed;
+  let currentSpeed = SCENE_CONFIG.walkSpeed;
+  if (isCrouching) {
+    currentSpeed = SCENE_CONFIG.crouchSpeed;
+  } else if (effectiveSprint) {
+    currentSpeed = SCENE_CONFIG.sprintSpeed;
+  }
+
   const stepDistance = currentSpeed * deltaSeconds;
   const nextX = camera.position.x + moveDirection.x * stepDistance;
   if (!collidesAt(nextX, camera.position.z)) {
@@ -217,6 +233,17 @@ function updatePlayerMovement(deltaSeconds) {
   }
 
   updateHeadBobbing(deltaSeconds, true);
+}
+
+// Restart bosilganda o'yinchi pozitsiyasini va holatini boshlang'ich nuqtaga qaytaradi
+export function resetPlayerPosition() {
+  if (camera) {
+    camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
+    camera.rotation.set(0, 0, 0);
+  }
+  isCrouching = false;
+  bobTimer = 0;
+  resetMovementState();
 }
 
 export function getWorldContext() {
@@ -288,7 +315,7 @@ export function init3DScene(options = {}) {
       return;
     }
 
-    handleKeyChange(event.code, true);
+    handleKeyChange(event.code, true, Boolean(event.repeat));
   });
 
   window.addEventListener("keyup", function (event) {
