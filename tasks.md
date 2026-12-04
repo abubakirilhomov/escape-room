@@ -162,8 +162,8 @@
 - Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`)
-- [ ] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
-- [ ] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
+- [x] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
+- [x] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`) ✅ TAYYOR
