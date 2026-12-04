@@ -191,7 +191,7 @@
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`)
-- [ ] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
-- [ ] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
-- [ ] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
+- [x] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
+- [x] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
+- [x] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
