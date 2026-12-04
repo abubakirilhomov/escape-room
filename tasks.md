@@ -201,7 +201,7 @@
 - [ ] `updatePropsAnimation()` — Access Card aylanishi va rozetka uchquni miltillashi
 - [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
-### Sarvar — 3D Fonar (`feature/3d-flashlight`)
-- [ ] `THREE.SpotLight` fonar yaratish va kameraga biriktirish (`src/world/scene.js`)
-- [ ] `F` tugmasi bilan fonarni yoqish/o'chirish
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Fonar (`feature/3d-flashlight`) ✅ TAYYOR
+- [x] `THREE.SpotLight` fonar yaratish va kameraga biriktirish (`src/world/scene.js`)
+- [x] `F` tugmasi bilan fonarni yoqish/o'chirish
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
