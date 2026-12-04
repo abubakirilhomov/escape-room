@@ -860,15 +860,23 @@ function startGame() {
   init3DScene({
     onReady: function (ctx) {
       const wallColliders = buildLaboratoryRooms(ctx.scene);
-      const interactableMeshes = buildLaboratoryProps(ctx.scene);
+      const propsResult = buildLaboratoryProps(ctx.scene);
+      const interactableMeshes = Array.isArray(propsResult)
+        ? propsResult
+        : (propsResult && propsResult.interactableMeshes) || [];
+      const propColliders = (propsResult && propsResult.colliders) || [];
+
       updateInteractions = init3DInteractions(ctx.camera, interactableMeshes, {
         inspectObject: inspectObject,
         moveToRoom: moveToRoom,
         activateExit: activateExit,
         openPuzzle: renderPuzzle
       });
-      if (ctx.setColliders && Array.isArray(wallColliders)) {
-        ctx.setColliders(wallColliders);
+      if (ctx.setColliders) {
+        ctx.setColliders([
+          ...(Array.isArray(wallColliders) ? wallColliders : []),
+          ...propColliders
+        ]);
       }
     },
     onUpdate: function () {

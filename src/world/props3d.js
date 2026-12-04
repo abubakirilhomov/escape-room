@@ -1,19 +1,30 @@
 import * as THREE from "three";
 
 // ============================================
-// 3D PROPS & ITEMS (Abdurahmon — feature/3d-props)
+// 3D PROPS & ITEMS (Abdurahmon + QA Fix)
 // ============================================
-// Shu faylda 3D buyumlar, mebellar va tuzoqlar yaratiladi.
+// 3D buyumlar, mebellar, tuzoqlar va ularning colliderlari.
 
 export function buildLaboratoryProps(scene) {
   const interactableMeshes = [];
+  const colliders = [];
+
+  function addColliderForBox(centerX, centerY, centerZ, width, height, depth) {
+    const box = new THREE.Box3(
+      new THREE.Vector3(centerX - width / 2, centerY - height / 2, centerZ - depth / 2),
+      new THREE.Vector3(centerX + width / 2, centerY + height / 2, centerZ + depth / 2)
+    );
+    colliders.push(box);
+  }
 
   function createMesh(geometry, material, position, userData) {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
-    mesh.userData = userData;
+    mesh.userData = userData || {};
     scene.add(mesh);
-    interactableMeshes.push(mesh);
+    if (userData && (userData.objectId || userData.actionType)) {
+      interactableMeshes.push(mesh);
+    }
     return mesh;
   }
 
@@ -21,15 +32,15 @@ export function buildLaboratoryProps(scene) {
     const table = new THREE.Group();
 
     const top = new THREE.Mesh(
-      new THREE.BoxGeometry(3.2, 0.18, 1.2),
-      new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 })
+      new THREE.BoxGeometry(3.2, 0.16, 1.2),
+      new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.65, metalness: 0.2 })
     );
     top.position.y = 1.1;
     table.add(top);
 
-    const legMaterial = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4 });
-    for (const legX of [-1.35, 1.35]) {
-      for (const legZ of [-0.42, 0.42]) {
+    const legMaterial = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5 });
+    for (const legX of [-1.4, 1.4]) {
+      for (const legZ of [-0.45, 0.45]) {
         const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.1, 0.12), legMaterial);
         leg.position.set(legX, 0.55, legZ);
         table.add(leg);
@@ -38,6 +49,9 @@ export function buildLaboratoryProps(scene) {
 
     table.position.set(x, 0, z);
     scene.add(table);
+
+    // O'yinchi stoldan o'tib ketmasligi uchun collider
+    addColliderForBox(x, 1.0, z, 3.2, 2.0, 1.2);
   }
 
   function createCard(x, y, z) {
@@ -50,71 +64,189 @@ export function buildLaboratoryProps(scene) {
     card.rotation.y = Math.PI * 0.12;
   }
 
-  function createBox(x, y, z, size, color, userData, emissiveColor = 0x000000) {
-    return createMesh(
-      new THREE.BoxGeometry(size.width, size.height, size.depth),
-      new THREE.MeshStandardMaterial({ color: color, emissive: emissiveColor, emissiveIntensity: emissiveColor ? 0.25 : 0 }),
+  // Devorga tekis osilgan e'lon taxtasi (chap devor x = -5 da, z o'qi bo'ylab)
+  function createWallNotice(x, y, z) {
+    const userData = { objectId: "wall_notice", label: "📋 Devor e'lonini o'qish" };
+    // Tashqi ramka
+    createMesh(
+      new THREE.BoxGeometry(0.06, 1.05, 1.65),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 }),
       { x, y, z },
+      userData
+    );
+    // Ichki sariq e'lon varag'i
+    createMesh(
+      new THREE.BoxGeometry(0.07, 0.85, 1.45),
+      new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0x92400e, emissiveIntensity: 0.25 }),
+      { x: x + 0.02, y, z },
       userData
     );
   }
 
-  // Reception (z: 0..10)
+  // Haqiqiy 3D buzilgan rozetka (o'ng devor x = 5 da, z o'qi bo'ylab)
+  function createBrokenOutlet(x, y, z) {
+    const userData = { objectId: "broken_outlet", label: "🔌 Buzilgan rozetka" };
+    // Oq plastik korpus
+    createMesh(
+      new THREE.BoxGeometry(0.08, 0.36, 0.36),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }),
+      { x, y, z },
+      userData
+    );
+    // Chuqurcha va 2 ta rozetka teshigi
+    createMesh(
+      new THREE.CylinderGeometry(0.11, 0.11, 0.04, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b }),
+      { x: x - 0.03, y, z },
+      userData
+    ).rotation.z = Math.PI / 2;
+
+    for (const holeZ of [-0.045, 0.045]) {
+      createMesh(
+        new THREE.CylinderGeometry(0.018, 0.018, 0.05, 10),
+        new THREE.MeshStandardMaterial({ color: 0x020617 }),
+        { x: x - 0.04, y, z: z + holeZ },
+        userData
+      ).rotation.z = Math.PI / 2;
+    }
+
+    // Chiqib turgan qizil/ko'k simlar va uchqun
+    const wire1 = createMesh(
+      new THREE.CylinderGeometry(0.012, 0.012, 0.26, 8),
+      new THREE.MeshStandardMaterial({ color: 0xef4444 }),
+      { x: x - 0.12, y: y - 0.08, z: z - 0.04 },
+      userData
+    );
+    wire1.rotation.z = 0.8;
+
+    const wire2 = createMesh(
+      new THREE.CylinderGeometry(0.012, 0.012, 0.22, 8),
+      new THREE.MeshStandardMaterial({ color: 0x3b82f6 }),
+      { x: x - 0.11, y: y - 0.1, z: z + 0.05 },
+      userData
+    );
+    wire2.rotation.z = 1.1;
+
+    // Qizil uchqun indikatori
+    createMesh(
+      new THREE.SphereGeometry(0.035, 10, 10),
+      new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 2.0 }),
+      { x: x - 0.18, y: y - 0.13, z: z },
+      userData
+    );
+  }
+
+  // Devorga osilgan 3D Apteka qutisi (Medkit)
+  function createMedicineCabinet(x, y, z) {
+    const userData = { objectId: "medicine_cabinet", label: "🩺 Medkit olish" };
+    // Oq quti (chap devor x = -5 ga tekis)
+    createMesh(
+      new THREE.BoxGeometry(0.28, 0.75, 0.65),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }),
+      { x, y, z },
+      userData
+    );
+    // Qizil "+" belgisi (vertikal va gorizontal)
+    const crossMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.4 });
+    createMesh(new THREE.BoxGeometry(0.04, 0.36, 0.1), crossMat, { x: x + 0.14, y, z }, userData);
+    createMesh(new THREE.BoxGeometry(0.04, 0.1, 0.36), crossMat, { x: x + 0.14, y, z }, userData);
+  }
+
+  // 3D Mikroskop
+  function createMicroscope(x, y, z) {
+    const userData = { objectId: "microscope_table", label: "🔬 Mikroskop stoli" };
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.6, roughness: 0.3 });
+    createMesh(new THREE.BoxGeometry(0.45, 0.08, 0.45), metalMat, { x, y, z }, userData);
+    createMesh(new THREE.BoxGeometry(0.12, 0.48, 0.12), metalMat, { x: x - 0.12, y: y + 0.25, z }, userData);
+    const tube = createMesh(
+      new THREE.CylinderGeometry(0.06, 0.07, 0.34, 12),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7 }),
+      { x: x + 0.04, y: y + 0.42, z },
+      userData
+    );
+    tube.rotation.z = -0.35;
+  }
+
+  // 3D Kompyuter Terminali / Konsol
+  function createTerminal(x, z, screenColor, userData) {
+    // Taglik/tumba
+    createMesh(
+      new THREE.BoxGeometry(1.3, 1.0, 0.75),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 }),
+      { x, y: 0.5, z },
+      userData
+    );
+    // Monitor korpusi
+    createMesh(
+      new THREE.BoxGeometry(1.1, 0.75, 0.12),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 }),
+      { x, y: 1.4, z: z - 0.1 },
+      userData
+    );
+    // Yoniq ekran
+    createMesh(
+      new THREE.BoxGeometry(0.95, 0.6, 0.04),
+      new THREE.MeshStandardMaterial({ color: screenColor, emissive: screenColor, emissiveIntensity: 0.9 }),
+      { x, y: 1.4, z: z - 0.03 },
+      userData
+    );
+    addColliderForBox(x, 1.0, z, 1.35, 2.0, 0.8);
+  }
+
+  // ===== RECEPTION (z: 0..10) =====
   createDesk(2.5, 5);
-  createCard(2.5, 1.24, 5);
+  createCard(2.5, 1.21, 5);
+  createWallNotice(-4.92, 1.85, 4);
+  createBrokenOutlet(4.92, 1.15, 2);
 
-  createBox(-4.8, 1.8, 4, { width: 1.5, height: 1.0, depth: 0.08 }, 0xf59e0b, {
-    objectId: "wall_notice",
-    label: "📋 Devor e'lonini o'qish"
-  }, 0x92400e);
-
-  createBox(4.8, 1.0, 2, { width: 0.42, height: 0.65, depth: 0.12 }, 0xf43f5e, {
-    objectId: "broken_outlet",
-    label: "🔌 Buzilgan rozetka"
-  }, 0x881337);
-
-  // Research Lab (z: -10..0)
+  // ===== RESEARCH LAB (z: -10..0) =====
   createDesk(-2.5, -4);
-  createBox(-2.5, 1.25, -4, { width: 0.75, height: 0.08, depth: 0.55 }, 0xede9fe, {
-    objectId: "lab_journal",
-    label: "📄 Laboratoriya jurnalini o'qish"
-  });
+  createMesh(
+    new THREE.BoxGeometry(0.75, 0.08, 0.55),
+    new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.8 }),
+    { x: -2.5, y: 1.22, z: -4 },
+    { objectId: "lab_journal", label: "📄 Laboratoriya jurnalini o'qish" }
+  );
 
   createDesk(2.5, -5);
-  const microscopeBase = createBox(2.5, 1.24, -5, { width: 0.62, height: 0.12, depth: 0.48 }, 0xcbd5e1, {
-    objectId: "microscope_table",
-    label: "🔬 Mikroskop stoli"
-  });
-  microscopeBase.rotation.y = -0.2;
+  createMicroscope(2.5, 1.22, -5);
 
-  createBox(-4.6, 1.5, -7, { width: 1.0, height: 1.6, depth: 0.35 }, 0xef4444, {
-    objectId: "medicine_cabinet",
-    label: "🩺 Medkit olish"
-  }, 0x7f1d1d);
+  createMedicineCabinet(-4.82, 1.6, -7);
 
+  // Yashil xavfli kolba
   const flask = createMesh(
-    new THREE.CylinderGeometry(0.35, 0.18, 0.8, 16),
-    new THREE.MeshStandardMaterial({ color: 0x22c55e, transparent: true, opacity: 0.75, emissive: 0x14532d, emissiveIntensity: 0.5 }),
-    { x: 0, y: 0.62, z: -6 },
+    new THREE.CylinderGeometry(0.14, 0.28, 0.65, 16),
+    new THREE.MeshStandardMaterial({ color: 0x22c55e, transparent: true, opacity: 0.8, emissive: 0x15803d, emissiveIntensity: 0.6 }),
+    { x: 0, y: 0.35, z: -6 },
     { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" }
   );
-  flask.scale.y = 1.15;
+  flask.scale.y = 1.1;
 
-  createBox(3.5, 0.85, -8.5, { width: 1.35, height: 1.7, depth: 0.7 }, 0x334155, {
+  createTerminal(3.5, -8.5, 0x06b6d4, {
     actionType: "puzzle",
     label: "💻 Terminal parolini kiritish"
-  }, 0x0891b2);
+  });
 
-  // Security Room (z: -20..-10)
-  createBox(-3.5, 1.5, -14, { width: 1.8, height: 1.15, depth: 0.18 }, 0x0f172a, {
-    objectId: "camera_monitor",
-    label: "📹 Kamera monitori"
-  }, 0x0891b2);
+  // ===== SECURITY ROOM (z: -20..-10) =====
+  // Devorga osilgan kamera monitori (chap devor x = -4.85)
+  const monitorUserData = { objectId: "camera_monitor", label: "📹 Kamera monitori" };
+  createMesh(
+    new THREE.BoxGeometry(0.12, 1.1, 1.8),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5 }),
+    { x: -4.88, y: 1.75, z: -14 },
+    monitorUserData
+  );
+  createMesh(
+    new THREE.BoxGeometry(0.05, 0.9, 1.6),
+    new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.8 }),
+    { x: -4.81, y: 1.75, z: -14 },
+    monitorUserData
+  );
 
-  createBox(3.5, 1.0, -15, { width: 1.6, height: 1.3, depth: 0.72 }, 0x1e293b, {
+  createTerminal(3.5, -15, 0xef4444, {
     actionType: "puzzle",
     label: "🔐 Xavfsizlik kodini kiritish"
-  }, 0xb91c1c);
+  });
 
-  return interactableMeshes;
+  return { interactableMeshes, colliders };
 }
