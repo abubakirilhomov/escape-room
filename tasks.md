@@ -169,7 +169,7 @@
 ### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`) ✅ TAYYOR
 - [x] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
 - [x] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
-- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+- [x] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
 ### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`)
 - [ ] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
