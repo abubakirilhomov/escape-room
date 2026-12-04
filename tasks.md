@@ -190,11 +190,11 @@
 - [ ] `open3DDoor()` — silliq eshik ochilish animatsiyasi
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
-### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`)
+### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`) ✅ TAYYOR
 - [x] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
 - [x] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
 - [x] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+- Batafsil: `team/jahongir.md`
 
 ### Abdurahmon — `.glb` 3D Modellar (`GLTFLoader`) va Animatsiya (`feature/3d-gltf-models`)
 - [ ] `GLTFLoader` bilan `public/models/*.glb` modellarni yuklash (fallback bilan) (`src/world/props3d.js`)
@@ -215,3 +215,13 @@
 - [ ] Nishon ostidagi 3D obyektni yoritish (`setHighlight`) (`src/world/interactions.js`)
 - [ ] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+
+### Sarvar — 3D Crouch (`C`) va Restart Pozitsiyasi (`feature/3d-crouch-restart`)
+- [ ] `C` tugmasi bilan o'tirish (`crouchHeight: 1.0`) (`src/world/scene.js`)
+- [ ] `resetPlayerPosition()` funksiyasi
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Jahongir — Sound Toggle va 3 ta Hint (`feature/3d-sound-and-hint`)
+- [ ] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
+- [ ] Cheklangan 3 ta `Hint` (`useHint()`, `renderHintButton()`)
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`

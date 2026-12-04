@@ -1,17 +1,19 @@
-# 🥋 Jahongir — 3D Minimap (Xarita), Trevoga va Best Time (`localStorage`)
+# 🥋 Jahongir — Ovoz Boshqaruvi (`Sound Toggle`) va 3 ta Maslahat (`Hint`) Tizimi
 
-> Sening 3D HUD va rangli simlar mini-o'yining `main` ga qo'shildi! 👏 Endi o'yinga PUBG dagi kabi **Minimap (xarita)**, **60s trevoga effekti** va **eng yaxshi vaqtni saqlash (`localStorage` — Stage 8)** ni qo'shasan!
+> Sening Minimap, 60s trevoga va Best Time (`localStorage`) ishing `main` ga qo'shildi va sen **62 ball** bilan **1-o'rindasan**! 🥇 Endi **Stage 8 — Optional extensions** dan 2 ta zo'r funksiyani qo'shasan:
+> 1. **Ovozni o'chirib-yoqish tugmasi (`#sound-toggle-btn`)** — o'yinchi istasa ovozni o'chira olsin.
+> 2. **Cheklangan 3 ta Maslahat (`Hint`) tugmasi (`#hint-btn`)** — o'yinchi qiyin ahvolda qolsa 3 martagacha joriy xonaga mos maslahat ola olsin!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-minimap-timer`
+**Branch:** `feature/3d-sound-and-hint`
 
-> ⚠️ **Muhim:** `index.html` da faqat `#minimap-panel` ni `#feedback-panel` ostiga qo'sh (boshqalarning sectionlariga tegma!).
+> ⚠️ **Muhim:** `index.html` ga tegmasdan, tugmalarni `src/main.js` orqali `#feedback-panel` ichiga qo'shamiz (konflikt bo'lmasligi uchun)!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-minimap-timer
+git checkout feature/3d-sound-and-hint
 ```
 
 ---
@@ -20,34 +22,35 @@ git checkout feature/3d-minimap-timer
 
 ```text
 AGENTS.md, docs/ROADMAP.md va team/jahongir.md ni o'qi.
-Biz feature/3d-minimap-timer branchida ishlayapmiz.
-Faqat index.html (#minimap-panel), src/main.js va tasks.md ni o'zgartir.
+Biz feature/3d-sound-and-hint branchida ishlayapmiz.
+Faqat src/main.js va tasks.md ni o'zgartir (index.html ga tegma!).
 
-Vazifa:
-1. index.html dagi <aside> ichida #feedback-panel dan keyin #minimap-panel qo'sh:
-   - Sarlavha: "🗺️ Xarita"
-   - 4 ta xona katagi (data-room="reception", "research_lab", "security_room", "emergency_exit"): Qabulxona, Laboratoriya, Xavfsizlik, Chiqish.
-2. src/main.js ga qo'sh:
-   - renderMinimap(): har bir [data-room] katagini tekshirib, joriy gameState.currentRoomId ga mos kelganiga yorqin cyan fon ("bg-cyan-600 text-white border-cyan-300") bersin, qolganlariga oddiy kulrang fon.
-   - moveToRoom() va initializeGame() ichida renderMinimap() chaqir.
-   - renderStatus() da agar gameState.timeLeft <= 60 va status === "playing" bo'lsa, #game-header ga "border-red-500 animate-pulse" klassini qo'shsin, aks holda olib tashlasin.
-   - Best Time (localStorage):
-     - const BEST_TIME_KEY = "escape_room_best_time_seconds";
-     - G'alaba qozonganda (endGame("won")) sarflangan vaqtni hisobla (elapsed = GAME_CONFIG.initialTimeSeconds - gameState.timeLeft). Agar oldingi best time yo'q bo'lsa yoki elapsed < oldingi best bo'lsa localStorage ga saqla.
-     - #ending-message da sarflangan vaqt va eng yaxshi natijani (MM:SS) ko'rsat!
-3. tasks.md da Jahongirning feature/3d-minimap-timer checkboxlarini [x] qil.
-4. npm run build bilan tekshir va feature/3d-minimap-timer branchiga commit & push qil (main ga tegma!).
+Vazifa (src/main.js da):
+1. Sound Toggle:
+   - let isSoundEnabled = true; qo'sh va playSound(type) boshida if (!isSoundEnabled) { return; } tekshiruvini qo'sh.
+   - toggleSound() va renderSoundToggle() yoz: #feedback-panel oxirida #sound-toggle-btn tugmasini yaratib ("🔊 Ovoz: Yoqilgan" / "🔇 Ovoz: O'chirilgan") boshqarsin.
+2. Cheklangan 3 ta Hint tizimi:
+   - let hintsLeft = 3; (initializeGame() ichida hintsLeft = 3; qilib tikla).
+   - ROOM_HINTS obyekti:
+     - reception: "💡 Maslahat: Stol ustidagi ko'k Access Card ni E bilan oling."
+     - research_lab: "💡 Maslahat: Jurnal va Mikroskopni tekshiring, keyin Terminalga ORION parolini kiriting."
+     - security_room: "💡 Maslahat: Monitor maslahatini o'qing (🔵→🟡→🔴→🟢) yoki konsolga 4827 kodini kiriting."
+     - emergency_exit: "💡 Maslahat: Yashil chiqish eshigiga qarab E tugmasini bosing!"
+   - useHint() va renderHintButton() yoz: #feedback-panel oxirida #hint-btn ("💡 Maslahat (3)") tugmasini chiqarsin; bosilganda hintsLeft > 0 bo'lsa hintsLeft-- qilib ROOM_HINTS[gameState.currentRoomId] ni renderFeedback() da chiqarsin!
+   - initializeGame() ichida renderSoundToggle() va renderHintButton() ni chaqir.
+3. tasks.md da Jahongirning feature/3d-sound-and-hint checkboxlarini [x] qil.
+4. npm run build bilan tekshir va feature/3d-sound-and-hint branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da o'ng panelda 4 xonali **🗺️ Xarita** ko'rinadi va xona o'zgarganda rang o'zgaradi.
-2. G'alaba ekranida sarflangan vaqt va Best Time chiqadi.
+1. `npm run dev` da **📋 Log** paneli ostida `"🔊 Ovoz: Yoqilgan"` va `"💡 Maslahat (3)"` tugmalari ko'rinadi.
+2. Maslahat tugmasini 3 marta bosganda soni `3 → 2 → 1 → 0` ga tushadi, `0` da o'chadi.
 3. `npm run build` xatosiz o'tsin.
 4. Commit va push:
    ```bash
-   git add index.html src/main.js tasks.md
-   git commit -m "feat(3d): 3D minimap, oxirgi 60s trevoga va Best Time (localStorage) qo'shildi"
-   git push origin feature/3d-minimap-timer
+   git add src/main.js tasks.md
+   git commit -m "Stage 8: sound toggle va cheklangan 3 ta hint tizimi qo'shildi"
+   git push origin feature/3d-sound-and-hint
    ```

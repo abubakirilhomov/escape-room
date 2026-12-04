@@ -108,3 +108,5 @@
 - [x] **Sarvar** (`feature/3d-camera-fx`) — `Shift` bilan sprint va `Math.sin` head bobbing kamera effekti (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Ibrohim** (`feature/3d-interactions`) — `THREE.Raycaster`, `[E]` prompt, `E` / click bilan 3D obyektlarni olish va eshik ochish (`src/world/interactions.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Sarvar** (`feature/3d-flashlight`) — `THREE.SpotLight` 3D fonar va `F` tugmasi (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Sarvar** (`feature/3d-footsteps`) — Web Audio `playFootstepSound()` yurish va sprint qadam ovozlari (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Jahongir** (`feature/3d-minimap-timer`) — 4 xonali `#minimap-panel`, oxirgi 60s trevoga effekti va `localStorage` Best Time qo'shildi va `main` ga birlashtirildi
