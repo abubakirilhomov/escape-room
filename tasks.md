@@ -161,10 +161,10 @@
 - [x] 3 ta eshik va Chiqish eshigi (`userData.actionType`) + colliderlar
 - Batafsil va AI agent prompti: `team/anisaxon.md`
 
-### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`)
+### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`) ✅ TAYYOR
 - [x] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
 - [x] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
-- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+- Batafsil: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`) ✅ TAYYOR
 - [x] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
@@ -204,4 +204,14 @@
 ### Sarvar — 3D Fonar (`feature/3d-flashlight`) ✅ TAYYOR
 - [x] `THREE.SpotLight` fonar yaratish va kameraga biriktirish (`src/world/scene.js`)
 - [x] `F` tugmasi bilan fonarni yoqish/o'chirish
-- [x] Batafsil va AI agent prompti: `team/sarvar.md`
+- Batafsil: `team/sarvar.md`
+
+### Sarvar — 3D Qadam Ovozlari (`feature/3d-footsteps`)
+- [ ] Web Audio `playFootstepSound()` funksiyasi (`src/world/scene.js`)
+- [ ] Yurish va sprintda qadam tovushini chalinadigan qilish
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Ibrohim — 3D Highlight va Olingan Buyumni Yashirish (`feature/3d-highlight`)
+- [ ] Nishon ostidagi 3D obyektni yoritish (`setHighlight`) (`src/world/interactions.js`)
+- [ ] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
