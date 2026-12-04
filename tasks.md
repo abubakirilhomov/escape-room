@@ -180,10 +180,10 @@
 
 ## Stage 10 — 3D Atmosfera, Harakat va Minimap (Keyingi sprint)
 
-### Sarvar — 3D Kamera Tebranishi va Sprint (`feature/3d-camera-fx`)
-- [ ] `Shift` tugmasi bilan sprint (tezroq yugurish) (`src/world/scene.js`)
-- [ ] Yurishda kamera tebranishi (head bobbing `Math.sin`)
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Kamera Tebranishi va Sprint (`feature/3d-camera-fx`) ✅ TAYYOR
+- [x] `Shift` tugmasi bilan sprint (tezroq yugurish) (`src/world/scene.js`)
+- [x] Yurishda kamera tebranishi (head bobbing `Math.sin`)
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
 - [ ] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
