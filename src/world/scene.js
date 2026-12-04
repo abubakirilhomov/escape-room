@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Sarvar — feature/3d-camera-fx)
+// 3D SCENE ENGINE (Sarvar — feature/3d-flashlight)
 // ============================================
 
 const SCENE_CONFIG = {
@@ -15,6 +15,12 @@ const SCENE_CONFIG = {
   sprintBobSpeed: 14,
   bobAmplitude: 0.045,
   bobReturnSpeed: 10,
+  flashlightColor: 0xe0f2fe,
+  flashlightIntensity: 4.5,
+  flashlightDistance: 18,
+  flashlightAngle: Math.PI / 6,
+  flashlightPenumbra: 0.45,
+  flashlightDecay: 1.2,
   playerRadius: 0.4,
   playerMinY: 0.2,
   playerMaxY: 1.8,
@@ -25,9 +31,11 @@ let scene = null;
 let camera = null;
 let renderer = null;
 let controls = null;
+let flashlight = null;
 let colliders = [];
 let isInitialized = false;
 let isSprinting = false;
+let isFlashlightOn = true;
 let bobTimer = 0;
 
 const movementState = {
@@ -156,7 +164,7 @@ function updatePlayerMovement(deltaSeconds) {
 }
 
 export function getWorldContext() {
-  return { scene, camera, renderer, controls, setColliders };
+  return { scene, camera, renderer, controls, setColliders, flashlight };
 }
 
 export function init3DScene(options = {}) {
@@ -181,6 +189,21 @@ export function init3DScene(options = {}) {
   );
   camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
 
+  // Kameraga biriktirilgan 3D fonar (F tugmasi bilan yoqilib-o'chiriladi)
+  flashlight = new THREE.SpotLight(
+    SCENE_CONFIG.flashlightColor,
+    SCENE_CONFIG.flashlightIntensity,
+    SCENE_CONFIG.flashlightDistance,
+    SCENE_CONFIG.flashlightAngle,
+    SCENE_CONFIG.flashlightPenumbra,
+    SCENE_CONFIG.flashlightDecay
+  );
+  flashlight.position.set(0, 0, 0);
+  flashlight.target.position.set(0, 0, -1);
+  flashlight.visible = isFlashlightOn;
+  camera.add(flashlight);
+  camera.add(flashlight.target);
+
   controls = new PointerLockControls(camera, document.body);
   scene.add(controls.object);
 
@@ -193,6 +216,22 @@ export function init3DScene(options = {}) {
   controls.addEventListener("unlock", resetMovementState);
 
   window.addEventListener("keydown", function (event) {
+    const targetTag = event.target && event.target.tagName;
+    if (targetTag === "INPUT" || targetTag === "TEXTAREA") {
+      return;
+    }
+
+    if (event.code === "KeyF" && !event.repeat) {
+      isFlashlightOn = !isFlashlightOn;
+      if (flashlight) {
+        flashlight.visible = isFlashlightOn;
+      }
+      if (typeof options.onToggleFlashlight === "function") {
+        options.onToggleFlashlight(isFlashlightOn);
+      }
+      return;
+    }
+
     handleKeyChange(event.code, true);
   });
 
