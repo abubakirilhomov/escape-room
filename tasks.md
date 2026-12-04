@@ -216,10 +216,10 @@
 - [x] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
-### Sarvar — 3D Crouch (`C`) va Restart Pozitsiyasi (`feature/3d-crouch-restart`)
-- [ ] `C` tugmasi bilan o'tirish (`crouchHeight: 1.0`) (`src/world/scene.js`)
-- [ ] `resetPlayerPosition()` funksiyasi
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Crouch (`C`) va Restart Pozitsiyasi (`feature/3d-crouch-restart`) ✅ TAYYOR
+- [x] `C` tugmasi bilan o'tirish (`crouchHeight: 1.0`) (`src/world/scene.js`)
+- [x] `resetPlayerPosition()` funksiyasi
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Jahongir — Sound Toggle va 3 ta Hint (`feature/3d-sound-and-hint`)
 - [ ] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
