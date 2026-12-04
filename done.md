@@ -105,3 +105,4 @@
 - [x] **Anisaxon** (`feature/3d-rooms`) — 4 ta bog'langan 3D laboratoriya xonasi, yorug'lik va eshiklar (`src/world/rooms3d.js`)
 - [x] **Jahongir** (`feature/3d-hud-minigame`) — `#pointer-lock-hint`, `pointerlockchange` / `exitPointerLock` boshqaruvi va rangli simlar mini-o'yini
 - [x] **Abdurahmon** (`feature/3d-props`) — 3D buyumlar, mebellar, tuzoqlar (`src/world/props3d.js`) va Inventory 3D HUD paneli qo'shildi va `main` ga birlashtirildi
+- [x] **Sarvar** (`feature/3d-camera-fx`) — `Shift` bilan sprint va `Math.sin` head bobbing kamera effekti (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
