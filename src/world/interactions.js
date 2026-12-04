@@ -252,6 +252,41 @@ function attachInteractionListeners() {
   listenersAttached = true;
 }
 
+export function hide3DObjectById(objectId) {
+  hideObjectById(objectId, null);
+}
+
+export function reset3DInteractions() {
+  setHighlight(null);
+  activeObject = null;
+  renderInteractionPrompt(null);
+
+  const worldContext = getWorldContext();
+  const rootScene = worldContext && worldContext.scene;
+  const seenObjects = new Set();
+
+  activeInteractableMeshes.forEach(function (mesh) {
+    if (mesh) {
+      seenObjects.add(mesh);
+    }
+  });
+
+  if (rootScene && typeof rootScene.traverse === "function") {
+    rootScene.traverse(function (child) {
+      if (child && child.userData && (child.userData.objectId || child.userData.actionType)) {
+        seenObjects.add(child);
+      }
+    });
+  }
+
+  seenObjects.forEach(function (obj) {
+    obj.visible = true;
+    if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
+      obj.userData.collider.copy(obj.userData.originalCollider);
+    }
+  });
+}
+
 export function init3DInteractions(camera, interactableMeshes, handlers) {
   setHighlight(null);
   activeCamera = camera || null;

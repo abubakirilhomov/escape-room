@@ -201,8 +201,8 @@ function addPartition(scene, z, materials, colliders, doorDefinition) {
   });
 
   addDoor(scene, {
-    width: DOOR_WIDTH - 0.2,
-    height: STANDARD_DOOR_HEIGHT,
+    width: DOOR_WIDTH - 0.24,
+    height: STANDARD_DOOR_HEIGHT - 0.12,
     z: z,
     meshZ: z,
     materials: materials,
@@ -221,21 +221,22 @@ function addDoorFrame(scene, z, materials, width, height) {
   const frameMaterial = materials.accent;
   const frameWidth = 0.12;
 
+  // Yon ustunlarni eshik teshigi ichki chetiga qo'yamiz (devor bilan Z-fighting bo'lmasligi uchun)
   [-1, 1].forEach(function (side) {
     addBox(
       scene,
-      new THREE.BoxGeometry(frameWidth, height + 0.08, WALL_THICKNESS + 0.08),
+      new THREE.BoxGeometry(frameWidth, height, WALL_THICKNESS + 0.04),
       frameMaterial,
-      { x: side * (width / 2 + frameWidth / 2), y: height / 2, z: z },
+      { x: side * (width / 2 - frameWidth / 2), y: height / 2, z: z },
       null
     );
   });
 
   addBox(
     scene,
-    new THREE.BoxGeometry(width + frameWidth * 2, frameWidth, WALL_THICKNESS + 0.08),
+    new THREE.BoxGeometry(width - frameWidth * 2, frameWidth, WALL_THICKNESS + 0.04),
     frameMaterial,
-    { x: 0, y: height + frameWidth / 2, z: z },
+    { x: 0, y: height - frameWidth / 2, z: z },
     null
   );
 }
@@ -256,9 +257,11 @@ function addDoor(scene, definition) {
     null
   );
 
+  const doorCollider = new THREE.Box3().setFromObject(door);
   door.userData = {
     ...definition.metadata,
-    collider: new THREE.Box3().setFromObject(door)
+    collider: doorCollider,
+    originalCollider: doorCollider.clone()
   };
   definition.colliders.push(door.userData.collider);
 }

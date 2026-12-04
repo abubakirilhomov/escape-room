@@ -1,8 +1,8 @@
 import "./style.css";
-import { init3DScene } from "./world/scene.js";
+import { init3DScene, resetPlayerPosition } from "./world/scene.js";
 import { buildLaboratoryRooms } from "./world/rooms3d.js";
 import { buildLaboratoryProps } from "./world/props3d.js";
-import { init3DInteractions } from "./world/interactions.js";
+import { init3DInteractions, hide3DObjectById, reset3DInteractions } from "./world/interactions.js";
 
 // ============================================
 // ESCAPE ROOM: SECRET LABORATORY
@@ -395,12 +395,31 @@ function startTimer() {
   }, GAME_CONFIG.timerTickMs);
 }
 
+function triggerDamageFlash() {
+  const damageFlash = document.querySelector("#damage-flash");
+  if (damageFlash) {
+    damageFlash.classList.remove("hidden");
+    setTimeout(function () {
+      damageFlash.classList.add("hidden");
+    }, 280);
+  }
+
+  const sequenceSection = document.querySelector("#sequence-puzzle");
+  if (sequenceSection && !sequenceSection.classList.contains("hidden")) {
+    sequenceSection.classList.add("ring-2", "ring-red-500");
+    setTimeout(function () {
+      sequenceSection.classList.remove("ring-2", "ring-red-500");
+    }, 400);
+  }
+}
+
 // O'yinchi sog'lig'ini kamaytiradi va 0 ga tushsa o'yinni tugatadi
 function takeDamage(amount) {
   if (gameState.status !== "playing") {
     return;
   }
   gameState.player.health = Math.max(0, gameState.player.health - amount);
+  triggerDamageFlash();
   renderStatus();
   if (gameState.player.health <= 0) {
     stopTimer();
@@ -833,6 +852,8 @@ function restartGame() {
   if (endingSection) {
     endingSection.classList.add("hidden");
   }
+  resetPlayerPosition();
+  reset3DInteractions();
   initializeGame();
   startTimer();
   updatePointerLockHint();
@@ -888,14 +909,19 @@ function startGame() {
   updatePointerLockHint();
 
   let updateInteractions = null;
+  let activeHazardZones = [];
+  let activeWorldCamera = null;
+
   init3DScene({
     onReady: function (ctx) {
+      activeWorldCamera = ctx.camera;
       const wallColliders = buildLaboratoryRooms(ctx.scene);
       const propsResult = buildLaboratoryProps(ctx.scene);
       const interactableMeshes = Array.isArray(propsResult)
         ? propsResult
         : (propsResult && propsResult.interactableMeshes) || [];
       const propColliders = (propsResult && propsResult.colliders) || [];
+      activeHazardZones = (propsResult && propsResult.hazardZones) || [];
 
       updateInteractions = init3DInteractions(ctx.camera, interactableMeshes, {
         inspectObject: inspectObject,
@@ -913,6 +939,19 @@ function startGame() {
     onUpdate: function () {
       if (typeof updateInteractions === "function") {
         updateInteractions();
+      }
+      if (gameState.status === "playing" && activeWorldCamera && activeHazardZones.length > 0) {
+        activeHazardZones.forEach(function (zone) {
+          if (gameState.inspectedObjectIds.includes(zone.objectId)) {
+            return;
+          }
+          const dx = activeWorldCamera.position.x - zone.x;
+          const dz = activeWorldCamera.position.z - zone.z;
+          if (dx * dx + dz * dz <= zone.radius * zone.radius) {
+            inspectObject(zone.objectId);
+            hide3DObjectById(zone.objectId);
+          }
+        });
       }
     }
   });

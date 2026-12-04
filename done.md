@@ -110,3 +110,6 @@
 - [x] **Sarvar** (`feature/3d-flashlight`) — `THREE.SpotLight` 3D fonar va `F` tugmasi (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Sarvar** (`feature/3d-footsteps`) — Web Audio `playFootstepSound()` yurish va sprint qadam ovozlari (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Jahongir** (`feature/3d-minimap-timer`) — 4 xonali `#minimap-panel`, oxirgi 60s trevoga effekti va `localStorage` Best Time qo'shildi va `main` ga birlashtirildi
+- [x] **Ibrohim** (`feature/3d-highlight`) — Nishon ostidagi obyektni yoritish (`setHighlight`) va olingan buyumni 3D sahnadan yashirish qo'shildi va `main` ga birlashtirildi
+- [x] **Sarvar** (`feature/3d-crouch-restart`) — `C` tugmasi bilan o'tirish (Crouch) va `resetPlayerPosition()` qo'shildi va `main` ga birlashtirildi
+- [x] **QA Bug Fix (4 ta):** Eshik Z-fighting tuzatildi, Haqiqiy 3D Erlenmeyer kolbasi + proximity tuzoq, `#damage-flash` qizil ekran effekti va to'liq 3D `restartGame()` reseti qo'shildi
