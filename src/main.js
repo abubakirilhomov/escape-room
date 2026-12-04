@@ -19,6 +19,7 @@ const GAME_CONFIG = {
   warningTimeSeconds: 60,
   timerTickMs: 1000
 };
+const BEST_TIME_KEY = "escape_room_best_time_seconds";
 
 // Buyumlar ro'yxati
 const items = [
@@ -320,6 +321,7 @@ function renderStatus() {
   const healthBarEl = document.querySelector("#health-bar");
   const timerValueEl = document.querySelector("#timer-value");
   const roomNameEl = document.querySelector("#current-room-name");
+  const gameHeader = document.querySelector("#game-header");
 
   if (healthValueEl) {
     healthValueEl.textContent = String(gameState.player.health);
@@ -340,12 +342,29 @@ function renderStatus() {
     timerValueEl.classList.toggle("text-red-400", gameState.timeLeft <= GAME_CONFIG.warningTimeSeconds);
     timerValueEl.classList.toggle("text-amber-400", gameState.timeLeft > GAME_CONFIG.warningTimeSeconds);
   }
+  if (gameHeader) {
+    const isAlarmActive = gameState.status === "playing" && gameState.timeLeft <= GAME_CONFIG.warningTimeSeconds;
+    gameHeader.classList.toggle("border-red-500", isAlarmActive);
+    gameHeader.classList.toggle("animate-pulse", isAlarmActive);
+  }
   if (roomNameEl) {
     const room = getCurrentRoom();
     if (room) {
       roomNameEl.textContent = room.name;
     }
   }
+}
+
+function renderMinimap() {
+  document.querySelectorAll("[data-room]").forEach(function (roomTile) {
+    const isCurrentRoom = roomTile.getAttribute("data-room") === gameState.currentRoomId;
+    roomTile.classList.toggle("bg-cyan-600", isCurrentRoom);
+    roomTile.classList.toggle("text-white", isCurrentRoom);
+    roomTile.classList.toggle("border-cyan-300", isCurrentRoom);
+    roomTile.classList.toggle("bg-gray-800", !isCurrentRoom);
+    roomTile.classList.toggle("text-gray-400", !isCurrentRoom);
+    roomTile.classList.toggle("border-gray-700", !isCurrentRoom);
+  });
 }
 
 // Faol taymerni to'xtatadi
@@ -513,6 +532,7 @@ function moveToRoom(targetRoomId) {
 
   gameState.currentRoomId = targetRoomId;
   renderRoom();
+  renderMinimap();
   renderStatus();
   renderFeedback("🚪 Siz " + targetRoom.name + " xonasiga kirdingiz.");
 }
@@ -784,7 +804,16 @@ function endGame(resultStatus) {
 
   if (resultStatus === "won") {
     endingTitle.textContent = "🏆 Tabriklaymiz!";
-    endingMessage.textContent = "Siz laboratoriyadan muvaffaqiyatli chiqdingiz!";
+    const elapsedTime = GAME_CONFIG.initialTimeSeconds - gameState.timeLeft;
+    const storedBestTime = localStorage.getItem(BEST_TIME_KEY);
+    const previousBestTime = storedBestTime === null || storedBestTime.trim() === "" ? null : Number(storedBestTime);
+    const isNewBestTime = !Number.isInteger(previousBestTime) || previousBestTime < 0 || elapsedTime < previousBestTime;
+    const bestTime = isNewBestTime ? elapsedTime : previousBestTime;
+    if (isNewBestTime) {
+      localStorage.setItem(BEST_TIME_KEY, String(elapsedTime));
+    }
+    endingMessage.textContent = "Siz laboratoriyadan " + formatTime(elapsedTime) +
+      " ichida muvaffaqiyatli chiqdingiz! Eng yaxshi natija: " + formatTime(bestTime) + ".";
   } else if (gameState.player.health <= 0) {
     endingTitle.textContent = "💀 Sog'lig'ingiz tugadi!";
     endingMessage.textContent = "Afsuski, sog'lig'ingiz 0 ga tushib qoldi. Qaytadan urinib ko'ring!";
@@ -794,6 +823,7 @@ function endGame(resultStatus) {
   }
 
   gameState.status = resultStatus;
+  renderStatus();
   endingSection.classList.remove("hidden");
   updatePointerLockHint();
 }
@@ -816,6 +846,7 @@ function initializeGame() {
   enteredSequence = [];
   renderRoom();
   renderStatus();
+  renderMinimap();
   renderInventory();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   updatePointerLockHint();
