@@ -1,19 +1,17 @@
-# 💻 Sarvar — 3D Kamera Tebranishi (Head Bobbing) va Sprint (`Shift`)
+# 💻 Sarvar — 3D Qadam Ovozlari (Footstep Sounds)
 
-> Sening `PointerLockControls` + WASD + collision tiziming `main` ga qo'shildi! 👏 Endi 3D yurishni xuddi haqiqiy FPS o'yinlardek (PUBG kabi) jonli qilamiz:
-> 1. **Shift bilan Sprint (yugurish)** — `ShiftLeft` / `ShiftRight` bosilganda tezlik oshadi.
-> 2. **Head Bobbing (yurish tebranishi)** — yurganda kamera yumshoq yuqori-pastga tebranadi (`Math.sin`), to'xtaganda `y = 1.6` ga silliq qaytadi!
+> Sening 3D Fonar (`F`) tiziming `main` ga qo'shildi va sen **+12 ball** bilan 42 ballga chiqding! 🔥 Endi yurish va yugurishda haqiqiy **Qadam ovozlari (Footstep Sounds)** qo'shasan (`src/world/scene.js`)!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-camera-fx`
+**Branch:** `feature/3d-footsteps`
 
 > ⚠️ **Muhim:** Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-camera-fx
+git checkout feature/3d-footsteps
 ```
 
 ---
@@ -22,31 +20,31 @@ git checkout feature/3d-camera-fx
 
 ```text
 AGENTS.md va team/sarvar.md ni o'qi.
-Biz feature/3d-camera-fx branchida ishlayapmiz.
+Biz feature/3d-footsteps branchida ishlayapmiz.
 Faqat src/world/scene.js va tasks.md ni o'zgartir.
 
 Vazifa (src/world/scene.js da):
-1. Shift tugmasi (ShiftLeft / ShiftRight) bosilganini kuzat (let isSprinting = false;).
-2. Yurish tezligini isSprinting ga qarab o'zgartir: oddiy yurish = 4.5, sprint = 7.5.
-3. Head bobbing qo'sh:
-   - let bobTimer = 0;
-   - Agar controls.isLocked === true va o'yinchi harakatlanayotgan bo'lsa (moveForward || moveBackward || moveLeft || moveRight):
-     bobTimer += delta * (isSprinting ? 14 : 9);
-     camera.position.y = 1.6 + Math.sin(bobTimer) * 0.045;
-   - Aks holda camera.position.y ni silliq 1.6 ga qaytar (camera.position.y += (1.6 - camera.position.y) * Math.min(1, delta * 10)).
-4. tasks.md da Sarvarning feature/3d-camera-fx checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-camera-fx branchiga commit & push qil (main ga tegma!).
+1. Web Audio API yordamida qisqa va yoqimli qadam tovushi chiqaradigan playFootstepSound() funksiyasini yoz (try/catch ichida, tashqi faylsiz):
+   - Qisqa past chastotali ovoz (masalan 95Hz -> 45Hz, 0.06 soniya, gain 0.04).
+2. Yurish paytida qadam tovushini vaqt oralig'i bilan chalinadigan qil:
+   - let footstepCooldown = 0;
+   - updateHeadBobbing() yoki updatePlayerMovement() ichida controls.isLocked && isMoving bo'lsa:
+     - footstepCooldown -= deltaSeconds;
+     - Agar footstepCooldown <= 0 bo'lsa, playFootstepSound() chaqirsin va footstepCooldown = isSprinting ? 0.28 : 0.45; qilsin!
+   - To'xtaganda footstepCooldown = 0; (keyingi qadam darhol eshitilishi uchun).
+3. tasks.md da Sarvarning feature/3d-footsteps checkboxlarini [x] qil.
+4. npm run build bilan tekshir va feature/3d-footsteps branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da 3D sahnada WASD bilan yurganda kamera yumshoq tebranadi.
-2. `Shift` bosib turganda tezroq yuguradi.
+1. `npm run dev` da WASD bilan yurganda har qadamda yengil oyoq tovushi eshitiladi.
+2. `Shift` bilan yugurganda qadam tovushlari tezroq chiqadi!
 3. `npm run build` xatosiz o'tsin.
 4. Commit va push:
    ```bash
    git add src/world/scene.js tasks.md
-   git commit -m "feat(3d): sprint (Shift) va head bobbing kamera effekti qo'shildi"
-   git push origin feature/3d-camera-fx
+   git commit -m "feat(3d): yurish va sprint uchun Web Audio qadam ovozlari qo'shildi"
+   git push origin feature/3d-footsteps
    ```

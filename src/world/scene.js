@@ -2,14 +2,25 @@ import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Sarvar — feature/3d-engine)
+// 3D SCENE ENGINE (Sarvar — feature/3d-flashlight)
 // ============================================
 
 const SCENE_CONFIG = {
   eyeHeight: 1.6,
   startX: 0,
   startZ: 5,
-  moveSpeed: 5,
+  walkSpeed: 4.5,
+  sprintSpeed: 7.5,
+  walkBobSpeed: 9,
+  sprintBobSpeed: 14,
+  bobAmplitude: 0.045,
+  bobReturnSpeed: 10,
+  flashlightColor: 0xe0f2fe,
+  flashlightIntensity: 4.5,
+  flashlightDistance: 18,
+  flashlightAngle: Math.PI / 6,
+  flashlightPenumbra: 0.45,
+  flashlightDecay: 1.2,
   playerRadius: 0.4,
   playerMinY: 0.2,
   playerMaxY: 1.8,
@@ -20,8 +31,12 @@ let scene = null;
 let camera = null;
 let renderer = null;
 let controls = null;
+let flashlight = null;
 let colliders = [];
 let isInitialized = false;
+let isSprinting = false;
+let isFlashlightOn = true;
+let bobTimer = 0;
 
 const movementState = {
   forward: false,
@@ -41,6 +56,7 @@ function resetMovementState() {
   movementState.backward = false;
   movementState.left = false;
   movementState.right = false;
+  isSprinting = false;
 }
 
 function handleKeyChange(eventCode, isPressed) {
@@ -52,6 +68,8 @@ function handleKeyChange(eventCode, isPressed) {
     movementState.left = isPressed;
   } else if (eventCode === "KeyD" || eventCode === "ArrowRight") {
     movementState.right = isPressed;
+  } else if (eventCode === "ShiftLeft" || eventCode === "ShiftRight") {
+    isSprinting = isPressed;
   }
 }
 
@@ -79,15 +97,34 @@ function collidesAt(targetX, targetZ) {
   return false;
 }
 
-// Qulflangan rejimda WASD bo'yicha kamerani x va z o'qlarida alohida siljitadi
+// Yurish paytida kamera tebranishini (head bobbing) va to'xtaganda silliq qaytishni boshqaradi
+function updateHeadBobbing(deltaSeconds, isMoving) {
+  if (!camera) {
+    return;
+  }
+
+  if (controls && controls.isLocked === true && isMoving) {
+    const bobSpeed = isSprinting ? SCENE_CONFIG.sprintBobSpeed : SCENE_CONFIG.walkBobSpeed;
+    bobTimer += deltaSeconds * bobSpeed;
+    camera.position.y = SCENE_CONFIG.eyeHeight + Math.sin(bobTimer) * SCENE_CONFIG.bobAmplitude;
+  } else {
+    const returnFactor = Math.min(1, deltaSeconds * SCENE_CONFIG.bobReturnSpeed);
+    camera.position.y += (SCENE_CONFIG.eyeHeight - camera.position.y) * returnFactor;
+  }
+}
+
+// Qulflangan rejimda WASD + Shift bo'yicha kamerani harakatlantiradi
 function updatePlayerMovement(deltaSeconds) {
-  if (!controls || controls.isLocked !== true || !camera) {
+  if (!camera) {
     return;
   }
 
   const forwardInput = Number(movementState.forward) - Number(movementState.backward);
   const rightInput = Number(movementState.right) - Number(movementState.left);
-  if (forwardInput === 0 && rightInput === 0) {
+  const isMoving = forwardInput !== 0 || rightInput !== 0;
+
+  if (!controls || controls.isLocked !== true || !isMoving) {
+    updateHeadBobbing(deltaSeconds, false);
     return;
   }
 
@@ -111,7 +148,8 @@ function updatePlayerMovement(deltaSeconds) {
     moveDirection.normalize();
   }
 
-  const stepDistance = SCENE_CONFIG.moveSpeed * deltaSeconds;
+  const currentSpeed = isSprinting ? SCENE_CONFIG.sprintSpeed : SCENE_CONFIG.walkSpeed;
+  const stepDistance = currentSpeed * deltaSeconds;
   const nextX = camera.position.x + moveDirection.x * stepDistance;
   if (!collidesAt(nextX, camera.position.z)) {
     camera.position.x = nextX;
@@ -121,10 +159,12 @@ function updatePlayerMovement(deltaSeconds) {
   if (!collidesAt(camera.position.x, nextZ)) {
     camera.position.z = nextZ;
   }
+
+  updateHeadBobbing(deltaSeconds, true);
 }
 
 export function getWorldContext() {
-  return { scene, camera, renderer, controls, setColliders };
+  return { scene, camera, renderer, controls, setColliders, flashlight };
 }
 
 export function init3DScene(options = {}) {
@@ -149,6 +189,21 @@ export function init3DScene(options = {}) {
   );
   camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
 
+  // Kameraga biriktirilgan 3D fonar (F tugmasi bilan yoqilib-o'chiriladi)
+  flashlight = new THREE.SpotLight(
+    SCENE_CONFIG.flashlightColor,
+    SCENE_CONFIG.flashlightIntensity,
+    SCENE_CONFIG.flashlightDistance,
+    SCENE_CONFIG.flashlightAngle,
+    SCENE_CONFIG.flashlightPenumbra,
+    SCENE_CONFIG.flashlightDecay
+  );
+  flashlight.position.set(0, 0, 0);
+  flashlight.target.position.set(0, 0, -1);
+  flashlight.visible = isFlashlightOn;
+  camera.add(flashlight);
+  camera.add(flashlight.target);
+
   controls = new PointerLockControls(camera, document.body);
   scene.add(controls.object);
 
@@ -161,6 +216,22 @@ export function init3DScene(options = {}) {
   controls.addEventListener("unlock", resetMovementState);
 
   window.addEventListener("keydown", function (event) {
+    const targetTag = event.target && event.target.tagName;
+    if (targetTag === "INPUT" || targetTag === "TEXTAREA") {
+      return;
+    }
+
+    if (event.code === "KeyF" && !event.repeat) {
+      isFlashlightOn = !isFlashlightOn;
+      if (flashlight) {
+        flashlight.visible = isFlashlightOn;
+      }
+      if (typeof options.onToggleFlashlight === "function") {
+        options.onToggleFlashlight(isFlashlightOn);
+      }
+      return;
+    }
+
     handleKeyChange(event.code, true);
   });
 
