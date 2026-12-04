@@ -25,12 +25,12 @@
 - [x] Hover effect lar
 - Batafsil: `team/ibrohim.md`
 
-### Abdurahmon — Inventory Panel (`feature/inventory-panel`)
-- [ ] Inventory sarlavha va ro'yxat
-- [ ] Bo'sh holat ("Hech narsa yo'q")
-- [ ] Buyum namunasi (placeholder, keyin o'chiriladi)
-- [ ] Panel styling
-- [ ] Batafsil: `team/abdurahmon.md`
+### Abdurahmon — Inventory Panel (`feature/inventory-panel`) ✅ TAYYOR
+- [x] Inventory sarlavha va ro'yxat
+- [x] Bo'sh holat ("Hech narsa yo'q")
+- [x] Buyum bosib ishlatish (`Medkit +25 HP`)
+- [x] Panel styling
+- [x] Batafsil: `team/abdurahmon.md`
 
 ### Jahongir — Feedback Panel va Game Ending (`feature/feedback-ending`) ✅ TAYYOR
 - [x] Feedback panel (Log sarlavha + xabar matni)
@@ -83,8 +83,8 @@
 
 - [x] Item yig'ish funksiyasi
 - [x] Takroriy yig'ishni oldini olish
-- [ ] Inventory ni state dan render qilish
-- [ ] Bo'sh inventory holati
+- [x] Inventory ni state dan render qilish
+- [x] Bo'sh inventory holati
 
 ## Stage 4 — Room navigation ✅ TAYYOR
 
@@ -166,9 +166,9 @@
 - [ ] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
-### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`)
-- [ ] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
-- [ ] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
+### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`) ✅ TAYYOR
+- [x] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
+- [x] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
 - [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
 ### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`)

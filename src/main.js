@@ -422,6 +422,7 @@ function collectItem(itemId) {
   }
 
   gameState.player.inventory.push(itemId);
+  renderInventory();
   renderFeedback("✅ " + item.name + " olindi!");
   return true;
 }
@@ -747,6 +748,7 @@ function initializeGame() {
   wrongAttempts = 0;
   renderRoom();
   renderStatus();
+  renderInventory();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   console.log("O'yin holati:", gameState);
 }
@@ -908,5 +910,78 @@ if (puzzleForm) {
       return;
     }
     submitPuzzleAnswer(puzzle.id, inputElement.value);
+  });
+}
+
+function useInventoryItem(itemId) {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  const item = getItemById(itemId);
+  if (!item || !hasItem(itemId)) {
+    renderFeedback("Bu buyum inventarda mavjud emas.");
+    return;
+  }
+
+  if (itemId === "medkit") {
+    if (gameState.player.health >= GAME_CONFIG.initialHealth) {
+      renderFeedback("❤️ Sog'ligingiz to'liq — Medkit hozir ishlatilmaydi.");
+      return;
+    }
+
+    const healthBeforeUse = gameState.player.health;
+    healPlayer(25);
+    const healedAmount = gameState.player.health - healthBeforeUse;
+    gameState.player.inventory = gameState.player.inventory.filter(function (inventoryItemId) {
+      return inventoryItemId !== itemId;
+    });
+    renderInventory();
+    playSound("collect");
+    renderFeedback("✅ Medkit ishlatildi: +" + healedAmount + " HP.");
+    return;
+  }
+
+  renderFeedback("🎒 " + item.name + " — " + item.description);
+}
+
+function renderInventory() {
+  const inventoryList = document.querySelector("#inventory-list");
+  if (!inventoryList) {
+    return;
+  }
+
+  inventoryList.textContent = "";
+
+  if (gameState.player.inventory.length === 0) {
+    const emptyItem = document.createElement("li");
+    emptyItem.className = "rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-3 text-sm text-slate-400";
+    emptyItem.textContent = "Hech narsa yo'q";
+    inventoryList.appendChild(emptyItem);
+    return;
+  }
+
+  gameState.player.inventory.forEach(function (itemId) {
+    const item = getItemById(itemId);
+    if (!item) {
+      return;
+    }
+
+    const inventoryItem = document.createElement("li");
+    const itemButton = document.createElement("button");
+    itemButton.type = "button";
+    itemButton.className = "w-full rounded-xl border border-cyan-200/20 bg-slate-950/70 px-3 py-3 text-left text-sm font-semibold text-cyan-100 transition hover:border-cyan-300/50 hover:bg-cyan-950/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300";
+
+    if (itemId === "medkit") {
+      itemButton.textContent = "🩺 Medkit (+25 HP)";
+    } else {
+      itemButton.textContent = "🎒 " + item.name;
+    }
+
+    itemButton.addEventListener("click", function () {
+      useInventoryItem(itemId);
+    });
+    inventoryItem.appendChild(itemButton);
+    inventoryList.appendChild(inventoryItem);
   });
 }
