@@ -7,7 +7,7 @@
 | Sarvar | 14 | IT, YouTube | `feature/3d-camera-fx` | 3D Sprint 2: Head bobbing va `Shift` sprint (`src/world/scene.js`) |
 | Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/3d-atmosphere` | 3D Sprint 2: Avariya chiroqlari va eshik animatsiyasi (`src/world/rooms3d.js`) |
 | Ibrohim | 15 | Futbol, PUBG | `feature/3d-interactions` | Crosshair (`+`), `Raycaster` va `E` tugmasi (`src/world/interactions.js`) |
-| Abdurahmon | 13 | Futbol, PUBG | `feature/3d-props` | 3D buyumlar/mebellar (`src/world/props3d.js`) + Inventory UI (`renderInventory`) |
+| Abdurahmon | 13 | Futbol, PUBG | `feature/3d-gltf-models` | 3D Sprint 2: `GLTFLoader` (`.glb` modellar) va buyum animatsiyasi (`src/world/props3d.js`) |
 | Jahongir | 12 | Taekwondo, PUBG | `feature/3d-minimap-timer` | 3D Sprint 2: Minimap (`#minimap-panel`), 60s trevoga va Best Time (`localStorage`) |
 
 ## Ish tartibi

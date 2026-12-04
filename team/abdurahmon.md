@@ -1,20 +1,32 @@
-# 🎒 Abdurahmon — 3D Buyumlar/Mebellar va Inventory UI
+# 🎒 Abdurahmon — Realistik `.glb` 3D Modellar (`GLTFLoader`) va Buyum Animatsiyasi
 
-> Endi sening 2 ta zo'r vazifang bor:
-> 1. **3D Dunyoga buyumlar va mebellarni qo'yish** (`src/world/props3d.js` — Stol, Access Card, Buzilgan rozetka, Mikroskop, Medkit, Kolba, Terminal, Kamera monitori).
-> 2. **Inventory Panelni (`#inventory-panel` + `renderInventory`)** tugatish — sumkadagi buyumlarni ko'rish va `Medkit` ni bosib `+25 HP` tiklash!
+> Sening 3D mebellaring, rozetka, mikroskop, terminal va Inventory UI `main` ga qo'shildi! 👏 Endi o'yinni yanada realistik qilish uchun **2 ta katta yangilik** qo'shasan:
+> 1. **`.glb` 3D Modellarni yuklash (`GLTFLoader`)** — `public/models/` papkasiga bepul 3D modellar (`desk.glb`, `terminal.glb`, `medkit.glb`, `microscope.glb`) yuklab sahnaga qo'yish (agar `.glb` topilmasa, hozirgi chiroyli Three.js modeli avtomatik fallback bo'lib ishlayveradi!).
+> 2. **Buyumlar animatsiyasi (`updatePropsAnimation`)** — Access Card va Xavfli kolba sekin aylanib/yaltirab turadi, o'yinchi uzoqdan darhol ko'radi!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-props`
+**Branch:** `feature/3d-gltf-models`
 
-> ⚠️ **Muhim:** Faqat `src/world/props3d.js`, `index.html` (faqat `#inventory-panel`), `src/main.js` (`renderInventory`/`useInventoryItem`) va `tasks.md` ni o'zgartir!
+> ⚠️ **Muhim:** Faqat `src/world/props3d.js`, `public/models/`, `src/main.js` (`updatePropsAnimation` chaqiruvi) va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-props
+git checkout feature/3d-gltf-models
 ```
+
+---
+
+## 🌐 Bepul 3D Modellarni Qayerdan Olish Mumkin? (CC0 — Tekin)
+
+1. **Poly Pizza:** https://poly.pizza (masalan: *Computer*, *Desk*, *First Aid Kit*, *Microscope*, *Keycard* — `.glb` formatda yuklab ol).
+2. **Kenney Assets:** https://kenney.nl/assets (3D *Sci-Fi Space Kit* yoki *Furniture Kit* — `.glb` fayllar).
+3. Yuklagan fayllaringni `public/models/` papkasiga quyidagi nomlar bilan qo'y:
+   - `public/models/desk.glb`
+   - `public/models/terminal.glb`
+   - `public/models/medkit.glb`
+   - `public/models/microscope.glb`
 
 ---
 
@@ -22,40 +34,34 @@ git checkout feature/3d-props
 
 ```text
 AGENTS.md, docs/DECISIONS.md va team/abdurahmon.md ni o'qi.
-Biz feature/3d-props branchida ishlayapmiz.
+Biz feature/3d-gltf-models branchida ishlayapmiz.
+Faqat src/world/props3d.js, src/main.js (faqat updatePropsAnimation ulash) va tasks.md ni o'zgartir.
 
 Vazifa:
-1. src/world/props3d.js da buildLaboratoryProps(scene) funksiyasini yoz (three dan * as THREE import qil):
-   Xona koordinatalariga mos 3D obyektlarni yarat va har bir interaktiv Mesh ning userData siga objectId va label ber:
-   - Reception (z: 0..10):
-     - Qabul stoli (x: 2.5, z: 5) + ustida yaltiroq ko'k Access Card: userData = { objectId: "reception_desk", label: "🗄️ Access Card ni olish" }
-     - Devor e'loni (x: -4.8, y: 1.8, z: 4): userData = { objectId: "wall_notice", label: "📋 Devor e'lonini o'qish" }
-     - Buzilgan rozetka (x: 4.8, y: 1.0, z: 2): userData = { objectId: "broken_outlet", label: "🔌 Buzilgan rozetka" }
-   - Research Lab (z: -10..0):
-     - Laboratoriya jurnali (x: -2.5, z: -4): userData = { objectId: "lab_journal", label: "📄 Laboratoriya jurnali" }
-     - Mikroskop + Override Chip (x: 2.5, z: -5): userData = { objectId: "microscope_table", label: "🔬 Mikroskop stoli" }
-     - Apteka qutisi Medkit (x: -4.6, y: 1.5, z: -7): userData = { objectId: "medicine_cabinet", label: "🩺 Medkit olish" }
-     - Xavfli kolba (x: 0, z: -6): userData = { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" }
-     - 3D Kompyuter Terminali (x: 3.5, z: -8.5): userData = { actionType: "puzzle", label: "💻 Terminal parolini kiritish" }
-   - Security Room (z: -20..-10):
-     - Kamera monitori (x: -3.5, z: -14): userData = { objectId: "camera_monitor", label: "📹 Kamera monitori" }
-     - Xavfsizlik konsoli (x: 3.5, z: -15): userData = { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" }
-   - Yaratilgan barcha interaktiv Mesh larni massivda qaytar.
-2. index.html dagi #inventory-panel ichiga sarlavha ("🎒 Inventory") va <ul id="inventory-list"> qo'sh.
-3. src/main.js da renderInventory() va useInventoryItem(itemId) (Medkit +25 HP, qolgan buyumlar tavsifini Log da chiqarish) ni qo'sh va collectItem() hamda initializeGame() ga ula.
-4. tasks.md da Abdurahmonning checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-props branchiga commit & push qil (main ga tegma!).
+1. src/world/props3d.js da:
+   - three/addons/loaders/GLTFLoader.js dan GLTFLoader ni import qil.
+   - loadOptionalModel(url, position, scale, userData, onLoaded) yordamchi funksiyasini yoz:
+     - GLTFLoader.load(url, ...) orqali .glb modelni yuklasin; ichidagi barcha child Mesh larga userData ni biriktirsin, interactableMeshes ga qo'shsin va fallback guruhni yashirsin!
+     - Agar .glb fayl hali qo'yilmagan bo'lsa (404 / onError), xato chiqarmasdan oddiy fallback Three.js modelini qoldirsin!
+   - Access Card va Xavfli kolba ga animatsiya qo'sh:
+     - Export qilinadigan updatePropsAnimation(timeSeconds) funksiyasini yarat:
+       - Access Card ni y o'qi bo'yicha aylantirib, biroz yuqori-pastga suzdirsin (Math.sin(timeSeconds * 2) * 0.03).
+       - Buzilgan rozetkadagi qizil uchqunni miltillatsin.
+2. src/main.js da startGame() ichidagi onUpdate() da updatePropsAnimation(performance.now() / 1000) ni chaqir.
+3. tasks.md da Abdurahmonning feature/3d-gltf-models checkboxlarini [x] qil.
+4. npm run build bilan tekshir va feature/3d-gltf-models branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da xonalar ichida 3D stol, karta, medkit, kolba va terminallar ko'rinadi.
-2. Buyum olinganda o'ng tarafdagi `#inventory-panel` da paydo bo'ladi, `Medkit` bosilganda `+25 HP` tiklanadi.
-3. `npm run build` xatosiz o'tsin.
-4. Commit va push:
+1. `npm run dev` da Reception dagi **Access Card** havoda sekin aylanib yaltirab turishi kerak!
+2. Buzilgan rozetkadagi qizil uchqun miltillashi kerak.
+3. Agar `public/models/desk.glb` (yoki boshqa `.glb`) qo'ysang, avtomatik o'sha 3D model ko'rinadi; qo'yilmasa ham Console da qizil xato chiqmasdan fallback model ishlayveradi.
+4. `npm run build` xatosiz o'tsin.
+5. Commit va push:
    ```bash
-   git add src/world/props3d.js index.html src/main.js tasks.md
-   git commit -m "feat(3d): 3D buyumlar, mebellar va Inventory UI qo'shildi"
-   git push origin feature/3d-props
+   git add src/world/props3d.js src/main.js public/models tasks.md
+   git commit -m "feat(3d): GLTFLoader qo'llab-quvvatlashi va 3D buyum animatsiyalari qo'shildi"
+   git push origin feature/3d-gltf-models
    ```

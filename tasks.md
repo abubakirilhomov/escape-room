@@ -169,7 +169,7 @@
 ### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`) ✅ TAYYOR
 - [x] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
 - [x] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
-- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+- Batafsil: `team/abdurahmon.md`
 
 ### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`) ✅ TAYYOR
 - [x] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
@@ -195,3 +195,8 @@
 - [ ] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
 - [ ] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+
+### Abdurahmon — `.glb` 3D Modellar (`GLTFLoader`) va Animatsiya (`feature/3d-gltf-models`)
+- [ ] `GLTFLoader` bilan `public/models/*.glb` modellarni yuklash (fallback bilan) (`src/world/props3d.js`)
+- [ ] `updatePropsAnimation()` — Access Card aylanishi va rozetka uchquni miltillashi
+- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
