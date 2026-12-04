@@ -175,3 +175,8 @@
 - [x] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
 - [x] `#sequence-puzzle` (4 ta rangli tugma `🔵→🟡→🔴→🟢`, xatoda `-10 HP`)
 - Batafsil va AI agent prompti: `team/jahongir.md`
+
+### Jahongir — 3D Boshqaruv va HUD Integratsiya Sinovi (`feature/3d-hud-minigame`)
+- [ ] Brauzerda canvas'ni bosib pointer lock, sichqoncha bilan qarash va WASD yurishni tekshirish
+- [ ] ESC, puzzle input va o'yin yakunida boshqaruv/HUD holati to'g'ri tiklanishini tekshirish
+- [ ] 3D xonalar va interactionlar tayyor bo'lgach, barcha xonalardan o'tib to'liq o'yin yo'lini sinash
