@@ -214,6 +214,10 @@ let wrongAttempts = 0;
 let timerIntervalId = null;
 let audioContext = null;
 
+// Security Room rangli simlar mini-o'yini sozlamalari
+const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
+let enteredSequence = [];
+
 function playSound(type) {
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) {
@@ -274,10 +278,6 @@ function playSound(type) {
     console.error("Ovoz effektini ijro etib bo'lmadi:", error);
   }
 }
-
-// Security Room rangli simlar mini-o'yini sozlamalari
-const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
-let enteredSequence = [];
 
 function getRoomById(roomId) {
   return rooms.find(function (room) {
@@ -769,6 +769,7 @@ function renderRoom() {
   renderSequencePuzzle();
 }
 
+// Security Room rangli simlar mini-o'yinini yangilaydi
 function renderSequencePuzzle() {
   const sectionEl = document.querySelector("#sequence-puzzle");
   const progressEl = document.querySelector("#sequence-progress");
@@ -781,6 +782,7 @@ function renderSequencePuzzle() {
   progressEl.textContent = "Bosildi: " + enteredSequence.length + " / " + SECURITY_SEQUENCE.length;
 }
 
+// Rangli sim tugmasi bosilganda ketma-ketlikni tekshiradi
 function pressColorButton(color) {
   if (gameState.status !== "playing" || gameState.currentRoomId !== "security_room" || gameState.progress.securityDisabled) {
     return;
@@ -793,7 +795,8 @@ function pressColorButton(color) {
 
     if (enteredSequence.length === SECURITY_SEQUENCE.length) {
       gameState.progress.securityDisabled = true;
-      renderFeedback("⚡ Xavfsizlik tizimi o'chirildi! Endi Emergency Exit ga o'ting!");
+      playSound("collect");
+      renderFeedback("⚡ Xavfsizlik tizimi o'chirildi! Endi Favqulodda Chiqishga o'ting!");
       renderSequencePuzzle();
       renderRoom();
     } else {
@@ -802,16 +805,23 @@ function pressColorButton(color) {
   } else {
     enteredSequence = [];
     renderSequencePuzzle();
+    playSound("damage");
+    takeDamage(10);
     renderFeedback("💥 Noto'g'ri sim! Elektr toki urdi (-10 HP)!");
-    if (typeof takeDamage === "function") {
-      takeDamage(10);
-    } else {
-      gameState.player.health = Math.max(0, gameState.player.health - 10);
-      if (gameState.player.health <= 0) {
-        endGame("lost");
-      }
-    }
   }
+}
+
+// PointerLock holatiga qarab boshqaruv eslatmasini ko'rsatadi yoki yashiradi
+function updatePointerLockHint() {
+  const hintElement = document.querySelector("#pointer-lock-hint");
+  const startScreen = document.querySelector("#start-screen");
+  if (!hintElement) {
+    return;
+  }
+
+  const isStartHidden = !startScreen || startScreen.classList.contains("hidden");
+  const shouldShow = gameState.status === "playing" && isStartHidden && !document.pointerLockElement;
+  hintElement.classList.toggle("hidden", !shouldShow);
 }
 
 // O'yinni bir marta tugatadi va yakuniy oynani ko'rsatadi
@@ -828,6 +838,11 @@ function endGame(resultStatus) {
     playSound("win");
   }
   stopTimer();
+
+  // O'yinchi Restart tugmasini bosa olishi uchun sichqoncha qulfini bo'shatamiz
+  if (document.pointerLockElement && typeof document.exitPointerLock === "function") {
+    document.exitPointerLock();
+  }
 
   const endingSection = document.querySelector("#game-ending");
   const endingTitle = document.querySelector("#ending-title");
@@ -850,6 +865,7 @@ function endGame(resultStatus) {
 
   gameState.status = resultStatus;
   endingSection.classList.remove("hidden");
+  updatePointerLockHint();
 }
 
 function restartGame() {
@@ -859,6 +875,7 @@ function restartGame() {
   }
   initializeGame();
   startTimer();
+  updatePointerLockHint();
 }
 
 // O'yinni boshlang'ich holatda ishga tushiradi
@@ -871,6 +888,7 @@ function initializeGame() {
   renderStatus();
   renderInventory();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
+  updatePointerLockHint();
   console.log("O'yin holati:", gameState);
 }
 
@@ -879,6 +897,8 @@ const restartButton = document.querySelector("#restart-button");
 if (restartButton) {
   restartButton.addEventListener("click", restartGame);
 }
+
+document.addEventListener("pointerlockchange", updatePointerLockHint);
 
 document.querySelectorAll(".sequence-btn").forEach(function (button) {
   button.addEventListener("click", function () {
@@ -903,6 +923,8 @@ function startGame() {
   if (crosshair) {
     crosshair.classList.remove("hidden");
   }
+
+  updatePointerLockHint();
 
   let updateInteractions = null;
   init3DScene({
