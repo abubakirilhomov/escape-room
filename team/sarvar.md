@@ -1,19 +1,17 @@
-# 💻 Sarvar — 3D Kamera Tebranishi (Head Bobbing) va Sprint (`Shift`)
+# 💻 Sarvar — 3D Fonar (`Flashlight` — `F` Tugmasi)
 
-> Sening `PointerLockControls` + WASD + collision tiziming `main` ga qo'shildi! 👏 Endi 3D yurishni xuddi haqiqiy FPS o'yinlardek (PUBG kabi) jonli qilamiz:
-> 1. **Shift bilan Sprint (yugurish)** — `ShiftLeft` / `ShiftRight` bosilganda tezlik oshadi.
-> 2. **Head Bobbing (yurish tebranishi)** — yurganda kamera yumshoq yuqori-pastga tebranadi (`Math.sin`), to'xtaganda `y = 1.6` ga silliq qaytadi!
+> Sening Sprint (`Shift`) va Head Bobbing kamera effekting `main` ga qo'shildi! 👏 Endi qorong'i laboratoriyani o'rganish uchun **haqiqiy 3D Fonar (`THREE.SpotLight`)** qo'shasan — `F` tugmasini bosganda fonar yonib-o'chadi!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-camera-fx`
+**Branch:** `feature/3d-flashlight`
 
 > ⚠️ **Muhim:** Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-camera-fx
+git checkout feature/3d-flashlight
 ```
 
 ---
@@ -22,31 +20,37 @@ git checkout feature/3d-camera-fx
 
 ```text
 AGENTS.md va team/sarvar.md ni o'qi.
-Biz feature/3d-camera-fx branchida ishlayapmiz.
+Biz feature/3d-flashlight branchida ishlayapmiz.
 Faqat src/world/scene.js va tasks.md ni o'zgartir.
 
 Vazifa (src/world/scene.js da):
-1. Shift tugmasi (ShiftLeft / ShiftRight) bosilganini kuzat (let isSprinting = false;).
-2. Yurish tezligini isSprinting ga qarab o'zgartir: oddiy yurish = 4.5, sprint = 7.5.
-3. Head bobbing qo'sh:
-   - let bobTimer = 0;
-   - Agar controls.isLocked === true va o'yinchi harakatlanayotgan bo'lsa (moveForward || moveBackward || moveLeft || moveRight):
-     bobTimer += delta * (isSprinting ? 14 : 9);
-     camera.position.y = 1.6 + Math.sin(bobTimer) * 0.045;
-   - Aks holda camera.position.y ni silliq 1.6 ga qaytar (camera.position.y += (1.6 - camera.position.y) * Math.min(1, delta * 10)).
-4. tasks.md da Sarvarning feature/3d-camera-fx checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-camera-fx branchiga commit & push qil (main ga tegma!).
+1. Fonar (THREE.SpotLight) yarat va kameraga biriktir:
+   - let flashlight = null;
+   - let isFlashlightOn = true;
+   - init3DScene() ichida camera yaratilgandan keyin:
+     - flashlight = new THREE.SpotLight(0xe0f2fe, 4.5, 18, Math.PI / 6, 0.45, 1.2);
+     - flashlight.position.set(0, 0, 0);
+     - flashlight.target.position.set(0, 0, -1);
+     - camera.add(flashlight);
+     - camera.add(flashlight.target);
+     - (Eslatma: camera allaqachon scene ga controls.object orqali qo'shilgan!)
+2. Keydown hodisasida "KeyF" bosilganda (va !event.repeat):
+   - isFlashlightOn = !isFlashlightOn;
+   - flashlight.visible = isFlashlightOn;
+   - Agar options.onToggleFlashlight funksiyasi berilgan bo'lsa, isFlashlightOn ni uzatib chaqirsin.
+3. tasks.md da Sarvarning feature/3d-flashlight checkboxlarini [x] qil.
+4. npm run build bilan tekshir va feature/3d-flashlight branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da 3D sahnada WASD bilan yurganda kamera yumshoq tebranadi.
-2. `Shift` bosib turganda tezroq yuguradi.
+1. `npm run dev` da 3D sahnada oldingizdagi devor va stollar fonar nuri bilan yorishib turadi.
+2. `F` tugmasini bosganda fonar o'chadi va qayta bosganda yonadi.
 3. `npm run build` xatosiz o'tsin.
 4. Commit va push:
    ```bash
    git add src/world/scene.js tasks.md
-   git commit -m "feat(3d): sprint (Shift) va head bobbing kamera effekti qo'shildi"
-   git push origin feature/3d-camera-fx
+   git commit -m "feat(3d): F tugmasi bilan boshqariladigan 3D fonar (SpotLight) qo'shildi"
+   git push origin feature/3d-flashlight
    ```

@@ -4,7 +4,7 @@
 
 | Ism | Yosh | Qiziqishlari | Branch | 3D Sprint Vazifasi |
 |---|---|---|---|---|
-| Sarvar | 14 | IT, YouTube | `feature/3d-camera-fx` | 3D Sprint 2: Head bobbing va `Shift` sprint (`src/world/scene.js`) |
+| Sarvar | 14 | IT, YouTube | `feature/3d-flashlight` | 3D Sprint 2: `F` tugmasi bilan 3D Fonar (`THREE.SpotLight`, `src/world/scene.js`) |
 | Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/3d-atmosphere` | 3D Sprint 2: Avariya chiroqlari va eshik animatsiyasi (`src/world/rooms3d.js`) |
 | Ibrohim | 15 | Futbol, PUBG | `feature/3d-interactions` | Crosshair (`+`), `Raycaster` va `E` tugmasi (`src/world/interactions.js`) |
 | Abdurahmon | 13 | Futbol, PUBG | `feature/3d-gltf-models` | 3D Sprint 2: `GLTFLoader` (`.glb` modellar) va buyum animatsiyasi (`src/world/props3d.js`) |
