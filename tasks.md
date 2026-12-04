@@ -156,10 +156,10 @@
 - [x] Devor colliderlari (`THREE.Box3`) bilan to'qnashuvni tekshirish
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Anisaxon — 4 ta 3D Laboratoriya Xonasi (`feature/3d-rooms`)
+### Anisaxon — 4 ta 3D Laboratoriya Xonasi (`feature/3d-rooms`) ✅ TAYYOR
 - [x] 4 ta xona (pol, shift, devorlar, shift chiroqlari) (`src/world/rooms3d.js`)
 - [x] 3 ta eshik va Chiqish eshigi (`userData.actionType`) + colliderlar
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`)
 - [ ] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
@@ -174,4 +174,24 @@
 ### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`) ✅ TAYYOR
 - [x] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
 - [x] `#sequence-puzzle` (4 ta rangli tugma `🔵→🟡→🔴→🟢`, xatoda `-10 HP`)
-- Batafsil va AI agent prompti: `team/jahongir.md`
+- Batafsil: `team/jahongir.md`
+
+---
+
+## Stage 10 — 3D Atmosfera, Harakat va Minimap (Keyingi sprint)
+
+### Sarvar — 3D Kamera Tebranishi va Sprint (`feature/3d-camera-fx`)
+- [ ] `Shift` tugmasi bilan sprint (tezroq yugurish) (`src/world/scene.js`)
+- [ ] Yurishda kamera tebranishi (head bobbing `Math.sin`)
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
+- [ ] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
+- [ ] `open3DDoor()` — silliq eshik ochilish animatsiyasi
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+
+### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`)
+- [ ] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
+- [ ] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
+- [ ] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`

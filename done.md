@@ -98,3 +98,9 @@
 - [x] `src/main.js` — `startGame()` ichida 3D sahna ishga tushirildi
 - [x] `docs/DECISIONS.md` (ADR-009, ADR-010) va `docs/ARCHITECTURE.md` yangilandi
 - [x] Barcha 5 o'quvchi uchun 3D branchlar va AI agent promptlari (`team/*.md`) tayyorlandi
+
+### Qabul qilingan 3D ishlar
+
+- [x] **Sarvar** (`feature/3d-engine`) — `PointerLockControls`, WASD harakatlanish va `THREE.Box3` collision (`src/world/scene.js`)
+- [x] **Anisaxon** (`feature/3d-rooms`) — 4 ta bog'langan 3D laboratoriya xonasi, yorug'lik va eshiklar (`src/world/rooms3d.js`)
+- [x] **Jahongir** (`feature/3d-hud-minigame`) — `#pointer-lock-hint`, `pointerlockchange` / `exitPointerLock` boshqaruvi va rangli simlar mini-o'yini
