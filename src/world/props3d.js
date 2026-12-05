@@ -1,13 +1,36 @@
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 // ============================================
 // 3D PROPS & ITEMS (Abdurahmon + QA Fix)
 // ============================================
 // 3D buyumlar, mebellar, tuzoqlar va ularning colliderlari.
 
+let animatedCard = null;
+let animatedFlask = null;
+let animatedSpark = null;
+
+export function updatePropsAnimation(timeSeconds) {
+  if (animatedCard) {
+    animatedCard.rotation.y = timeSeconds * 1.2;
+    animatedCard.position.y = 1.21 + Math.sin(timeSeconds * 2) * 0.03;
+  }
+
+  if (animatedFlask) {
+    animatedFlask.rotation.y = timeSeconds * 0.35;
+  }
+
+  if (animatedSpark) {
+    const pulse = 0.8 + Math.sin(timeSeconds * 8) * 0.45;
+    animatedSpark.visible = pulse > 0.35;
+    animatedSpark.scale.setScalar(Math.max(0.65, pulse));
+  }
+}
+
 export function buildLaboratoryProps(scene) {
   const interactableMeshes = [];
   const colliders = [];
+  const loader = new GLTFLoader();
 
   function addColliderForBox(centerX, centerY, centerZ, width, height, depth) {
     const box = new THREE.Box3(
@@ -52,6 +75,7 @@ export function buildLaboratoryProps(scene) {
 
     // O'yinchi stoldan o'tib ketmasligi uchun collider
     addColliderForBox(x, 1.0, z, 3.2, 2.0, 1.2);
+    return table;
   }
 
   function createCard(x, y, z) {
@@ -62,6 +86,7 @@ export function buildLaboratoryProps(scene) {
       { objectId: "reception_desk", label: "🗄️ Access Card ni olish" }
     );
     card.rotation.y = Math.PI * 0.12;
+    animatedCard = card;
   }
 
   // Devorga tekis osilgan e'lon taxtasi (chap devor x = -5 da, z o'qi bo'ylab)
@@ -128,7 +153,7 @@ export function buildLaboratoryProps(scene) {
     wire2.rotation.z = 1.1;
 
     // Qizil uchqun indikatori
-    createMesh(
+    animatedSpark = createMesh(
       new THREE.SphereGeometry(0.035, 10, 10),
       new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 2.0 }),
       { x: x - 0.18, y: y - 0.13, z: z },
@@ -139,8 +164,11 @@ export function buildLaboratoryProps(scene) {
   // Devorga osilgan 3D Apteka qutisi (Medkit)
   function createMedicineCabinet(x, y, z) {
     const userData = { objectId: "medicine_cabinet", label: "🩺 Medkit olish" };
+    const cabinet = new THREE.Group();
+    cabinet.position.set(x, y, z);
+
     // Oq quti (chap devor x = -5 ga tekis)
-    createMesh(
+    const box = createMesh(
       new THREE.BoxGeometry(0.28, 0.75, 0.65),
       new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }),
       { x, y, z },
@@ -150,6 +178,9 @@ export function buildLaboratoryProps(scene) {
     const crossMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.4 });
     createMesh(new THREE.BoxGeometry(0.04, 0.36, 0.1), crossMat, { x: x + 0.14, y, z }, userData);
     createMesh(new THREE.BoxGeometry(0.04, 0.1, 0.36), crossMat, { x: x + 0.14, y, z }, userData);
+
+    cabinet.add(box);
+    return cabinet;
   }
 
   // 3D Mikroskop
@@ -193,6 +224,33 @@ export function buildLaboratoryProps(scene) {
     addColliderForBox(x, 1.0, z, 1.35, 2.0, 0.8);
   }
 
+  function loadOptionalModel(url, fallbackObject, position, scale, userData) {
+    loader.load(
+      url,
+      function (gltf) {
+        const model = gltf.scene;
+        model.position.set(position.x, position.y, position.z);
+        model.scale.set(scale.x, scale.y, scale.z);
+        model.traverse(function (child) {
+          if (child.isMesh) {
+            child.userData = userData || {};
+            if (userData && (userData.objectId || userData.actionType)) {
+              interactableMeshes.push(child);
+            }
+          }
+        });
+        scene.add(model);
+        if (fallbackObject) {
+          fallbackObject.visible = false;
+        }
+      },
+      undefined,
+      function () {
+        // Model fayli mavjud bo'lmasa fallback Three.js obyekt ko'rinishda qoladi.
+      }
+    );
+  }
+
   // ===== RECEPTION (z: 0..10) =====
   createDesk(2.5, 5);
   createCard(2.5, 1.21, 5);
@@ -221,6 +279,7 @@ export function buildLaboratoryProps(scene) {
     { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" }
   );
   flask.scale.y = 1.1;
+  animatedFlask = flask;
 
   createTerminal(3.5, -8.5, 0x06b6d4, {
     actionType: "puzzle",

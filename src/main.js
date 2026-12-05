@@ -1,7 +1,7 @@
 import "./style.css";
 import { init3DScene } from "./world/scene.js";
 import { buildLaboratoryRooms } from "./world/rooms3d.js";
-import { buildLaboratoryProps } from "./world/props3d.js";
+import { buildLaboratoryProps, updatePropsAnimation } from "./world/props3d.js";
 import { init3DInteractions } from "./world/interactions.js";
 
 // ============================================
@@ -880,6 +880,7 @@ function startGame() {
       }
     },
     onUpdate: function () {
+      updatePropsAnimation(performance.now() / 1000);
       if (typeof updateInteractions === "function") {
         updateInteractions();
       }
@@ -1091,3 +1092,14 @@ function renderInventory() {
     inventoryList.appendChild(inventoryItem);
   });
 }
+
+// Props animatsiyasi har bir yangilanishda chaqiriladi
+function updatePropsAnimationLoop() {
+  if (gameState.status === "playing") {
+    updatePropsAnimation();
+  }
+  requestAnimationFrame(updatePropsAnimationLoop);
+}
+
+// Bu yerda yangilanishni boshlaymiz
+requestAnimationFrame(updatePropsAnimationLoop);
