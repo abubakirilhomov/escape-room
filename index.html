@@ -10,6 +10,10 @@
   <!-- ===== 3D DUNYO (Three.js Canvas) ===== -->
   <canvas id="game-canvas" class="fixed inset-0 z-0 block h-full w-full"></canvas>
 
+  <button id="sound-toggle" type="button" class="fixed right-4 top-4 z-30 rounded-lg border border-cyan-400/30 bg-slate-900/85 px-3 py-2 text-sm font-bold text-cyan-100 shadow-lg backdrop-blur-md transition-colors hover:border-cyan-300 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Ovozni o'chirish yoki yoqish">
+    🔊 Ovoz: Yoniq
+  </button>
+
   <!-- ===== IBROHIM / JAHONGIR: 3D Crosshair va Prompt ===== -->
   <div id="crosshair" class="hidden fixed inset-0 z-20 pointer-events-none flex flex-col items-center justify-center">
     <div class="w-2 h-2 rounded-full bg-cyan-300 ring-2 ring-cyan-950/80"></div>
@@ -77,10 +81,10 @@
   <!-- ===== SARVAR: Header va Status Bar (3D HUD) ===== -->
   <header id="game-header" class="relative z-10 bg-gray-900/80 backdrop-blur-md border-b border-gray-700/80 p-4">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      <h1 class="text-xl font-bold text-cyan-400">🔬 Secret Laboratory</h1>
+      <h1 class="text-xl font-bold text-cyan-400">🔬 Maxfiy Laboratoriya</h1>
       <div class="flex flex-wrap items-center gap-5">
         <div id="current-room-label" class="text-sm text-gray-400">
-          📍 <span id="current-room-name" class="text-gray-200 font-semibold">Reception</span>
+          📍 <span id="current-room-name" class="text-gray-200 font-semibold">Qabulxona</span>
         </div>
         <div id="health-display" class="flex items-center gap-2 text-sm">
           <span>❤️ <span id="health-value" class="font-mono font-bold text-green-400">100</span></span>
@@ -148,17 +152,6 @@
     </section>
 
       <!-- ===== JAHONGIR: Sequence Mini-Game ===== -->
-      <section id="sequence-puzzle" class="hidden w-full bg-gray-900/80 backdrop-blur-md rounded-lg border border-red-700/50 p-5" aria-labelledby="sequence-title">
-        <h3 id="sequence-title" class="text-md font-bold text-red-400 mb-1">⚡ Xavfsizlik Simlari</h3>
-        <p class="text-xs text-gray-400 mb-3">Tizimni o'chirish uchun tugmalarni to'g'ri tartibda bosing (maslahat: 🔵 → 🟡 → 🔴 → 🟢).</p>
-        <p id="sequence-progress" class="text-sm font-mono text-cyan-300 mb-3">Bosildi: 0 / 4</p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button type="button" data-color="red" class="sequence-btn bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🔴 Qizil</button>
-          <button type="button" data-color="blue" class="sequence-btn bg-blue-700 hover:bg-blue-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🔵 Ko'k</button>
-          <button type="button" data-color="green" class="sequence-btn bg-green-700 hover:bg-green-600 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🟢 Yashil</button>
-          <button type="button" data-color="yellow" class="sequence-btn bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-2 px-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">🟡 Sariq</button>
-        </div>
-      </section>
     </div>
 
     <!-- ===== SIDEBAR ===== -->
@@ -167,7 +160,7 @@
       <!-- ===== ABDURAHMON: Inventory Panel ===== -->
               
       <section id="inventory-panel" class="bg-gray-900 rounded-lg border border-gray-700 p-4">
-        <h3 class="text-md font-bold text-cyan-300 mb-2">🎒 Inventory</h3>
+        <h3 class="text-md font-bold text-cyan-300 mb-2">🎒 Sumka</h3>
         <ul id="inventory-list" class="space-y-1">
           <li class="text-gray-500 text-sm italic">Hech narsa yo'q</li>
         </ul>

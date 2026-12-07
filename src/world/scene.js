@@ -9,7 +9,8 @@ const SCENE_CONFIG = {
   eyeHeight: 1.6,
   startX: 0,
   startZ: 5,
-  moveSpeed: 5,
+  walkSpeed: 4.5,
+  sprintSpeed: 7.5,
   playerRadius: 0.4,
   playerMinY: 0.2,
   playerMaxY: 1.8,
@@ -22,6 +23,8 @@ let renderer = null;
 let controls = null;
 let colliders = [];
 let isInitialized = false;
+let isSprinting = false;
+let bobTimer = 0;
 
 const movementState = {
   forward: false,
@@ -41,6 +44,7 @@ function resetMovementState() {
   movementState.backward = false;
   movementState.left = false;
   movementState.right = false;
+  isSprinting = false;
 }
 
 function handleKeyChange(eventCode, isPressed) {
@@ -52,6 +56,8 @@ function handleKeyChange(eventCode, isPressed) {
     movementState.left = isPressed;
   } else if (eventCode === "KeyD" || eventCode === "ArrowRight") {
     movementState.right = isPressed;
+  } else if (eventCode === "ShiftLeft" || eventCode === "ShiftRight") {
+    isSprinting = isPressed;
   }
 }
 
@@ -111,7 +117,7 @@ function updatePlayerMovement(deltaSeconds) {
     moveDirection.normalize();
   }
 
-  const stepDistance = SCENE_CONFIG.moveSpeed * deltaSeconds;
+  const stepDistance = (isSprinting ? SCENE_CONFIG.sprintSpeed : SCENE_CONFIG.walkSpeed) * deltaSeconds;
   const nextX = camera.position.x + moveDirection.x * stepDistance;
   if (!collidesAt(nextX, camera.position.z)) {
     camera.position.x = nextX;
@@ -204,6 +210,13 @@ export function init3DScene(options = {}) {
     requestAnimationFrame(animate);
     const delta = Math.min(clock.getDelta(), SCENE_CONFIG.maxDeltaSeconds);
     updatePlayerMovement(delta);
+    const isMoving = movementState.forward || movementState.backward || movementState.left || movementState.right;
+    if (controls && controls.isLocked === true && isMoving) {
+      bobTimer += delta * (isSprinting ? 14 : 9);
+      camera.position.y = SCENE_CONFIG.eyeHeight + Math.sin(bobTimer) * 0.045;
+    } else if (camera) {
+      camera.position.y += (SCENE_CONFIG.eyeHeight - camera.position.y) * Math.min(1, delta * 10);
+    }
     if (typeof options.onUpdate === "function") {
       options.onUpdate();
     }

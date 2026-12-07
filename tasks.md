@@ -26,11 +26,11 @@
 - Batafsil: `team/ibrohim.md`
 
 ### Abdurahmon — Inventory Panel (`feature/inventory-panel`)
-- [ ] Inventory sarlavha va ro'yxat
-- [ ] Bo'sh holat ("Hech narsa yo'q")
-- [ ] Buyum namunasi (placeholder, keyin o'chiriladi)
-- [ ] Panel styling
-- [ ] Batafsil: `team/abdurahmon.md`
+- [x] Inventory sarlavha va ro'yxat
+- [x] Bo'sh holat ("Hech narsa yo'q")
+- [x] Buyum namunasi (placeholder, keyin o'chiriladi)
+- [x] Panel styling
+- [x] Batafsil: `team/abdurahmon.md`
 
 ### Jahongir — Feedback Panel va Game Ending (`feature/feedback-ending`) ✅ TAYYOR
 - [x] Feedback panel (Log sarlavha + xabar matni)
@@ -83,8 +83,8 @@
 
 - [x] Item yig'ish funksiyasi
 - [x] Takroriy yig'ishni oldini olish
-- [ ] Inventory ni state dan render qilish
-- [ ] Bo'sh inventory holati
+- [x] Inventory ni state dan render qilish
+- [x] Bo'sh inventory holati
 
 ## Stage 4 — Room navigation ✅ TAYYOR
 
@@ -129,16 +129,16 @@
 - [x] Vizual feedback yaxshilash (`flashRoomPanel` — zarar va muvaffaqiyat effekti)
 - [x] Barcha yo'llarni test qilish (`docs/TEST_PLAN.md`)
 - [x] Topilgan bug larni tuzatish
-- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+- [x] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ## Stage 8 — Optional extensions
 
 ### Anisaxon — Sound Toggle (`feature/sound-toggle`)
-- [ ] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
-- [ ] `playSound()` ni `isSoundEnabled` ga bog'lash
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- [x] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
+- [x] `playSound()` ni `isSoundEnabled` ga bog'lash
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
-- [ ] `localStorage` bilan best time
+- [x] `localStorage` bilan best time
 - [ ] Qo'shimcha xonalar
 
 ---
@@ -162,14 +162,14 @@
 - Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Ibrohim — 3D Raycaster va E Tugmasi (`feature/3d-interactions`)
-- [ ] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
-- [ ] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
-- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+- [x] `THREE.Raycaster` bilan markaziy `+` nishon tekshiruvi (`src/world/interactions.js`)
+- [x] `#interaction-prompt` (`[E] ...`) va `E` / click bilan `inspectObject` / `moveToRoom` / `openPuzzle`
+- [x] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Buyumlar va Inventory UI (`feature/3d-props`)
-- [ ] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
-- [ ] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
-- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+- [x] 3D buyumlar, mebellar, tuzoqlar va terminallar (`src/world/props3d.js`)
+- [x] `#inventory-panel`, `renderInventory()` va `useInventoryItem()` (`Medkit +25 HP`)
+- [x] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
 ### Jahongir — 3D HUD va Rangli Simlar Mini-O'yini (`feature/3d-hud-minigame`) ✅ TAYYOR
 - [x] `#pointer-lock-hint` va `pointerlockchange` / `exitPointerLock` boshqaruvi
@@ -181,17 +181,17 @@
 ## Stage 10 — 3D Atmosfera, Harakat va Minimap (Keyingi sprint)
 
 ### Sarvar — 3D Kamera Tebranishi va Sprint (`feature/3d-camera-fx`)
-- [ ] `Shift` tugmasi bilan sprint (tezroq yugurish) (`src/world/scene.js`)
-- [ ] Yurishda kamera tebranishi (head bobbing `Math.sin`)
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+- [x] `Shift` tugmasi bilan sprint (tezroq yugurish) (`src/world/scene.js`)
+- [x] Yurishda kamera tebranishi (head bobbing `Math.sin`)
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
-- [ ] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
-- [ ] `open3DDoor()` — silliq eshik ochilish animatsiyasi
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- [x] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
+- [x] `open3DDoor()` — silliq eshik ochilish animatsiyasi
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`)
 - [x] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
 - [x] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
 - [x] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+- [x] Batafsil va AI agent prompti: `team/jahongir.md`

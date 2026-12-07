@@ -1,6 +1,6 @@
 import "./style.css";
 import { init3DScene } from "./world/scene.js";
-import { buildLaboratoryRooms } from "./world/rooms3d.js";
+import { buildLaboratoryRooms, updateRoomsAtmosphere } from "./world/rooms3d.js";
 import { buildLaboratoryProps } from "./world/props3d.js";
 import { init3DInteractions } from "./world/interactions.js";
 
@@ -113,7 +113,7 @@ const roomObjects = [
     icon: "📋",
     description: "E'londagi muhim ko'rsatmani o'qing.",
     type: "clue",
-    message: "Eslatma: Research Lab ga kirish uchun Level 1 karta kerak."
+    message: "Eslatma: Tadqiqot Laboratoriyasiga kirish uchun 1-darajali karta kerak."
   },
   {
     id: "broken_outlet",
@@ -214,12 +214,17 @@ let gameState = createInitialState();
 let wrongAttempts = 0;
 let timerIntervalId = null;
 let audioContext = null;
+let isSoundEnabled = true;
 
 // Security Room rangli simlar mini-o'yini sozlamalari
 const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
 let enteredSequence = [];
 
 function playSound(type) {
+  if (!isSoundEnabled) {
+    return;
+  }
+
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) {
     console.warn("Bu brauzer Web Audio API ni qo'llab-quvvatlamaydi.");
@@ -277,6 +282,23 @@ function playSound(type) {
     oscillator.stop(startTime + duration);
   } catch (error) {
     console.error("Ovoz effektini ijro etib bo'lmadi:", error);
+  }
+}
+
+function renderSoundToggle() {
+  const soundButton = document.querySelector("#sound-toggle");
+  if (!soundButton) {
+    return;
+  }
+  soundButton.textContent = isSoundEnabled ? "🔊 Ovoz: Yoniq" : "🔇 Ovoz: O'chirilgan";
+  soundButton.setAttribute("aria-pressed", isSoundEnabled ? "true" : "false");
+}
+
+function toggleSound() {
+  isSoundEnabled = !isSoundEnabled;
+  renderSoundToggle();
+  if (isSoundEnabled) {
+    playSound("collect");
   }
 }
 
@@ -550,21 +572,21 @@ function canEnterRoom(targetRoomId) {
 
 function moveToRoom(targetRoomId) {
   if (gameState.status !== "playing") {
-    return;
+    return false;
   }
 
   const currentRoom = getCurrentRoom();
   if (!currentRoom) {
     playSound("error");
     renderFeedback("Joriy xona topilmadi.");
-    return;
+    return false;
   }
 
   const targetRoom = getRoomById(targetRoomId);
   if (!targetRoom) {
     playSound("error");
     renderFeedback("Tanlangan xona topilmadi.");
-    return;
+    return false;
   }
 
   const exit = currentRoom.exits.find(function (currentExit) {
@@ -573,7 +595,7 @@ function moveToRoom(targetRoomId) {
   if (!exit) {
     playSound("error");
     renderFeedback("Bu xonadan tanlangan yo'nalishga o'tib bo'lmaydi.");
-    return;
+    return false;
   }
 
   if (!canEnterRoom(targetRoomId)) {
@@ -582,7 +604,7 @@ function moveToRoom(targetRoomId) {
       const neededItem = getItemById(exit.requirement.itemId);
       const itemName = neededItem ? neededItem.name : exit.requirement.itemId;
       renderFeedback("🔒 Eshik qulflangan! Kerakli buyum: " + itemName);
-      return;
+      return false;
     }
 
     if (exit.requirement && exit.requirement.type === "puzzle") {
@@ -593,11 +615,11 @@ function moveToRoom(targetRoomId) {
       } else {
         renderFeedback("🔒 Avval kerakli jumboqni yeching.");
       }
-      return;
+      return false;
     }
 
     renderFeedback("🔒 Eshik talabi bajarilmadi.");
-    return;
+    return false;
   }
 
   gameState.currentRoomId = targetRoomId;
@@ -605,6 +627,7 @@ function moveToRoom(targetRoomId) {
   renderMinimap();
   renderStatus();
   renderFeedback("🚪 Siz " + targetRoom.name + " xonasiga kirdingiz.");
+  return true;
 }
 
 function activateExit() {
@@ -918,6 +941,7 @@ function initializeGame() {
   renderStatus();
   renderMinimap();
   renderInventory();
+  renderSoundToggle();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   updatePointerLockHint();
   console.log("O'yin holati:", gameState);
@@ -963,6 +987,7 @@ function startGame() {
       const wallColliders = buildLaboratoryRooms(ctx.scene);
       const interactableMeshes = buildLaboratoryProps(ctx.scene);
       updateInteractions = init3DInteractions(ctx.camera, interactableMeshes, {
+        scene: ctx.scene,
         inspectObject: inspectObject,
         moveToRoom: moveToRoom,
         activateExit: activateExit,
@@ -973,6 +998,7 @@ function startGame() {
       }
     },
     onUpdate: function () {
+      updateRoomsAtmosphere(performance.now() / 1000);
       if (typeof updateInteractions === "function") {
         updateInteractions();
       }
@@ -986,6 +1012,11 @@ function startGame() {
 const startButton = document.querySelector("#start-button");
 if (startButton) {
   startButton.addEventListener("click", startGame);
+}
+
+const soundButton = document.querySelector("#sound-toggle");
+if (soundButton) {
+  soundButton.addEventListener("click", toggleSound);
 }
 
 // ============================================

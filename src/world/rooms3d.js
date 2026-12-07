@@ -5,6 +5,8 @@ const ROOM_HEIGHT = 4;
 const WALL_THICKNESS = 0.3;
 const DOOR_WIDTH = 2;
 const STANDARD_DOOR_HEIGHT = 3;
+const emergencyLights = [];
+const receptionLights = [];
 
 const roomDefinitions = [
   {
@@ -148,6 +150,12 @@ function addRoomSurfaces(scene, room, materials, colliders) {
   );
   const pointLight = new THREE.PointLight(room.lightColor, 4, 18, 2);
   pointLight.position.set(0, ROOM_HEIGHT - 0.35, centerZ);
+  pointLight.userData.roomId = room.id;
+  if (room.id === "security_room") {
+    emergencyLights.push(pointLight);
+  } else if (room.id === "reception") {
+    receptionLights.push(pointLight);
+  }
   scene.add(pointLight);
   lightPanel.userData.roomId = room.id;
 }
@@ -380,9 +388,9 @@ export function buildLaboratoryRooms(scene) {
   };
 
   [
-    { z: 0, targetRoomId: "research_lab", label: "🚪 Research Lab eshigi" },
-    { z: -10, targetRoomId: "security_room", label: "🚪 Security Room eshigi" },
-    { z: -20, targetRoomId: "emergency_exit", label: "🚪 Emergency Exit eshigi" }
+    { z: 0, targetRoomId: "research_lab", label: "Tadqiqot laboratoriyasi eshigi" },
+    { z: -10, targetRoomId: "security_room", label: "Xavfsizlik xonasi eshigi" },
+    { z: -20, targetRoomId: "emergency_exit", label: "Favqulodda chiqish eshigi" }
   ].forEach(function (door) {
     addPartition(scene, door.z, partitionMaterials, colliders, door);
   });
@@ -399,4 +407,35 @@ export function buildLaboratoryRooms(scene) {
   addExitWall(scene, partitionMaterials, colliders);
 
   return colliders;
+}
+
+export function updateRoomsAtmosphere(timeSeconds) {
+  for (let i = 0; i < emergencyLights.length; i += 1) {
+    emergencyLights[i].intensity = 2.2 + Math.sin(timeSeconds * 5) * 1;
+  }
+  for (let i = 0; i < receptionLights.length; i += 1) {
+    receptionLights[i].intensity = 3.6 + Math.sin(timeSeconds * 2) * 0.35;
+  }
+}
+
+export function open3DDoor(doorMesh) {
+  if (!doorMesh || doorMesh.userData.isOpen === true) {
+    return;
+  }
+
+  doorMesh.userData.isOpen = true;
+  if (doorMesh.userData.collider) {
+    doorMesh.userData.collider.min.set(1000, 1000, 1000);
+    doorMesh.userData.collider.max.set(1000, 1000, 1000);
+  }
+
+  const targetY = doorMesh.position.y + 2.8;
+  function raiseDoor() {
+    if (doorMesh.position.y >= targetY) {
+      return;
+    }
+    doorMesh.position.y = Math.min(targetY, doorMesh.position.y + 0.08);
+    requestAnimationFrame(raiseDoor);
+  }
+  requestAnimationFrame(raiseDoor);
 }
