@@ -230,10 +230,10 @@
 
 ## Stage 11 — 3D Sifat, Detallar va Qiyinchilik Darajasi (Yangi sprint)
 
-### Sarvar — 3D Kamera Zoom (`Z`) va Soyalar (`feature/3d-zoom-shadows`)
-- [ ] `Z` tugmasi bilan silliq kamera Zoom (`fov: 75` ↔ `fov: 42`) (`src/world/scene.js`)
-- [ ] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Kamera Zoom (`Z`) va Soyalar (`feature/3d-zoom-shadows`) ✅ TAYYOR
+- [x] `Z` tugmasi bilan silliq kamera Zoom (`fov: 75` ↔ `fov: 42`) (`src/world/scene.js`)
+- [x] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
 - [ ] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
