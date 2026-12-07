@@ -1,5 +1,3 @@
-
-
 # Vazifalar
 
 ## Stage 0 — Project foundation ✅ TAYYOR
@@ -198,10 +196,10 @@
 - [ ] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
 
-### Abdurahmon — `.glb` 3D Modellar (`GLTFLoader`) va Animatsiya (`feature/3d-gltf-models`)
-- [ ] `GLTFLoader` bilan `public/models/*.glb` modellarni yuklash (fallback bilan) (`src/world/props3d.js`)
-- [ ] `updatePropsAnimation()` — Access Card aylanishi va rozetka uchquni miltillashi
-- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+### Abdurahmon — `.glb` 3D Modellar (`GLTFLoader`) va Animatsiya (`feature/3d-gltf-models`) ✅ TAYYOR
+- [x] `GLTFLoader` bilan `public/models/*.glb` modellarni yuklash (fallback bilan) (`src/world/props3d.js`)
+- [x] `updatePropsAnimation()` — Access Card aylanishi va rozetka uchquni miltillashi
+- [x] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
 ### Sarvar — 3D Fonar (`feature/3d-flashlight`) ✅ TAYYOR
 - [x] `THREE.SpotLight` fonar yaratish va kameraga biriktirish (`src/world/scene.js`)

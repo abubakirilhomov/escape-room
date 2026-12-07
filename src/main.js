@@ -1093,13 +1093,4 @@ function renderInventory() {
   });
 }
 
-// Props animatsiyasi har bir yangilanishda chaqiriladi
-function updatePropsAnimationLoop() {
-  if (gameState.status === "playing") {
-    updatePropsAnimation();
-  }
-  requestAnimationFrame(updatePropsAnimationLoop);
-}
-
-// Bu yerda yangilanishni boshlaymiz
-requestAnimationFrame(updatePropsAnimationLoop);
+//# sourceMappingURL=main.js.map

@@ -7,17 +7,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // 3D buyumlar, mebellar, tuzoqlar va ularning colliderlari.
 
 let animatedCard = null;
-let animatedFlask = null;
 let animatedSpark = null;
 
 export function updatePropsAnimation(timeSeconds) {
   if (animatedCard) {
     animatedCard.rotation.y = timeSeconds * 1.2;
     animatedCard.position.y = 1.21 + Math.sin(timeSeconds * 2) * 0.03;
-  }
-
-  if (animatedFlask) {
-    animatedFlask.rotation.y = timeSeconds * 0.35;
   }
 
   if (animatedSpark) {
@@ -30,7 +25,36 @@ export function updatePropsAnimation(timeSeconds) {
 export function buildLaboratoryProps(scene) {
   const interactableMeshes = [];
   const colliders = [];
-  const loader = new GLTFLoader();
+  const gltfLoader = new GLTFLoader();
+
+  function loadOptionalModel(url, fallbackObject, position, scale, userData) {
+    gltfLoader.load(
+      url,
+      function (gltf) {
+        const model = gltf.scene;
+        model.position.set(position.x, position.y, position.z);
+        model.scale.set(scale.x, scale.y, scale.z);
+
+        model.traverse(function (child) {
+          if (child.isMesh) {
+            child.userData = userData || {};
+            if (userData && (userData.objectId || userData.actionType)) {
+              interactableMeshes.push(child);
+            }
+          }
+        });
+
+        scene.add(model);
+        if (fallbackObject) {
+          fallbackObject.visible = false;
+        }
+      },
+      undefined,
+      function () {
+        // Model yo'q bo'lsa fallback Three.js modeli qoladi.
+      }
+    );
+  }
 
   function addColliderForBox(centerX, centerY, centerZ, width, height, depth) {
     const box = new THREE.Box3(
@@ -86,6 +110,7 @@ export function buildLaboratoryProps(scene) {
       { objectId: "reception_desk", label: "🗄️ Access Card ni olish" }
     );
     card.rotation.y = Math.PI * 0.12;
+
     animatedCard = card;
   }
 
@@ -164,11 +189,8 @@ export function buildLaboratoryProps(scene) {
   // Devorga osilgan 3D Apteka qutisi (Medkit)
   function createMedicineCabinet(x, y, z) {
     const userData = { objectId: "medicine_cabinet", label: "🩺 Medkit olish" };
-    const cabinet = new THREE.Group();
-    cabinet.position.set(x, y, z);
-
     // Oq quti (chap devor x = -5 ga tekis)
-    const box = createMesh(
+    createMesh(
       new THREE.BoxGeometry(0.28, 0.75, 0.65),
       new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }),
       { x, y, z },
@@ -179,16 +201,20 @@ export function buildLaboratoryProps(scene) {
     createMesh(new THREE.BoxGeometry(0.04, 0.36, 0.1), crossMat, { x: x + 0.14, y, z }, userData);
     createMesh(new THREE.BoxGeometry(0.04, 0.1, 0.36), crossMat, { x: x + 0.14, y, z }, userData);
 
-    cabinet.add(box);
-    return cabinet;
+    const cabinetFallback = new THREE.Group();
+    cabinetFallback.position.set(x, y, z);
+
+    return cabinetFallback;
   }
 
   // 3D Mikroskop
   function createMicroscope(x, y, z) {
     const userData = { objectId: "microscope_table", label: "🔬 Mikroskop stoli" };
+    const microscopeFallback = new THREE.Group();
     const metalMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.6, roughness: 0.3 });
-    createMesh(new THREE.BoxGeometry(0.45, 0.08, 0.45), metalMat, { x, y, z }, userData);
-    createMesh(new THREE.BoxGeometry(0.12, 0.48, 0.12), metalMat, { x: x - 0.12, y: y + 0.25, z }, userData);
+
+    const base = createMesh(new THREE.BoxGeometry(0.45, 0.08, 0.45), metalMat, { x, y, z }, userData);
+    const stand = createMesh(new THREE.BoxGeometry(0.12, 0.48, 0.12), metalMat, { x: x - 0.12, y: y + 0.25, z }, userData);
     const tube = createMesh(
       new THREE.CylinderGeometry(0.06, 0.07, 0.34, 12),
       new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7 }),
@@ -196,69 +222,53 @@ export function buildLaboratoryProps(scene) {
       userData
     );
     tube.rotation.z = -0.35;
+
+    microscopeFallback.position.set(x, y, z);
+    microscopeFallback.add(base, stand, tube);
+    return microscopeFallback;
   }
 
   // 3D Kompyuter Terminali / Konsol
   function createTerminal(x, z, screenColor, userData) {
-    // Taglik/tumba
-    createMesh(
+    const terminalFallback = new THREE.Group();
+
+    const base = createMesh(
       new THREE.BoxGeometry(1.3, 1.0, 0.75),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 }),
       { x, y: 0.5, z },
       userData
     );
-    // Monitor korpusi
-    createMesh(
+    const monitor = createMesh(
       new THREE.BoxGeometry(1.1, 0.75, 0.12),
       new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 }),
       { x, y: 1.4, z: z - 0.1 },
       userData
     );
-    // Yoniq ekran
-    createMesh(
+    const screen = createMesh(
       new THREE.BoxGeometry(0.95, 0.6, 0.04),
       new THREE.MeshStandardMaterial({ color: screenColor, emissive: screenColor, emissiveIntensity: 0.9 }),
       { x, y: 1.4, z: z - 0.03 },
       userData
     );
-    addColliderForBox(x, 1.0, z, 1.35, 2.0, 0.8);
-  }
 
-  function loadOptionalModel(url, fallbackObject, position, scale, userData) {
-    loader.load(
-      url,
-      function (gltf) {
-        const model = gltf.scene;
-        model.position.set(position.x, position.y, position.z);
-        model.scale.set(scale.x, scale.y, scale.z);
-        model.traverse(function (child) {
-          if (child.isMesh) {
-            child.userData = userData || {};
-            if (userData && (userData.objectId || userData.actionType)) {
-              interactableMeshes.push(child);
-            }
-          }
-        });
-        scene.add(model);
-        if (fallbackObject) {
-          fallbackObject.visible = false;
-        }
-      },
-      undefined,
-      function () {
-        // Model fayli mavjud bo'lmasa fallback Three.js obyekt ko'rinishda qoladi.
-      }
-    );
+    terminalFallback.position.set(x, 0, z);
+    terminalFallback.add(base, monitor, screen);
+    addColliderForBox(x, 1.0, z, 1.35, 2.0, 0.8);
+    return terminalFallback;
   }
 
   // ===== RECEPTION (z: 0..10) =====
-  createDesk(2.5, 5);
+  const receptionDesk = createDesk(2.5, 5);
+  loadOptionalModel("/models/desk.glb", receptionDesk, { x: 2.5, y: 0, z: 5 }, { x: 1, y: 1, z: 1 }, null);
+
   createCard(2.5, 1.21, 5);
   createWallNotice(-4.92, 1.85, 4);
   createBrokenOutlet(4.92, 1.15, 2);
 
   // ===== RESEARCH LAB (z: -10..0) =====
-  createDesk(-2.5, -4);
+  const researchDesk = createDesk(-2.5, -4);
+  loadOptionalModel("/models/desk.glb", researchDesk, { x: -2.5, y: 0, z: -4 }, { x: 1, y: 1, z: 1 }, null);
+
   createMesh(
     new THREE.BoxGeometry(0.75, 0.08, 0.55),
     new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.8 }),
@@ -266,10 +276,14 @@ export function buildLaboratoryProps(scene) {
     { objectId: "lab_journal", label: "📄 Laboratoriya jurnalini o'qish" }
   );
 
-  createDesk(2.5, -5);
-  createMicroscope(2.5, 1.22, -5);
+  const microscopeDesk = createDesk(2.5, -5);
+  loadOptionalModel("/models/desk.glb", microscopeDesk, { x: 2.5, y: 0, z: -5 }, { x: 1, y: 1, z: 1 }, null);
 
-  createMedicineCabinet(-4.82, 1.6, -7);
+  const microscope = createMicroscope(2.5, 1.22, -5);
+  loadOptionalModel("/models/microscope.glb", microscope, { x: 2.5, y: 1.22, z: -5 }, { x: 1, y: 1, z: 1 }, { objectId: "microscope_table", label: "🔬 Mikroskop stoli" });
+
+  const medicineCabinet = createMedicineCabinet(-4.82, 1.6, -7);
+  loadOptionalModel("/models/medkit.glb", medicineCabinet, { x: -4.82, y: 1.6, z: -7 }, { x: 1, y: 1, z: 1 }, { objectId: "medicine_cabinet", label: "🩺 Medkit olish" });
 
   // Yashil xavfli kolba
   const flask = createMesh(
@@ -279,12 +293,12 @@ export function buildLaboratoryProps(scene) {
     { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" }
   );
   flask.scale.y = 1.1;
-  animatedFlask = flask;
 
-  createTerminal(3.5, -8.5, 0x06b6d4, {
+  const researchTerminal = createTerminal(3.5, -8.5, 0x06b6d4, {
     actionType: "puzzle",
     label: "💻 Terminal parolini kiritish"
   });
+  loadOptionalModel("/models/terminal.glb", researchTerminal, { x: 3.5, y: 0, z: -8.5 }, { x: 1, y: 1, z: 1 }, { actionType: "puzzle", label: "💻 Terminal parolini kiritish" });
 
   // ===== SECURITY ROOM (z: -20..-10) =====
   // Devorga osilgan kamera monitori (chap devor x = -4.85)
@@ -302,10 +316,11 @@ export function buildLaboratoryProps(scene) {
     monitorUserData
   );
 
-  createTerminal(3.5, -15, 0xef4444, {
+  const securityTerminal = createTerminal(3.5, -15, 0xef4444, {
     actionType: "puzzle",
     label: "🔐 Xavfsizlik kodini kiritish"
   });
+  loadOptionalModel("/models/terminal.glb", securityTerminal, { x: 3.5, y: 0, z: -15 }, { x: 1, y: 1, z: 1 }, { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" });
 
   return { interactableMeshes, colliders };
 }
