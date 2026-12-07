@@ -221,7 +221,7 @@
 - [ ] `resetPlayerPosition()` funksiyasi
 - [ ] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Jahongir — Sound Toggle va 3 ta Hint (`feature/3d-sound-and-hint`)
-- [ ] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
-- [ ] Cheklangan 3 ta `Hint` (`useHint()`, `renderHintButton()`)
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+### Jahongir — Sound Toggle va 3 ta Hint (`feature/3d-sound-and-hint`) ✅ TAYYOR
+- [x] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
+- [x] Cheklangan 3 ta `Hint` (`useHint()`, `renderHintButton()`)
+- Batafsil: `team/jahongir.md`
