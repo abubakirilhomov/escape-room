@@ -186,8 +186,8 @@
 - [ ] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
-- [ ] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
-- [ ] `open3DDoor()` — silliq eshik ochilish animatsiyasi
+- [x] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
+- [x] `open3DDoor()` — silliq eshik ochilish animatsiyasi
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`)
