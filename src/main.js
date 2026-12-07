@@ -1,7 +1,7 @@
 import "./style.css";
 import { init3DScene, resetPlayerPosition } from "./world/scene.js";
 import { buildLaboratoryRooms } from "./world/rooms3d.js";
-import { buildLaboratoryProps } from "./world/props3d.js";
+import { buildLaboratoryProps, updatePropsAnimation } from "./world/props3d.js";
 import { init3DInteractions, hide3DObjectById, reset3DInteractions } from "./world/interactions.js";
 
 // ============================================
@@ -1044,6 +1044,7 @@ function startGame() {
       }
     },
     onUpdate: function () {
+      updatePropsAnimation(performance.now() / 1000);
       if (typeof updateInteractions === "function") {
         updateInteractions();
       }
@@ -1268,3 +1269,5 @@ function renderInventory() {
     inventoryList.appendChild(inventoryItem);
   });
 }
+
+//# sourceMappingURL=main.js.map
