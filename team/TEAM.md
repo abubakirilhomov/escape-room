@@ -4,11 +4,11 @@
 
 | Ism | Yosh | Qiziqishlari | Branch | 3D Sprint Vazifasi |
 |---|---|---|---|---|
-| Sarvar | 14 | IT, YouTube | `feature/3d-crouch-restart` | 3D Sprint 2: `C` bilan crouch (o'tirish) va `resetPlayerPosition` (`src/world/scene.js`) |
-| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/3d-atmosphere` | 3D Sprint 2: Avariya chiroqlari va eshik animatsiyasi (`src/world/rooms3d.js`) |
-| Ibrohim | 15 | Futbol, PUBG | `feature/3d-highlight` | 3D Sprint 2: Obyektni yoritish va olingan buyumni yashirish (`src/world/interactions.js`) |
-| Abdurahmon | 13 | Futbol, PUBG | `feature/3d-gltf-models` | 3D Sprint 2: `GLTFLoader` (`.glb` modellar) va buyum animatsiyasi (`src/world/props3d.js`) |
-| Jahongir | 12 | Taekwondo, PUBG | `feature/3d-sound-and-hint` | Stage 8: Sound toggle va cheklangan 3 ta Hint tugmasi (`src/main.js`) |
+| Sarvar | 14 | IT, YouTube | `feature/3d-zoom-shadows` | Stage 11: `Z` bilan kamera Zoom va 3D soyalar (`src/world/scene.js`) |
+| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/3d-atmosphere` | Stage 10: Avariya chiroqlari va eshik animatsiyasi (`src/world/rooms3d.js`) |
+| Ibrohim | 15 | Futbol, PUBG | `feature/3d-inspect-ui` | Stage 11: Nishon masofasi va eshik qulfi indikatori (`src/world/interactions.js`) |
+| Abdurahmon | 13 | Futbol, PUBG | `feature/3d-lab-details` | Stage 11: Server shkaflari, ogohlantirish chiziqlari va EXIT belgisi (`src/world/props3d.js`) |
+| Jahongir | 12 | Taekwondo, PUBG | `feature/difficulty-and-log` | Stage 8: Qiyinchilik darajasi (`Difficulty`) va Event Log (`src/main.js`) |
 
 ## Ish tartibi
 

@@ -1,17 +1,19 @@
-# 💻 Sarvar — 3D O'tirish (Crouch `C`) va Restartda Pozitsiyani Qaytarish
+# 💻 Sarvar — 3D Kamera Zoom (`Z`) va Realistik Soyalar
 
-> Sening qadam ovozlaring `main` ga qo'shildi va sen **54 ball** bilan **2-o'ringa** chiqding! 🔥 Endi o'yinga PUBG dagi kabi **O'tirish (`C` tugmasi)** va **Restart bosilganda o'yinchini boshlang'ich xonaga qaytarish** (`resetPlayerPosition()`) ni qo'shasan!
+> Sening Crouch (`C`) va `resetPlayerPosition()` ishing `main` ga qo'shildi! 👏 Endi **Stage 11** doirasida 3D grafikani yanada sifatli qilamiz (`src/world/scene.js`):
+> 1. **`Z` tugmasi bilan Kamera Zoom:** Uzoqdagi jurnal, monitor yoki eshik yozuvini yaqindan ko'rish uchun `Z` ni bosganda kamera silliq yaqinlashadi (`fov: 75` → `42`).
+> 2. **Realistik 3D Soyalar (`shadowMap`):** Stol, terminal va devorlardan yerga tushadigan soyalarni yoqamiz!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-crouch-restart`
+**Branch:** `feature/3d-zoom-shadows`
 
 > ⚠️ **Muhim:** Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-crouch-restart
+git checkout feature/3d-zoom-shadows
 ```
 
 ---
@@ -20,30 +22,36 @@ git checkout feature/3d-crouch-restart
 
 ```text
 AGENTS.md va team/sarvar.md ni o'qi.
-Biz feature/3d-crouch-restart branchida ishlayapmiz.
+Biz feature/3d-zoom-shadows branchida ishlayapmiz.
 Faqat src/world/scene.js va tasks.md ni o'zgartir.
 
 Vazifa (src/world/scene.js da):
-1. SCENE_CONFIG ga crouchHeight: 1.0 va crouchSpeed: 2.5 qo'sh.
-2. let isCrouching = false; qo'sh.
-   - handleKeyChange() da "KeyC" bosilganda (va !event.repeat && isPressed) isCrouching = !isCrouching; (toggle qilsin).
-   - updatePlayerMovement() da agar isCrouching bo'lsa tezlik SCENE_CONFIG.crouchSpeed bo'lsin (sprint bekor qilinsin).
-   - updateHeadBobbing() da asosiy balandlik targetHeight = isCrouching ? SCENE_CONFIG.crouchHeight : SCENE_CONFIG.eyeHeight; bo'lsin.
-3. Export qilinadigan resetPlayerPosition() funksiyasini yoz:
-   - camera bo'lsa camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ) qilsin va camera.rotation.set(0, 0, 0) / isCrouching = false / resetMovementState() chaqirsin!
-4. tasks.md da Sarvarning feature/3d-crouch-restart checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-crouch-restart branchiga commit & push qil (main ga tegma!).
+1. SCENE_CONFIG ga defaultFov: 75 va zoomFov: 42 qo'sh.
+2. let isZooming = false; qo'sh:
+   - handleKeyChange() da "KeyZ" bosilganda (va !event.repeat && isPressed) isZooming = !isZooming; (yoki ushlab turganda: isZooming = isPressed).
+   - updateCameraZoom(deltaSeconds) funksiyasini yarat:
+     - targetFov = isZooming ? SCENE_CONFIG.zoomFov : SCENE_CONFIG.defaultFov;
+     - camera.fov ni silliq (camera.fov += (targetFov - camera.fov) * Math.min(1, deltaSeconds * 10)) o'zgartirsin va camera.updateProjectionMatrix() chaqirsin!
+   - animate() ichida updateCameraZoom(deltaSeconds) ni chaqir.
+   - resetPlayerPosition() ichida isZooming = false; va camera.fov = SCENE_CONFIG.defaultFov; camera.updateProjectionMatrix(); qil.
+3. Soyalar (ShadowMap):
+   - renderer.shadowMap.enabled = true;
+   - renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+   - flashlight.castShadow = true;
+   - scene yaratilgandan keyin sahnadagi Mesh larni traverse qilib receiveShadow = true (va pol/shift bo'lmagan stol/buyumlarga castShadow = true) berib chiq.
+4. tasks.md da Sarvarning feature/3d-zoom-shadows checkboxlarini [x] qil.
+5. npm run build bilan tekshir va feature/3d-zoom-shadows branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da `C` tugmasini bosganda kamera pastga tushadi (o'tiradi), yana bosganda turadi!
-2. O'tirgan holda yurish sekinroq bo'ladi.
+1. `npm run dev` da `Z` tugmasini bosganda kamera silliq yaqinlashadi (`Zoom`), yana bosganda (yoki qo'yib yuborganda) asl holiga qaytadi.
+2. Fonar (`F`) yoqilganda stol va obyektlar soyasi polga tushadi.
 3. `npm run build` xatosiz o'tsin.
 4. Commit va push:
    ```bash
    git add src/world/scene.js tasks.md
-   git commit -m "feat(3d): C tugmasi bilan crouch (o'tirish) va resetPlayerPosition qo'shildi"
-   git push origin feature/3d-crouch-restart
+   git commit -m "feat(3d): Z tugmasi bilan kamera zoom va 3D soyalar qo'shildi"
+   git push origin feature/3d-zoom-shadows
    ```

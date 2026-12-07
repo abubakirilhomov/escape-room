@@ -113,3 +113,5 @@
 - [x] **Ibrohim** (`feature/3d-highlight`) — Nishon ostidagi obyektni yoritish (`setHighlight`) va olingan buyumni 3D sahnadan yashirish qo'shildi va `main` ga birlashtirildi
 - [x] **Sarvar** (`feature/3d-crouch-restart`) — `C` tugmasi bilan o'tirish (Crouch) va `resetPlayerPosition()` qo'shildi va `main` ga birlashtirildi
 - [x] **QA Bug Fix (4 ta):** Eshik Z-fighting tuzatildi, Haqiqiy 3D Erlenmeyer kolbasi + proximity tuzoq, `#damage-flash` qizil ekran effekti va to'liq 3D `restartGame()` reseti qo'shildi
+- [x] **Jahongir** (`feature/3d-sound-and-hint`) — `#sound-toggle-btn` va cheklangan 3 ta `#hint-btn` tizimi (`src/main.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Abdurahmon** (`feature/3d-gltf-models`) — `GLTFLoader` (`.glb` modellar + fallback) va `updatePropsAnimation()` (`src/world/props3d.js`) qo'shildi va `main` ga birlashtirildi

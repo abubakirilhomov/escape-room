@@ -1,19 +1,19 @@
-# 🥋 Jahongir — Ovoz Boshqaruvi (`Sound Toggle`) va 3 ta Maslahat (`Hint`) Tizimi
+# 🥋 Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log
 
-> Sening Minimap, 60s trevoga va Best Time (`localStorage`) ishing `main` ga qo'shildi va sen **62 ball** bilan **1-o'rindasan**! 🥇 Endi **Stage 8 — Optional extensions** dan 2 ta zo'r funksiyani qo'shasan:
-> 1. **Ovozni o'chirib-yoqish tugmasi (`#sound-toggle-btn`)** — o'yinchi istasa ovozni o'chira olsin.
-> 2. **Cheklangan 3 ta Maslahat (`Hint`) tugmasi (`#hint-btn`)** — o'yinchi qiyin ahvolda qolsa 3 martagacha joriy xonaga mos maslahat ola olsin!
+> Sening Sound Toggle va 3 ta Hint tiziming `main` ga qo'shildi va sen **74 ball** bilan **1-o'rindasan**! 🥇 Endi **Stage 8 — Optional extensions** dan qolgan 2 ta muhim funksiyani qo'shasan (`src/main.js`):
+> 1. **Qiyinchilik darajasi (`Difficulty`):** Start screen da `Oson (30:00)`, `O'rta (20:00)`, `Qiyin (10:00)` tugmalari — tanlangan darajaga qarab taymer vaqti belgilanadi!
+> 2. **Event Log (Harakatlar tarixi):** `#feedback-panel` da oxirgi 5 ta muhim xabar ro'yxati ko'rinib tursin!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-sound-and-hint`
+**Branch:** `feature/difficulty-and-log`
 
-> ⚠️ **Muhim:** `index.html` ga tegmasdan, tugmalarni `src/main.js` orqali `#feedback-panel` ichiga qo'shamiz (konflikt bo'lmasligi uchun)!
+> ⚠️ **Muhim:** `index.html` ga tegmasdan, yangi elementlarni `src/main.js` orqali DOM ga qo'sh! Faqat `src/main.js` va `tasks.md` ni o'zgartir.
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-sound-and-hint
+git checkout feature/difficulty-and-log
 ```
 
 ---
@@ -22,35 +22,36 @@ git checkout feature/3d-sound-and-hint
 
 ```text
 AGENTS.md, docs/ROADMAP.md va team/jahongir.md ni o'qi.
-Biz feature/3d-sound-and-hint branchida ishlayapmiz.
+Biz feature/difficulty-and-log branchida ishlayapmiz.
 Faqat src/main.js va tasks.md ni o'zgartir (index.html ga tegma!).
 
 Vazifa (src/main.js da):
-1. Sound Toggle:
-   - let isSoundEnabled = true; qo'sh va playSound(type) boshida if (!isSoundEnabled) { return; } tekshiruvini qo'sh.
-   - toggleSound() va renderSoundToggle() yoz: #feedback-panel oxirida #sound-toggle-btn tugmasini yaratib ("🔊 Ovoz: Yoqilgan" / "🔇 Ovoz: O'chirilgan") boshqarsin.
-2. Cheklangan 3 ta Hint tizimi:
-   - let hintsLeft = 3; (initializeGame() ichida hintsLeft = 3; qilib tikla).
-   - ROOM_HINTS obyekti:
-     - reception: "💡 Maslahat: Stol ustidagi ko'k Access Card ni E bilan oling."
-     - research_lab: "💡 Maslahat: Jurnal va Mikroskopni tekshiring, keyin Terminalga ORION parolini kiriting."
-     - security_room: "💡 Maslahat: Monitor maslahatini o'qing (🔵→🟡→🔴→🟢) yoki konsolga 4827 kodini kiriting."
-     - emergency_exit: "💡 Maslahat: Yashil chiqish eshigiga qarab E tugmasini bosing!"
-   - useHint() va renderHintButton() yoz: #feedback-panel oxirida #hint-btn ("💡 Maslahat (3)") tugmasini chiqarsin; bosilganda hintsLeft > 0 bo'lsa hintsLeft-- qilib ROOM_HINTS[gameState.currentRoomId] ni renderFeedback() da chiqarsin!
-   - initializeGame() ichida renderSoundToggle() va renderHintButton() ni chaqir.
-3. tasks.md da Jahongirning feature/3d-sound-and-hint checkboxlarini [x] qil.
-4. npm run build bilan tekshir va feature/3d-sound-and-hint branchiga commit & push qil (main ga tegma!).
+1. Qiyinchilik darajasi (Difficulty):
+   - DIFFICULTY_LEVELS obyekti:
+     - easy: { label: "Oson (30:00)", seconds: 1800 }
+     - medium: { label: "O'rta (20:00)", seconds: 1200 }
+     - hard: { label: "Qiyin (10:00)", seconds: 600 }
+   - let currentDifficulty = "easy";
+   - createInitialState() ichida timeLeft: DIFFICULTY_LEVELS[currentDifficulty].seconds bo'lsin.
+   - renderDifficultySelector() funksiyasini yoz: #start-screen ichidagi #start-button dan oldin 3 ta tugmali konteyner (#difficulty-selector) yaratsin; bosilganda currentDifficulty o'zgarib, gameState.timeLeft va renderStatus() yangilansin.
+2. Event Log (So'nggi 5 ta xabar):
+   - let eventLog = []; (initializeGame() ichida eventLog = []; qilib tozala).
+   - renderFeedback(message) chaqirilganda message ni eventLog boshiga qo'sh (unshift) va maksimal 5 ta xabar saqla (slice(0, 5)).
+   - #feedback-panel ichida #event-log (<ul>) yaratib, eventLog dagi xabarlarni (birinchisi yorqin, qolganlari xiraroq) chiqar!
+3. initializeGame() ichida renderDifficultySelector() ni chaqir.
+4. tasks.md da Jahongirning feature/difficulty-and-log checkboxlarini [x] qil.
+5. npm run build bilan tekshir va feature/difficulty-and-log branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da **📋 Log** paneli ostida `"🔊 Ovoz: Yoqilgan"` va `"💡 Maslahat (3)"` tugmalari ko'rinadi.
-2. Maslahat tugmasini 3 marta bosganda soni `3 → 2 → 1 → 0` ga tushadi, `0` da o'chadi.
+1. `npm run dev` da Start ekranda `Oson (30:00)`, `O'rta (20:00)`, `Qiyin (10:00)` tugmalari ko'rinadi; `Qiyin` ni tanlab o'yinni boshlaganda taymer `10:00` dan boshlanadi!
+2. Harakatlar qilganda **📋 Log** panelida oxirgi 5 ta xabar tarixi ko'rinib turadi.
 3. `npm run build` xatosiz o'tsin.
 4. Commit va push:
    ```bash
    git add src/main.js tasks.md
-   git commit -m "Stage 8: sound toggle va cheklangan 3 ta hint tizimi qo'shildi"
-   git push origin feature/3d-sound-and-hint
+   git commit -m "Stage 8: difficulty darajalari va event log tizimi qo'shildi"
+   git push origin feature/difficulty-and-log
    ```

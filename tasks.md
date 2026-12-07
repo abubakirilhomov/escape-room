@@ -225,3 +225,28 @@
 - [x] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
 - [x] Cheklangan 3 ta `Hint` (`useHint()`, `renderHintButton()`)
 - Batafsil: `team/jahongir.md`
+
+---
+
+## Stage 11 — 3D Sifat, Detallar va Qiyinchilik Darajasi (Yangi sprint)
+
+### Sarvar — 3D Kamera Zoom (`Z`) va Soyalar (`feature/3d-zoom-shadows`)
+- [ ] `Z` tugmasi bilan silliq kamera Zoom (`fov: 75` ↔ `fov: 42`) (`src/world/scene.js`)
+- [ ] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
+- [ ] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
+- [ ] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+
+### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
+- [ ] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
+- [ ] Emergency Exit tepasida yonib turuvchi yashil `EXIT` belgisi
+- [ ] `broken_outlet` yashirilgandan keyin `animatedSpark` qayta ko'rinmasligini ta'minlash
+- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+
+### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`)
+- [ ] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
+- [ ] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
