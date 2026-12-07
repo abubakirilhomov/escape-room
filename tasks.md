@@ -134,8 +134,8 @@
 ## Stage 8 — Optional extensions
 
 ### Anisaxon — Sound Toggle (`feature/sound-toggle`)
-- [ ] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
-- [ ] `playSound()` ni `isSoundEnabled` ga bog'lash
+- [x] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
+- [x] `playSound()` ni `isSoundEnabled` ga bog'lash
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 - [ ] `localStorage` bilan best time

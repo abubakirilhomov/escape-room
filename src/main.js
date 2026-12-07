@@ -204,8 +204,13 @@ function createInitialState() {
 let gameState = createInitialState();
 let wrongAttempts = 0;
 let audioContext = null;
+let isSoundEnabled = true;
 
 function playSound(type) {
+  if (!isSoundEnabled) {
+    return;
+  }
+
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) {
     console.warn("Bu brauzer Web Audio API ni qo'llab-quvvatlamaydi.");
@@ -263,6 +268,41 @@ function playSound(type) {
     oscillator.stop(startTime + duration);
   } catch (error) {
     console.error("Ovoz effektini ijro etib bo'lmadi:", error);
+  }
+}
+
+function renderSoundToggle() {
+  let soundToggleButton = document.querySelector("#sound-toggle-btn");
+  if (!soundToggleButton) {
+    const feedbackPanel = document.querySelector("#feedback-panel");
+    if (!feedbackPanel) {
+      console.error("Ovoz tugmasini ko'rsatish uchun feedback panel topilmadi.");
+      return;
+    }
+
+    soundToggleButton = document.createElement("button");
+    soundToggleButton.id = "sound-toggle-btn";
+    soundToggleButton.type = "button";
+    soundToggleButton.className = "mt-3 w-full text-xs font-semibold py-2 px-3 rounded-lg border border-gray-700 bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors cursor-pointer";
+    soundToggleButton.addEventListener("click", toggleSound);
+    feedbackPanel.appendChild(soundToggleButton);
+  }
+
+  soundToggleButton.textContent = isSoundEnabled
+    ? "🔊 Ovoz: Yoqilgan"
+    : "🔇 Ovoz: O'chirilgan";
+  soundToggleButton.setAttribute("aria-pressed", String(isSoundEnabled));
+}
+
+function toggleSound() {
+  isSoundEnabled = !isSoundEnabled;
+  renderSoundToggle();
+
+  if (isSoundEnabled) {
+    playSound("collect");
+    renderFeedback("🔊 Ovoz effektlari yoqildi.");
+  } else {
+    renderFeedback("🔇 Ovoz effektlari o'chirildi.");
   }
 }
 
@@ -635,6 +675,7 @@ function restartGame() {
 function initializeGame() {
   gameState = createInitialState();
   wrongAttempts = 0;
+  renderSoundToggle();
   renderRoom();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   console.log("O'yin holati:", gameState);
