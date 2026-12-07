@@ -17,7 +17,8 @@ const GAME_CONFIG = {
   mediumHealthThreshold: 50,
   lowHealthThreshold: 25,
   warningTimeSeconds: 60,
-  timerTickMs: 1000
+  timerTickMs: 1000,
+  initialHints: 3
 };
 const BEST_TIME_KEY = "escape_room_best_time_seconds";
 
@@ -214,12 +215,26 @@ let gameState = createInitialState();
 let wrongAttempts = 0;
 let timerIntervalId = null;
 let audioContext = null;
+let isSoundEnabled = true;
+let hintsLeft = GAME_CONFIG.initialHints;
+
+// Har bir xonaga mos cheklangan maslahatlar
+const ROOM_HINTS = {
+  reception: "💡 Maslahat: Stol ustidagi ko'k Access Card ni E bilan oling.",
+  research_lab: "💡 Maslahat: Jurnal va Mikroskopni tekshiring, keyin Terminalga ORION parolini kiriting.",
+  security_room: "💡 Maslahat: Monitor maslahatini o'qing (🔵→🟡→🔴→🟢) yoki konsolga 4827 kodini kiriting.",
+  emergency_exit: "💡 Maslahat: Yashil chiqish eshigiga qarab E tugmasini bosing!"
+};
 
 // Security Room rangli simlar mini-o'yini sozlamalari
 const SECURITY_SEQUENCE = ["blue", "yellow", "red", "green"];
 let enteredSequence = [];
 
 function playSound(type) {
+  if (!isSoundEnabled) {
+    return;
+  }
+
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) {
     console.warn("Bu brauzer Web Audio API ni qo'llab-quvvatlamaydi.");
@@ -303,6 +318,95 @@ function renderFeedback(message) {
     throw new Error("Feedback panel uchun kerakli HTML elementi topilmadi.");
   }
   feedbackElement.textContent = message;
+}
+
+// Feedback paneli ostidagi boshqaruv tugmalari konteynerini qaytaradi
+function getFeedbackControlsContainer() {
+  const feedbackPanel = document.querySelector("#feedback-panel");
+  if (!feedbackPanel) {
+    return null;
+  }
+
+  let controlsContainer = document.querySelector("#feedback-controls");
+  if (!controlsContainer) {
+    controlsContainer = document.createElement("div");
+    controlsContainer.id = "feedback-controls";
+    controlsContainer.className = "mt-3 flex flex-wrap gap-2";
+    feedbackPanel.appendChild(controlsContainer);
+  }
+  return controlsContainer;
+}
+
+function toggleSound() {
+  isSoundEnabled = !isSoundEnabled;
+  renderSoundToggle();
+  if (isSoundEnabled) {
+    playSound("collect");
+    renderFeedback("🔊 Ovoz yoqildi.");
+  } else {
+    renderFeedback("🔇 Ovoz o'chirildi.");
+  }
+}
+
+function renderSoundToggle() {
+  const controlsContainer = getFeedbackControlsContainer();
+  if (!controlsContainer) {
+    return;
+  }
+
+  let soundButton = document.querySelector("#sound-toggle-btn");
+  if (!soundButton) {
+    soundButton = document.createElement("button");
+    soundButton.id = "sound-toggle-btn";
+    soundButton.type = "button";
+    soundButton.addEventListener("click", toggleSound);
+    controlsContainer.appendChild(soundButton);
+  }
+
+  soundButton.textContent = isSoundEnabled ? "🔊 Ovoz: Yoqilgan" : "🔇 Ovoz: O'chirilgan";
+  soundButton.className = isSoundEnabled
+    ? "rounded-lg border border-cyan-500/40 bg-cyan-950/60 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-900/70 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+    : "rounded-lg border border-gray-600 bg-gray-800 px-3 py-1.5 text-xs font-semibold text-gray-300 transition-colors hover:bg-gray-700 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400";
+}
+
+function useHint() {
+  if (gameState.status !== "playing") {
+    return;
+  }
+
+  if (hintsLeft <= 0) {
+    renderFeedback("💡 Maslahatlar tugadi.");
+    renderHintButton();
+    return;
+  }
+
+  hintsLeft = hintsLeft - 1;
+  const hintMessage = ROOM_HINTS[gameState.currentRoomId] || "💡 Bu xona uchun maslahat topilmadi.";
+  renderFeedback(hintMessage);
+  renderHintButton();
+  playSound("collect");
+}
+
+function renderHintButton() {
+  const controlsContainer = getFeedbackControlsContainer();
+  if (!controlsContainer) {
+    return;
+  }
+
+  let hintButton = document.querySelector("#hint-btn");
+  if (!hintButton) {
+    hintButton = document.createElement("button");
+    hintButton.id = "hint-btn";
+    hintButton.type = "button";
+    hintButton.addEventListener("click", useHint);
+    controlsContainer.appendChild(hintButton);
+  }
+
+  hintButton.textContent = "💡 Maslahat (" + hintsLeft + ")";
+  hintButton.disabled = hintsLeft <= 0;
+  hintButton.className = hintsLeft > 0
+    ? "rounded-lg border border-amber-500/40 bg-amber-950/50 px-3 py-1.5 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-900/60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+    : "rounded-lg border border-gray-700 bg-gray-800/70 px-3 py-1.5 text-xs font-semibold text-gray-500 opacity-60 cursor-not-allowed";
 }
 
 // Sekundlarni MM:SS ko'rinishiga o'tkazadi
@@ -865,11 +969,14 @@ function initializeGame() {
   gameState = createInitialState();
   wrongAttempts = 0;
   enteredSequence = [];
+  hintsLeft = GAME_CONFIG.initialHints;
   renderRoom();
   renderStatus();
   renderMinimap();
   renderInventory();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
+  renderSoundToggle();
+  renderHintButton();
   updatePointerLockHint();
   console.log("O'yin holati:", gameState);
 }
