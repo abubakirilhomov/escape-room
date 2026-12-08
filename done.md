@@ -1,5 +1,18 @@
 # Bajarilgan ishlar
 
+## Stage 10 va 11 — 3D atmosfera, kamera va soyalar — 2026-12-08
+
+- [x] **Anisaxon** (`feature/3d-atmosphere`, `f1e3bdc`) — Reception/Security Room chiroq animatsiyalari va `open3DDoor()` qo'shildi; `main` ga toza birlashdi.
+- [x] `open3DDoor()` muvaffaqiyatli yo'lak eshigi interactionidan chaqiriladigan qilindi; eshik ko'tariladi, collideri esa animatsiya boshlanishida bo'shatiladi.
+- [x] **Sarvar** (`feature/3d-zoom-shadows`, `dcab356`) — `Z` kamera zoomi, projection reseti va shadow map sozlamalari qo'shildi; `main` ga toza birlashdi.
+- [x] `npm run build` muvaffaqiyatli tugadi. Vite faqat bundle size bo'yicha 500 kB ogohlantirishini chiqardi.
+- [ ] Interaktiv browser playtest — browser host mavjud bo'lmagani sababli o'tkazilmadi; Stage 12 vazifalariga kiritildi.
+
+### Keyingi vazifalar
+
+- [ ] **Sarvar** — `feature/3d-controls-qa`: Roadmap Stage 7 bo'yicha boshqaruv, kamera, soyalar va restart regressiyasi.
+- [ ] **Anisaxon** — `feature/3d-atmosphere-qa`: chiroqlar, 3 yo'lak eshigi, collider va restart regressiyasi.
+
 ## Documentation arxitekturasi — 2026-11-23
 
 **Maqsad:** Loyiha dokumentatsiyasini Vite + Tailwind CSS v4 stackiga moslashtirish.

@@ -185,10 +185,11 @@
 - [x] Yurishda kamera tebranishi (head bobbing `Math.sin`)
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
+### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`) ✅ TAYYOR
 - [x] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
 - [x] `open3DDoor()` — silliq eshik ochilish animatsiyasi
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- [x] `open3DDoor()` muvaffaqiyatli eshik interactioniga ulandi (`src/world/interactions.js`)
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`) ✅ TAYYOR
 - [x] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
@@ -250,3 +251,17 @@
 - [ ] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
 - [ ] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+
+---
+
+## Stage 12 — 3D Integratsion Playtest (Roadmap Stage 7 regressiya)
+
+### Sarvar — 3D Boshqaruv va Grafika Playtest (`feature/3d-controls-qa`)
+- [ ] WASD, sprint (`Shift`), crouch (`C`), fonar (`F`), zoom (`Z`) va restartni tekshirish
+- [ ] Soyalar, oyna o'lchami o'zgarishi va restartdan keyingi 3D holatni tekshirish; topilgan muammolarni tuzatish (`src/world/scene.js`)
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
+- [ ] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
+- [ ] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
