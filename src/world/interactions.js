@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { getWorldContext } from "./scene.js";
+import { open3DDoor } from "./rooms3d.js";
 
 // ============================================
 // 3D RAYCASTER & INTERACTIONS (Ibrohim — feature/3d-highlight)
@@ -182,10 +183,7 @@ function handleDoorInteraction(doorObject) {
 
   if (didMoveSucceed) {
     setHighlight(null);
-    doorObject.visible = false;
-    if (doorObject.userData.collider && typeof doorObject.userData.collider.makeEmpty === "function") {
-      doorObject.userData.collider.makeEmpty();
-    }
+    open3DDoor(doorObject);
     activeObject = null;
     renderInteractionPrompt(null);
   }

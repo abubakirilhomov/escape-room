@@ -1,57 +1,44 @@
-# 💻 Sarvar — 3D Kamera Zoom (`Z`) va Realistik Soyalar
+# 💻 Sarvar — Stage 12: 3D boshqaruv va grafika playtesti
 
-> Sening Crouch (`C`) va `resetPlayerPosition()` ishing `main` ga qo'shildi! 👏 Endi **Stage 11** doirasida 3D grafikani yanada sifatli qilamiz (`src/world/scene.js`):
-> 1. **`Z` tugmasi bilan Kamera Zoom:** Uzoqdagi jurnal, monitor yoki eshik yozuvini yaqindan ko'rish uchun `Z` ni bosganda kamera silliq yaqinlashadi (`fov: 75` → `42`).
-> 2. **Realistik 3D Soyalar (`shadowMap`):** Stol, terminal va devorlardan yerga tushadigan soyalarni yoqamiz!
+> `feature/3d-zoom-shadows` qabul qilindi va `main` ga birlashtirildi. Endi Roadmap Stage 7 doirasida yangi 3D boshqaruvlarini regressiya qilib tekshir.
 
-## 📋 Vazifa
+## Vazifa
 
-**Branch:** `feature/3d-zoom-shadows`
+**Branch:** `feature/3d-controls-qa`
 
-> ⚠️ **Muhim:** Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir!
+Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir.
 
-Avval yangi branchga o't:
+Branchni yarat:
 ```bash
 git fetch origin
-git checkout feature/3d-zoom-shadows
+git checkout main
+git pull origin main
+git checkout -b feature/3d-controls-qa
 ```
 
----
+Tekshir:
+- WASD harakati devorlar va buyum colliderlaridan o'tib ketmasin.
+- `Shift` sprint, `C` crouch, `F` fonar va `Z` zoom yoqilib/o'chsin.
+- Restartdan keyin kamera boshlang'ich joyga, normal balandlikka va `defaultFov` ga qaytsin.
+- Oyna o'lchami o'zgarganda render va soyalar ishlashda davom etsin.
+- Muhim muammo topsang, faqat `src/world/scene.js` ichida tuzat.
 
-## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
+## AI agent prompti
 
 ```text
-AGENTS.md va team/sarvar.md ni o'qi.
-Biz feature/3d-zoom-shadows branchida ishlayapmiz.
+AGENTS.md, docs/ROADMAP.md, docs/TEST_PLAN.md va team/sarvar.md ni o'qi.
+feature/3d-controls-qa branchida Stage 12 / Roadmap Stage 7 playtestini bajar.
 Faqat src/world/scene.js va tasks.md ni o'zgartir.
 
-Vazifa (src/world/scene.js da):
-1. SCENE_CONFIG ga defaultFov: 75 va zoomFov: 42 qo'sh.
-2. let isZooming = false; qo'sh:
-   - handleKeyChange() da "KeyZ" bosilganda (va !event.repeat && isPressed) isZooming = !isZooming; (yoki ushlab turganda: isZooming = isPressed).
-   - updateCameraZoom(deltaSeconds) funksiyasini yarat:
-     - targetFov = isZooming ? SCENE_CONFIG.zoomFov : SCENE_CONFIG.defaultFov;
-     - camera.fov ni silliq (camera.fov += (targetFov - camera.fov) * Math.min(1, deltaSeconds * 10)) o'zgartirsin va camera.updateProjectionMatrix() chaqirsin!
-   - animate() ichida updateCameraZoom(deltaSeconds) ni chaqir.
-   - resetPlayerPosition() ichida isZooming = false; va camera.fov = SCENE_CONFIG.defaultFov; camera.updateProjectionMatrix(); qil.
-3. Soyalar (ShadowMap):
-   - renderer.shadowMap.enabled = true;
-   - renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-   - flashlight.castShadow = true;
-   - scene yaratilgandan keyin sahnadagi Mesh larni traverse qilib receiveShadow = true (va pol/shift bo'lmagan stol/buyumlarga castShadow = true) berib chiq.
-4. tasks.md da Sarvarning feature/3d-zoom-shadows checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-zoom-shadows branchiga commit & push qil (main ga tegma!).
+WASD/collider, Shift sprint, C crouch, F fonar, Z zoom, restart reseti,
+resize va shadow sozlamalarini tekshir. Topilgan xatolarni tuzat, kelishilgan
+task checkboxlarini yangila. npm run build bajar. So'ng branchga commit va push
+qil; main ga tegma.
 ```
 
----
+## Yakunlash
 
-## 🧪 Tekshirish
-1. `npm run dev` da `Z` tugmasini bosganda kamera silliq yaqinlashadi (`Zoom`), yana bosganda (yoki qo'yib yuborganda) asl holiga qaytadi.
-2. Fonar (`F`) yoqilganda stol va obyektlar soyasi polga tushadi.
-3. `npm run build` xatosiz o'tsin.
-4. Commit va push:
-   ```bash
-   git add src/world/scene.js tasks.md
-   git commit -m "feat(3d): Z tugmasi bilan kamera zoom va 3D soyalar qo'shildi"
-   git push origin feature/3d-zoom-shadows
-   ```
+1. `npm run dev` da yuqoridagi boshqaruvlarni brauzerda tekshir.
+2. `npm run build` xatosiz tugasin.
+3. O'zgartirishlarni kichik commitlar bilan `feature/3d-controls-qa` branchiga push qil.
+4. `main` branchiga merge qilma.
