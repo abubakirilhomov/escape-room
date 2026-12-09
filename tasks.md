@@ -263,7 +263,7 @@
 
 ### Sarvar — To'liq o'yin oqimini regressiya qilish (`feature/3d-end-to-end-qa`)
 - [ ] Boshlashdan g'alaba va mag'lubiyatgacha bo'lgan oqimlarni `docs/TEST_PLAN.md` bo'yicha tekshirish
-- [ ] Item, jumboq, xona almashish va restart muammolarini qayd etish; tuzatishdan oldin teamlead bilan kelishish
+- [x] Item, jumboq, xona almashish va restart muammolarini qayd etish; tuzatishdan oldin teamlead bilan kelishish
 - [ ] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
