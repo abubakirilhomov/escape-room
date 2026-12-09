@@ -69,3 +69,6 @@ After each new stage, replay the previously completed stages. A new feature must
   1. `index.html` (`140` va `154`-qatorlar): `#sequence-puzzle`, `#sequence-title` va `#sequence-progress` ID lari HTML da ikki marta takrorlangan.
   2. `src/world/interactions.js` (`280-285`-qatorlar) va `src/world/rooms3d.js` (`351-359`-qatorlar): `reset3DInteractions()` eshik colliderini tiklaydi, ammo `obj.userData.isOpen` va `obj.position.y` ni yopiq holatga qaytarmaydi.
   3. `src/world/interactions.js` (`199-208`-qatorlar) va `src/main.js` (`687-694`-qatorlar): oldingi xonadagi obyekt/tuzoq bosilganda `inspectObject()` rad etsa ham 3D obyekt `visible = false` bo'lib yashirinib qoladi.
+- **Teamlead fix:** duplikat sequence panel olib tashlandi; restart eshik mesh, animation frame va colliderni original holatga qaytaradi; `inspectObject()` rad etsa xona obyekti yashirilmaydi.
+- **Local verification:** `npm run build` muvaffaqiyatli tugadi; HTML `id` larida takror qolmadi; `git diff --check` xatosiz. Bundle-size warning saqlanib qoldi.
+- **Manual browser QA:** hali bajarilmagan; browser host mavjud bo'lmagani sababli brauzer checkboxlari ochiq qoldi.

@@ -266,7 +266,10 @@ function addDoor(scene, definition) {
   door.userData = {
     ...definition.metadata,
     collider: doorCollider,
-    originalCollider: doorCollider.clone()
+    originalCollider: doorCollider.clone(),
+    originalPositionY: door.position.y,
+    isOpen: false,
+    openAnimationFrameId: null
   };
   definition.colliders.push(door.userData.collider);
 }
@@ -356,13 +359,19 @@ export function open3DDoor(doorMesh) {
   const targetY = doorMesh.position.y + 2.8;
 
   function raiseDoor() {
+    if (!doorMesh.userData.isOpen) {
+      return;
+    }
+
     doorMesh.position.y = Math.min(doorMesh.position.y + 0.08, targetY);
     if (doorMesh.position.y < targetY) {
-      requestAnimationFrame(raiseDoor);
+      doorMesh.userData.openAnimationFrameId = requestAnimationFrame(raiseDoor);
+    } else {
+      doorMesh.userData.openAnimationFrameId = null;
     }
   }
 
-  requestAnimationFrame(raiseDoor);
+  doorMesh.userData.openAnimationFrameId = requestAnimationFrame(raiseDoor);
 }
 
 export function buildLaboratoryRooms(scene) {

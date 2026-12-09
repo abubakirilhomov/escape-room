@@ -764,7 +764,7 @@ function activateExit() {
 
 function inspectObject(objectId) {
   if (gameState.status !== "playing") {
-    return;
+    return false;
   }
 
   const object = roomObjects.find(function (roomObject) {
@@ -773,7 +773,7 @@ function inspectObject(objectId) {
   if (!object) {
     playSound("error");
     renderFeedback("Bu xona obyekti topilmadi.");
-    return;
+    return false;
   }
 
   if (object.type === "item") {
@@ -783,18 +783,18 @@ function inspectObject(objectId) {
     } else {
       playSound("error");
     }
-    return;
+    return true;
   }
 
   if (object.type === "clue") {
     renderFeedback("💡 " + object.message);
-    return;
+    return true;
   }
 
   if (object.type === "trap") {
     if (gameState.inspectedObjectIds.includes(object.id)) {
       renderFeedback("✅ Bu tuzoq allaqachon zararsizlantirilgan.");
-      return;
+      return true;
     }
 
     gameState.inspectedObjectIds.push(object.id);
@@ -811,7 +811,10 @@ function inspectObject(objectId) {
     }
 
     renderRoom();
+    return true;
   }
+
+  return false;
 }
 
 function createActionButton(label, onClickHandler) {

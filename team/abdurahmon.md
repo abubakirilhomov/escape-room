@@ -11,11 +11,15 @@
 
 > ⚠️ **Muhim:** Faqat `src/world/props3d.js` va `tasks.md` ni o'zgartir!
 
-Avval yangi branchga o't:
+Ishni faqat `feature/3d-lab-details` branchida olib bor. Oxirgi push `feature/3d-gltf-models` ga tushgan, ammo bu eski vazifa branchi; `origin/feature/3d-lab-details` esa `main` dan 10 commit ortda. Pushdan oldin teamlead ko'rsatmasi bilan aktiv branchni yangila:
 ```bash
 git fetch origin
 git checkout feature/3d-lab-details
+git pull origin feature/3d-lab-details
+git pull origin main
 ```
+
+Konflikt chiqsa force push qilma. To'g'ri kodni saqlab, markerlarni olib tashla va teamleadga tekshirtir; keyin commit va push qil.
 
 ---
 
