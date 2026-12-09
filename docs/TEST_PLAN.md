@@ -72,3 +72,14 @@ After each new stage, replay the previously completed stages. A new feature must
 - **Teamlead fix:** duplikat sequence panel olib tashlandi; restart eshik mesh, animation frame va colliderni original holatga qaytaradi; `inspectObject()` rad etsa xona obyekti yashirilmaydi.
 - **Local verification:** `npm run build` muvaffaqiyatli tugadi; HTML `id` larida takror qolmadi; `git diff --check` xatosiz. Bundle-size warning saqlanib qoldi.
 - **Manual browser QA:** hali bajarilmagan; browser host mavjud bo'lmagani sababli brauzer checkboxlari ochiq qoldi.
+
+## 9. Planned monster chase extension
+
+- [ ] Monster spawns behind the player in Reception and begins moving only after the game starts.
+- [ ] Monster follows the player through all four rooms without crossing walls or closed doors.
+- [ ] Opening a door lets the monster continue through it.
+- [ ] Monster contact within `1 m` deals `20` health once; a second hit cannot occur for `4 seconds`.
+- [ ] Monster can be outrun while moving; a readable warning appears within `6 m`.
+- [ ] Chase pauses while a puzzle is open and stops after victory or defeat.
+- [ ] Restart returns the monster behind the starting position and clears the damage cooldown.
+- [ ] No new console errors; `npm run build` passes.

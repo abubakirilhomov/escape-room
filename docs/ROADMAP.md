@@ -139,6 +139,27 @@ Only after MVP is stable:
 
 Each extension requires updating the data model and tests.
 
+## Stage 13 — Containment Monster Chase (planned optional extension)
+
+Start after the Stage 12 integrated playtest is complete. This extension adds one non-combat monster to the existing 3D lab.
+
+Tasks:
+- Build the monster from simple Three.js geometry in `src/world/monster3d.js`; do not add external models or dependencies.
+- Move it toward the player using frame delta time and the existing wall/door colliders. Use simple axis-by-axis collision sliding; do not add pathfinding.
+- Keep monster position and its damage cooldown in the world module. Route contact damage through `takeDamage()` in `src/main.js`.
+- Add an accessible text warning when the monster is close; pause the chase while a puzzle is open and after the game ends.
+- Reset monster position and cooldown on restart.
+- Update `docs/GAME_DESIGN.md`, `docs/DATA_MODEL.md`, `docs/ARCHITECTURE.md` and `docs/TEST_PLAN.md` with the final behavior and tests.
+
+Acceptance criteria:
+- Monster starts behind the player in Reception and visibly follows through the connected rooms.
+- Walls and closed doors block it; opening a door lets it continue.
+- It moves at `3.4 m/s`; contact within `1 m` deals `20` damage no more often than once per `4 seconds`.
+- The player can outrun it while moving and gets a readable warning within `6 m`.
+- Chase pauses while puzzle UI is open and stops after `won` or `lost`.
+- Restart restores the starting position and damage cooldown; no animation or damage continues after the game ends.
+- Browser console is free of new errors, `npm run build` passes, and the manual checks in `docs/TEST_PLAN.md` pass.
+
 ## Agent task rule
 
 At the start of each session, tell the agent the exact stage and task. Ask it not to implement future stages unless explicitly requested.

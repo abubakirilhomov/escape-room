@@ -53,6 +53,7 @@ The MVP is successful when a player can:
 - Real encryption or real computer hacking.
 - Mobile touch controls as a primary feature.
 - Complex combat system.
+- Monster chase behavior (planned optional extension after MVP).
 - Monetization or advertisements.
 
 ## 5. Target experience
@@ -71,3 +72,7 @@ The interface should feel like a mysterious, slightly tense science-fiction labo
 ## 7. MVP assumptions
 
 The first version uses a fixed sequence of rooms and fixed puzzle answers. The 30-minute timer is a game setting, not a real-world security mechanism. Health is a simple game mechanic and does not need to reach zero in normal play unless a future hazard mechanic is added.
+
+## 8. Planned post-MVP extension
+
+The team may add one non-combat monster that follows the player through the connected laboratory. It creates pressure during exploration and puzzles, while existing health and game-ending rules handle contact damage. The monster is not required for MVP acceptance.

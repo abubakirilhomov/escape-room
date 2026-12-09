@@ -12,6 +12,10 @@
 
 ## Ish tartibi
 
+### Rejalashtirilgan keyingi vazifa
+
+Sarvarning Stage 12 brauzer regressiya testi qabul qilingach, unga **Stage 13 Monster Chase** (`feature/monster-chase`) topshiriladi. Tafsilotlar `tasks.md` va `team/sarvar.md` da.
+
 1. `main` branch dan o'z branch ingni ol:
    ```bash
    git fetch origin
