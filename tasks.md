@@ -248,9 +248,9 @@
 - [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
 ### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`)
-- [ ] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
-- [ ] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+- [x] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
+- [x] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
+- [x] Batafsil va AI agent prompti: `team/jahongir.md`
 
 ---
 
