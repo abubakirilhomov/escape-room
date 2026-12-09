@@ -256,10 +256,10 @@
 
 ## Stage 12 — 3D Integratsion Playtest (Roadmap Stage 7 regressiya)
 
-### Sarvar — 3D Boshqaruv va Grafika Playtest (`feature/3d-controls-qa`)
-- [ ] WASD, sprint (`Shift`), crouch (`C`), fonar (`F`), zoom (`Z`) va restartni tekshirish
-- [ ] Soyalar, oyna o'lchami o'zgarishi va restartdan keyingi 3D holatni tekshirish; topilgan muammolarni tuzatish (`src/world/scene.js`)
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Boshqaruv va Grafika Playtest (`feature/3d-controls-qa`) ✅ TAYYOR
+- [x] WASD, sprint (`Shift`), crouch (`C`), fonar (`F`), zoom (`Z`) va restartni tekshirish
+- [x] Soyalar, oyna o'lchami o'zgarishi va restartdan keyingi 3D holatni tekshirish; topilgan muammolarni tuzatish (`src/world/scene.js`)
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
 - [ ] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
