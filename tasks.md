@@ -185,16 +185,17 @@
 - [x] Yurishda kamera tebranishi (head bobbing `Math.sin`)
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
-- [ ] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
-- [ ] `open3DDoor()` — silliq eshik ochilish animatsiyasi
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`) ✅ TAYYOR
+- [x] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
+- [x] `open3DDoor()` — silliq eshik ochilish animatsiyasi
+- [x] `open3DDoor()` muvaffaqiyatli eshik interactioniga ulandi (`src/world/interactions.js`)
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
-### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`)
-- [ ] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
-- [ ] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
-- [ ] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
-- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`) ✅ TAYYOR
+- [x] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
+- [x] Oxirgi 60 soniyada `#game-header` qizil trevoga effekti
+- [x] `localStorage` da eng yaxshi vaqtni saqlash (Best Time)
+- Batafsil: `team/jahongir.md`
 
 ### Abdurahmon — `.glb` 3D Modellar (`GLTFLoader`) va Animatsiya (`feature/3d-gltf-models`) ✅ TAYYOR
 - [x] `GLTFLoader` bilan `public/models/*.glb` modellarni yuklash (fallback bilan) (`src/world/props3d.js`)
@@ -206,12 +207,61 @@
 - [x] `F` tugmasi bilan fonarni yoqish/o'chirish
 - Batafsil: `team/sarvar.md`
 
-### Sarvar — 3D Qadam Ovozlari (`feature/3d-footsteps`)
-- [ ] Web Audio `playFootstepSound()` funksiyasi (`src/world/scene.js`)
-- [ ] Yurish va sprintda qadam tovushini chalinadigan qilish
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Qadam Ovozlari (`feature/3d-footsteps`) ✅ TAYYOR
+- [x] Web Audio `playFootstepSound()` funksiyasi (`src/world/scene.js`)
+- [x] Yurish va sprintda qadam tovushini chalinadigan qilish
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Ibrohim — 3D Highlight va Olingan Buyumni Yashirish (`feature/3d-highlight`)
-- [ ] Nishon ostidagi 3D obyektni yoritish (`setHighlight`) (`src/world/interactions.js`)
-- [ ] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
+- [x] Nishon ostidagi 3D obyektni yoritish (`setHighlight`) (`src/world/interactions.js`)
+- [x] Buyum/tuzoq ishlatilganda 3D sahnadan yashirish (`visible = false`)
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+
+### Sarvar — 3D Crouch (`C`) va Restart Pozitsiyasi (`feature/3d-crouch-restart`) ✅ TAYYOR
+- [x] `C` tugmasi bilan o'tirish (`crouchHeight: 1.0`) (`src/world/scene.js`)
+- [x] `resetPlayerPosition()` funksiyasi
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Jahongir — Sound Toggle va 3 ta Hint (`feature/3d-sound-and-hint`) ✅ TAYYOR
+- [x] `isSoundEnabled`, `toggleSound()`, `renderSoundToggle()` (`src/main.js`)
+- [x] Cheklangan 3 ta `Hint` (`useHint()`, `renderHintButton()`)
+- Batafsil: `team/jahongir.md`
+
+---
+
+## Stage 11 — 3D Sifat, Detallar va Qiyinchilik Darajasi (Yangi sprint)
+
+### Sarvar — 3D Kamera Zoom (`Z`) va Soyalar (`feature/3d-zoom-shadows`) ✅ TAYYOR
+- [x] `Z` tugmasi bilan silliq kamera Zoom (`fov: 75` ↔ `fov: 42`) (`src/world/scene.js`)
+- [x] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
+- [ ] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
+- [ ] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+
+### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
+- [ ] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
+- [ ] Emergency Exit tepasida yonib turuvchi yashil `EXIT` belgisi
+- [ ] `broken_outlet` yashirilgandan keyin `animatedSpark` qayta ko'rinmasligini ta'minlash
+- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+
+### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`)
+- [ ] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
+- [ ] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+
+---
+
+## Stage 12 — 3D Integratsion Playtest (Roadmap Stage 7 regressiya)
+
+### Sarvar — 3D Boshqaruv va Grafika Playtest (`feature/3d-controls-qa`)
+- [ ] WASD, sprint (`Shift`), crouch (`C`), fonar (`F`), zoom (`Z`) va restartni tekshirish
+- [ ] Soyalar, oyna o'lchami o'zgarishi va restartdan keyingi 3D holatni tekshirish; topilgan muammolarni tuzatish (`src/world/scene.js`)
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
+- [ ] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
+- [ ] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
+- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`

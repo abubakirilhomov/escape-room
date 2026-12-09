@@ -25,6 +25,7 @@ export function updatePropsAnimation(timeSeconds) {
 export function buildLaboratoryProps(scene) {
   const interactableMeshes = [];
   const colliders = [];
+  const hazardZones = [];
   const gltfLoader = new GLTFLoader();
 
   function loadOptionalModel(url, fallbackObject, position, scale, userData) {
@@ -285,14 +286,54 @@ export function buildLaboratoryProps(scene) {
   const medicineCabinet = createMedicineCabinet(-4.82, 1.6, -7);
   loadOptionalModel("/models/medkit.glb", medicineCabinet, { x: -4.82, y: 1.6, z: -7 }, { x: 1, y: 1, z: 1 }, { objectId: "medicine_cabinet", label: "🩺 Medkit olish" });
 
-  // Yashil xavfli kolba
-  const flask = createMesh(
-    new THREE.CylinderGeometry(0.14, 0.28, 0.65, 16),
-    new THREE.MeshStandardMaterial({ color: 0x22c55e, transparent: true, opacity: 0.8, emissive: 0x15803d, emissiveIntensity: 0.6 }),
-    { x: 0, y: 0.35, z: -6 },
-    { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" }
-  );
-  flask.scale.y = 1.1;
+  // Haqiqiy 3D Erlenmeyer Laboratoriya Kolbasi (tuzoq + proximity zona)
+  function createHazardousFlask(x, z) {
+    const userData = { objectId: "hazardous_flask", label: "🧪 Xavfli kolba" };
+    // Taglik (qora shtativ asosi)
+    createMesh(
+      new THREE.CylinderGeometry(0.36, 0.4, 0.1, 18),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.4 }),
+      { x, y: 0.05, z },
+      userData
+    );
+    // Keng konus shisha tanasi
+    createMesh(
+      new THREE.CylinderGeometry(0.11, 0.34, 0.52, 20),
+      new THREE.MeshStandardMaterial({ color: 0xa7f3d0, transparent: true, opacity: 0.45, roughness: 0.15 }),
+      { x, y: 0.36, z },
+      userData
+    );
+    // Ichidagi yorqin zaharli yashil suyuqlik
+    createMesh(
+      new THREE.CylinderGeometry(0.16, 0.29, 0.28, 18),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x16a34a, emissiveIntensity: 1.1 }),
+      { x, y: 0.25, z },
+      userData
+    );
+    // Tor bo'yin
+    createMesh(
+      new THREE.CylinderGeometry(0.09, 0.11, 0.28, 16),
+      new THREE.MeshStandardMaterial({ color: 0xa7f3d0, transparent: true, opacity: 0.5, roughness: 0.15 }),
+      { x, y: 0.76, z },
+      userData
+    );
+    // Og'iz halqasi
+    createMesh(
+      new THREE.TorusGeometry(0.1, 0.022, 10, 18),
+      new THREE.MeshStandardMaterial({ color: 0x86efac, emissive: 0x15803d, emissiveIntensity: 0.4 }),
+      { x, y: 0.9, z },
+      userData
+    ).rotation.x = Math.PI / 2;
+
+    hazardZones.push({
+      objectId: "hazardous_flask",
+      x: x,
+      z: z,
+      radius: 1.35
+    });
+  }
+
+  createHazardousFlask(0, -6);
 
   const researchTerminal = createTerminal(3.5, -8.5, 0x06b6d4, {
     actionType: "puzzle",
@@ -322,5 +363,5 @@ export function buildLaboratoryProps(scene) {
   });
   loadOptionalModel("/models/terminal.glb", securityTerminal, { x: 3.5, y: 0, z: -15 }, { x: 1, y: 1, z: 1 }, { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" });
 
-  return { interactableMeshes, colliders };
+  return { interactableMeshes, colliders, hazardZones };
 }
