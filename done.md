@@ -5,12 +5,14 @@
 - [x] **Anisaxon** (`feature/3d-atmosphere`, `f1e3bdc`) — Reception/Security Room chiroq animatsiyalari va `open3DDoor()` qo'shildi; `main` ga toza birlashdi.
 - [x] `open3DDoor()` muvaffaqiyatli yo'lak eshigi interactionidan chaqiriladigan qilindi; eshik ko'tariladi, collideri esa animatsiya boshlanishida bo'shatiladi.
 - [x] **Sarvar** (`feature/3d-zoom-shadows`, `dcab356`) — `Z` kamera zoomi, projection reseti va shadow map sozlamalari qo'shildi; `main` ga toza birlashdi.
+- [x] **Sarvar** (`feature/3d-controls-qa`, `80766e1`) — restart paytida fonar boshlang'ich holatga qaytadi; resize paytida nol balandlik xavfsiz tekshiriladi va device pixel ratio qayta qo'llanadi; `main` ga toza birlashdi.
 - [x] `npm run build` muvaffaqiyatli tugadi. Vite faqat bundle size bo'yicha 500 kB ogohlantirishini chiqardi.
 - [ ] Interaktiv browser playtest — browser host mavjud bo'lmagani sababli o'tkazilmadi; Stage 12 vazifalariga kiritildi.
 
 ### Keyingi vazifalar
 
 - [ ] **Sarvar** — `feature/3d-controls-qa`: Roadmap Stage 7 bo'yicha boshqaruv, kamera, soyalar va restart regressiyasi.
+- [ ] **Sarvar** — `feature/3d-end-to-end-qa`: Roadmap Stage 7 bo'yicha to'liq o'yin oqimini `docs/TEST_PLAN.md` asosida tekshirish.
 - [ ] **Anisaxon** — `feature/3d-atmosphere-qa`: chiroqlar, 3 yo'lak eshigi, collider va restart regressiyasi.
 
 ## Documentation arxitekturasi — 2026-11-23
