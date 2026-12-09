@@ -129,3 +129,15 @@ Show a defeat panel and a Restart button.
 - Locked doors explain the missing requirement.
 - A wrong password does not crash the game.
 - The player cannot continue interacting after the game ends.
+
+## 9. Planned optional extension — Containment Monster
+
+This feature is planned after the MVP playtest. It adds one creature that escapes containment and chases the player through the connected laboratory.
+
+- The monster starts several meters behind the player in Reception and follows the player in the 3D world.
+- The laboratory is a linear set of connected rooms. The monster uses simple direct movement and the existing wall/door colliders; it does not use pathfinding or teleport through closed doors.
+- The player can outrun it while moving. If it reaches the player, it deals `-20` health and waits for a short damage cooldown before it can hit again.
+- A clear text warning appears when the monster is close. It must not depend on color alone.
+- The chase pauses while the player is in a puzzle screen and stops after victory or defeat.
+- Restart returns the monster to its start position and clears its cooldown.
+- Use simple Three.js geometry. Do not add combat, weapons, an external model, or another dependency.
