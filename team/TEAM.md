@@ -8,7 +8,7 @@
 | Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/3d-atmosphere-qa` | Stage 12: xona atmosferasi va eshik playtesti (`src/world/rooms3d.js`, `src/world/interactions.js`) |
 | Ibrohim | 15 | Futbol, PUBG | `feature/3d-inspect-ui` | Stage 11: Nishon masofasi va eshik qulfi indikatori (`src/world/interactions.js`) |
 | Abdurahmon | 13 | Futbol, PUBG | `feature/3d-lab-details` | Stage 11: Server shkaflari, ogohlantirish chiziqlari va EXIT belgisi (`src/world/props3d.js`) |
-| Jahongir | 12 | Taekwondo, PUBG | `feature/difficulty-and-log` | Stage 8: Qiyinchilik darajasi (`Difficulty`) va Event Log (`src/main.js`) |
+| Jahongir | 12 | Taekwondo, PUBG | `feature/difficulty-log-qa` | Stage 12: Difficulty va Event Log regressiya testi (`src/main.js`) |
 
 ## Ish tartibi
 

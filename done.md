@@ -15,6 +15,21 @@
 - [ ] **Sarvar** — `feature/3d-end-to-end-qa`: Roadmap Stage 7 bo'yicha to'liq o'yin oqimini `docs/TEST_PLAN.md` asosida tekshirish.
 - [ ] **Anisaxon** — `feature/3d-atmosphere-qa`: chiroqlar, 3 yo'lak eshigi, collider va restart regressiyasi.
 
+## Stage 8 — Difficulty va Event Log — 2026-12-09
+
+- [x] **Jahongir** (`feature/difficulty-and-log`, `489308c`) — Oson/O'rta/Qiyin taymer tanlovi va so'nggi 5 ta xabar logi qo'shildi; `npm run build` muvaffaqiyatli.
+- [x] `tasks.md` merge conflict'i hal qilinib, Jahongirning tugallangan vazifalari va Stage 12 topshiriqlari birga saqlandi; bonus ball berilmadi.
+- [ ] Brauzer playtest bajarilmadi; regressiya testi yangi `feature/difficulty-log-qa` vazifasiga berildi.
+
+## Stage 12 — End-to-end QA hisobot — 2026-12-09
+
+- [x] **Sarvar** (`feature/3d-end-to-end-qa`, `94eebd9`) — brauzer va npm muhiti yo'qligini qayd etdi, mock DOM simulyatsiya qildi va 3 ta aniq nuqson topdi.
+- [x] Teamlead fix — takrorlangan `sequence-puzzle` HTML bloki olib tashlandi.
+- [x] Teamlead fix — restart eshikning animation frame'ini bekor qilib, mesh, `isOpen` va colliderini boshlang'ich holatiga qaytaradi.
+- [x] Teamlead fix — inspection callback `false` qaytarganda 3D obyekt yashirilmaydi.
+- [x] `npm run build`, HTML ID uniqueness va `git diff --check` lokal tekshiruvlari muvaffaqiyatli; browser test hali o'tkazilmadi.
+- [ ] **Jahongir** — `feature/difficulty-log-qa`: qiyinlik darajasi va event log regressiya testi.
+
 ## Documentation arxitekturasi — 2026-11-23
 
 **Maqsad:** Loyiha dokumentatsiyasini Vite + Tailwind CSS v4 stackiga moslashtirish.

@@ -247,7 +247,7 @@
 - [ ] `broken_outlet` yashirilgandan keyin `animatedSpark` qayta ko'rinmasligini ta'minlash
 - [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
-### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`)
+### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`) ✅ TAYYOR
 - [x] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
 - [x] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
 - [x] Batafsil va AI agent prompti: `team/jahongir.md`
@@ -263,10 +263,16 @@
 
 ### Sarvar — To'liq o'yin oqimini regressiya qilish (`feature/3d-end-to-end-qa`)
 - [ ] Boshlashdan g'alaba va mag'lubiyatgacha bo'lgan oqimlarni `docs/TEST_PLAN.md` bo'yicha tekshirish
-- [x] Item, jumboq, xona almashish va restart muammolarini qayd etish; tuzatishdan oldin teamlead bilan kelishish
+- [x] Item, jumboq, xona almashish va restart muammolarini qayd etish
+- [x] Teamlead Sarvar topgan uchta nuqsonni tuzatdi (HTML ID, eshik restarti, rad etilgan xona obyekti)
 - [ ] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
 - [ ] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
 - [ ] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
 - [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+
+### Jahongir — Difficulty va Event Log regressiya testi (`feature/difficulty-log-qa`)
+- [ ] Oson/O'rta/Qiyin tanlovlarida taymer mos ravishda 30/20/10 daqiqadan boshlanishini tekshirish
+- [ ] Logda so'nggi 5 xabar ko'rinishini, tanlov restartda saqlanishini va log restartda tozalanishini tekshirish
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
