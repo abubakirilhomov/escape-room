@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { getWorldContext } from "./scene.js";
+import { open3DDoor } from "./rooms3d.js";
 
 // ============================================
 // 3D RAYCASTER & INTERACTIONS (Ibrohim — feature/3d-highlight)
@@ -182,10 +183,7 @@ function handleDoorInteraction(doorObject) {
 
   if (didMoveSucceed) {
     setHighlight(null);
-    doorObject.visible = false;
-    if (doorObject.userData.collider && typeof doorObject.userData.collider.makeEmpty === "function") {
-      doorObject.userData.collider.makeEmpty();
-    }
+    open3DDoor(doorObject);
     activeObject = null;
     renderInteractionPrompt(null);
   }
@@ -199,10 +197,9 @@ function triggerActiveInteraction() {
   const userData = activeObject.userData || {};
 
   if (userData.objectId) {
-    if (typeof activeHandlers.inspectObject === "function") {
-      activeHandlers.inspectObject(userData.objectId);
-    }
-    if (HIDE_ON_INSPECT_IDS.includes(userData.objectId)) {
+    const inspectionAccepted = typeof activeHandlers.inspectObject === "function" &&
+      activeHandlers.inspectObject(userData.objectId) !== false;
+    if (inspectionAccepted && HIDE_ON_INSPECT_IDS.includes(userData.objectId)) {
       setHighlight(null);
       hideObjectById(userData.objectId, activeObject);
       activeObject = null;
@@ -283,6 +280,17 @@ export function reset3DInteractions() {
     obj.visible = true;
     if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
       obj.userData.collider.copy(obj.userData.originalCollider);
+    }
+    if (obj.userData && obj.userData.actionType === "door") {
+      if (obj.userData.openAnimationFrameId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(obj.userData.openAnimationFrameId);
+      }
+      obj.userData.openAnimationFrameId = null;
+      obj.userData.isOpen = false;
+      if (Number.isFinite(obj.userData.originalPositionY)) {
+        obj.position.y = obj.userData.originalPositionY;
+        obj.updateMatrixWorld(true);
+      }
     }
   });
 }
