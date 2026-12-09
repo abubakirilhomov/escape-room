@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Sarvar — feature/3d-zoom-shadows)
+// 3D SCENE ENGINE (Sarvar — feature/3d-controls-qa)
 // ============================================
 
 const SCENE_CONFIG = {
@@ -288,8 +288,13 @@ function enableSceneShadows(targetScene) {
 export function resetPlayerPosition() {
   isCrouching = false;
   isZooming = false;
+  isFlashlightOn = true;
   bobTimer = 0;
   resetMovementState();
+
+  if (flashlight) {
+    flashlight.visible = true;
+  }
 
   if (camera) {
     camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
@@ -409,11 +414,12 @@ export function init3DScene(options = {}) {
   enableSceneShadows(scene);
 
   window.addEventListener("resize", function () {
-    if (!camera || !renderer) {
+    if (!camera || !renderer || window.innerHeight <= 0) {
       return;
     }
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
