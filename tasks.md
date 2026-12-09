@@ -1,5 +1,17 @@
 # Vazifalar
 
+## Hozirgi qolgan vazifalar — taqsimot va ketma-ketlik (2026-12-09)
+
+| Egasi | Vazifa / branch | Hozirgi holat | Keyingi qadam |
+|---|---|---|---|
+| Abdurahmon | Stage 11 lab details / `feature/3d-lab-details` | Kod push qilingan (`5f9b8a3`), `main` ga hali qo'shilmagan | `npm run build` va brauzer tekshiruvini qayd etib, reviewga yuborish |
+| Anisaxon | Stage 12 atmosphere QA / `feature/3d-atmosphere-qa` | Bitta commit push qilingan (`7ce6f27`), branch `main`dan ortda | Chiroq, eshik collideri/animatsiyasi va restartni brauzerda yakuniy tekshirish; so'ng teamlead bilan yangilash |
+| Ibrohim | Stage 11 inspect UI / `feature/3d-inspect-ui` | Hali feature o'zgarishi push qilinmagan; branch `main`dan ortda | Anisaxonning `interactions.js` tekshiruvi qabul qilingach, eng yangi `main` bilan branchni yangilab vazifani bajarish |
+| Jahongir | Stage 12 difficulty/log QA / `feature/difficulty-log-qa` | Remote branch topilmadi | Eng yangi `main`dan branch yaratib, manual regression va build natijasini yozish |
+| Sarvar | Stage 12 end-to-end QA / `feature/3d-end-to-end-qa` | Hisobot va fixlar `main`ga kiritilgan; browser QA checkboxlari ochiq | Ochiq manual testlarni yakunlash; qolgan Stage 11/12 ishlar qo'shilgach regressionni qayta o'tkazish |
+
+**Tartib:** Abdurahmonning tayyor pushini review qilish; Anisaxonning eshik regressioni; undan keyin Ibrohimning shu fayllarga tegadigan UI vazifasi; Jahongirning mustaqil QA'si; Sarvarning yakuniy end-to-end QA'si. Stage 13 Monster Chase faqat Stage 12 qabul qilingandan keyin Sarvarga beriladi. Har bir o'quvchi faqat o'z vazifa fayllarini o'zgartiradi va feature branchiga push qiladi; `main`ga teamlead birlashtiradi.
+
 ## Stage 0 — Project foundation ✅ TAYYOR
 
 - [x] Vite + Tailwind CSS v4 loyiha yaratildi
