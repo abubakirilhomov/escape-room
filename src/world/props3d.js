@@ -15,10 +15,12 @@ export function updatePropsAnimation(timeSeconds) {
     animatedCard.position.y = 1.21 + Math.sin(timeSeconds * 2) * 0.03;
   }
 
-  if (animatedSpark) {
+  if (animatedSpark && !animatedSpark.userData.disabled) {
     const pulse = 0.8 + Math.sin(timeSeconds * 8) * 0.45;
     animatedSpark.visible = pulse > 0.35;
     animatedSpark.scale.setScalar(Math.max(0.65, pulse));
+  } else if (animatedSpark && animatedSpark.userData.disabled) {
+    animatedSpark.visible = false;
   }
 }
 
@@ -103,6 +105,50 @@ export function buildLaboratoryProps(scene) {
     return table;
   }
 
+  function createServerRack(x, z) {
+    const rack = new THREE.Group();
+    const rackUserData = { objectId: "server_rack", label: "🖥️ Server shkafi" };
+
+    const metalMaterial = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      metalness: 0.7,
+      roughness: 0.35
+    });
+    const cabinet = new THREE.Mesh(
+      new THREE.BoxGeometry(1.0, 2.4, 0.8),
+      metalMaterial
+    );
+    cabinet.position.set(0, 1.2, 0);
+    cabinet.userData = rackUserData;
+    rack.add(cabinet);
+
+    const blueMaterial = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 2.2
+    });
+    const greenMaterial = new THREE.MeshStandardMaterial({
+      color: 0x22c55e,
+      emissive: 0x16a34a,
+      emissiveIntensity: 2.0
+    });
+
+    for (let row = 0; row < 4; row++) {
+      const led = new THREE.Mesh(
+        new THREE.SphereGeometry(0.035, 8, 8),
+        row % 2 === 0 ? blueMaterial : greenMaterial
+      );
+      led.position.set(0.52, 0.55 + row * 0.42, 0.2);
+      led.userData = rackUserData;
+      rack.add(led);
+    }
+
+    rack.position.set(x, 0, z);
+    scene.add(rack);
+    interactableMeshes.push(cabinet);
+    addColliderForBox(x, 1.2, z, 1.0, 2.4, 0.8);
+  }
+
   function createCard(x, y, z) {
     const card = createMesh(
       new THREE.BoxGeometry(0.5, 0.04, 0.32),
@@ -183,7 +229,7 @@ export function buildLaboratoryProps(scene) {
       new THREE.SphereGeometry(0.035, 10, 10),
       new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 2.0 }),
       { x: x - 0.18, y: y - 0.13, z: z },
-      userData
+      { ...userData, disabled: false }
     );
   }
 
@@ -356,6 +402,9 @@ export function buildLaboratoryProps(scene) {
     { x: -4.81, y: 1.75, z: -14 },
     monitorUserData
   );
+
+  createServerRack(-3.8, -12.5);
+  createServerRack(-3.8, -17.5);
 
   const securityTerminal = createTerminal(3.5, -15, 0xef4444, {
     actionType: "puzzle",

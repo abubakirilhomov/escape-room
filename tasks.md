@@ -240,11 +240,11 @@
 - [ ] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
-### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
-- [ ] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
-- [ ] Emergency Exit tepasida yonib turuvchi yashil `EXIT` belgisi
-- [ ] `broken_outlet` yashirilgandan keyin `animatedSpark` qayta ko'rinmasligini ta'minlash
-- [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
+### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`) ✅ TAYYOR
+- [x] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
+- [x] Emergency Exit tepasida yonib turuvchi yashil `EXIT` belgisi
+- [x] `broken_outlet` yashirilgandan keyin `animatedSpark` qayta ko'rinmasligini ta'minlash
+- [x] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
 ### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`)
 - [ ] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
