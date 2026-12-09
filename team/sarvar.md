@@ -1,44 +1,39 @@
-# 💻 Sarvar — Stage 12: 3D boshqaruv va grafika playtesti
+# 💻 Sarvar — Stage 12: to'liq o'yin oqimini regressiya qilish
 
-> `feature/3d-zoom-shadows` qabul qilindi va `main` ga birlashtirildi. Endi Roadmap Stage 7 doirasida yangi 3D boshqaruvlarini regressiya qilib tekshir.
+> `feature/3d-controls-qa` qabul qilindi va `main` ga qo'shildi. Endi MVP yo'llarini boshidan oxirigacha `docs/TEST_PLAN.md` asosida tekshir.
 
 ## Vazifa
 
-**Branch:** `feature/3d-controls-qa`
+**Branch:** `feature/3d-end-to-end-qa`
 
-Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir.
+`docs/TEST_PLAN.md` dagi manual testlarni bajar. Natijalarni test planidagi tegishli checkboxlarda qayd et. Avvalgi bosqichlar bilan bog'liq kodni o'zgartirishdan oldin teamlead bilan kelish.
 
 Branchni yarat:
 ```bash
 git fetch origin
 git checkout main
 git pull origin main
-git checkout -b feature/3d-controls-qa
+git checkout -b feature/3d-end-to-end-qa
 ```
-
-Tekshir:
-- WASD harakati devorlar va buyum colliderlaridan o'tib ketmasin.
-- `Shift` sprint, `C` crouch, `F` fonar va `Z` zoom yoqilib/o'chsin.
-- Restartdan keyin kamera boshlang'ich joyga, normal balandlikka va `defaultFov` ga qaytsin.
-- Oyna o'lchami o'zgarganda render va soyalar ishlashda davom etsin.
-- Muhim muammo topsang, faqat `src/world/scene.js` ichida tuzat.
 
 ## AI agent prompti
 
 ```text
 AGENTS.md, docs/ROADMAP.md, docs/TEST_PLAN.md va team/sarvar.md ni o'qi.
-feature/3d-controls-qa branchida Stage 12 / Roadmap Stage 7 playtestini bajar.
-Faqat src/world/scene.js va tasks.md ni o'zgartir.
+feature/3d-end-to-end-qa branchida Roadmap Stage 7 regressiya playtestini bajar.
 
-WASD/collider, Shift sprint, C crouch, F fonar, Z zoom, restart reseti,
-resize va shadow sozlamalarini tekshir. Topilgan xatolarni tuzat, kelishilgan
-task checkboxlarini yangila. npm run build bajar. So'ng branchga commit va push
-qil; main ga tegma.
+`docs/TEST_PLAN.md` dagi startup, inventory, navigation, puzzles, timer/endings,
+accessibility va regression bo'limlarini brauzerda tekshir. Faqat o'zing kuzatgan
+natijalarni belgila. Aniq nuqson topilsa, uni teamleadga yozib, kodni o'zgartirish
+uchun ko'rsatma ol; mustaqil ravishda boshqa feature egalarining fayllarini
+o'zgartirma. `npm run build` ni bajar, keyin test natijalarini commit va push qil.
+`main` ga tegma.
 ```
 
 ## Yakunlash
 
-1. `npm run dev` da yuqoridagi boshqaruvlarni brauzerda tekshir.
+1. `npm run dev` da test planidagi oqimlarni brauzerda ketma-ket sinab ko'r.
 2. `npm run build` xatosiz tugasin.
-3. O'zgartirishlarni kichik commitlar bilan `feature/3d-controls-qa` branchiga push qil.
-4. `main` branchiga merge qilma.
+3. Faqat o'tkazilgan testlarni checkbox bilan belgila; topilgan xatolarni alohida yoz.
+4. Natijalarni `feature/3d-end-to-end-qa` branchiga commit va push qil.
+5. `main` branchiga merge qilma.

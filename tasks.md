@@ -261,6 +261,11 @@
 - [x] Soyalar, oyna o'lchami o'zgarishi va restartdan keyingi 3D holatni tekshirish; topilgan muammolarni tuzatish (`src/world/scene.js`)
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
+### Sarvar — To'liq o'yin oqimini regressiya qilish (`feature/3d-end-to-end-qa`)
+- [ ] Boshlashdan g'alaba va mag'lubiyatgacha bo'lgan oqimlarni `docs/TEST_PLAN.md` bo'yicha tekshirish
+- [ ] Item, jumboq, xona almashish va restart muammolarini qayd etish; tuzatishdan oldin teamlead bilan kelishish
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
 ### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
 - [ ] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
 - [ ] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
