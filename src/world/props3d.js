@@ -228,7 +228,7 @@ export function buildLaboratoryProps(scene) {
     animatedSpark = createMesh(
       new THREE.SphereGeometry(0.035, 10, 10),
       new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 2.0 }),
-      { x: x - 0.18, y: y - 0.13, z: z },
+      { x: x - 0.18, y: y - 0.13, z },
       { ...userData, disabled: false }
     );
   }
@@ -411,6 +411,17 @@ export function buildLaboratoryProps(scene) {
     label: "🔐 Xavfsizlik kodini kiritish"
   });
   loadOptionalModel("/models/terminal.glb", securityTerminal, { x: 3.5, y: 0, z: -15 }, { x: 1, y: 1, z: 1 }, { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" });
+
+  createMesh(
+    new THREE.BoxGeometry(2.2, 0.55, 0.12),
+    new THREE.MeshStandardMaterial({
+      color: 0x22c55e,
+      emissive: 0x16a34a,
+      emissiveIntensity: 2.5
+    }),
+    { x: 0, y: 3.65, z: -27.75 },
+    null
+  );
 
   return { interactableMeshes, colliders, hazardZones };
 }
