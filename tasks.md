@@ -267,6 +267,6 @@
 - [ ] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
-- [ ] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
-- [ ] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- [x] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
+- [x] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`

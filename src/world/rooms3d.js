@@ -266,7 +266,9 @@ function addDoor(scene, definition) {
   door.userData = {
     ...definition.metadata,
     collider: doorCollider,
-    originalCollider: doorCollider.clone()
+    originalCollider: doorCollider.clone(),
+    originalPositionY: door.position.y,
+    animationFrameId: null
   };
   definition.colliders.push(door.userData.collider);
 }
@@ -356,13 +358,42 @@ export function open3DDoor(doorMesh) {
   const targetY = doorMesh.position.y + 2.8;
 
   function raiseDoor() {
+    doorMesh.userData.animationFrameId = null;
+    if (doorMesh.userData.isOpen !== true) {
+      return;
+    }
+
     doorMesh.position.y = Math.min(doorMesh.position.y + 0.08, targetY);
     if (doorMesh.position.y < targetY) {
-      requestAnimationFrame(raiseDoor);
+      doorMesh.userData.animationFrameId = requestAnimationFrame(raiseDoor);
     }
   }
 
-  requestAnimationFrame(raiseDoor);
+  doorMesh.userData.animationFrameId = requestAnimationFrame(raiseDoor);
+}
+
+export function reset3DDoor(doorMesh) {
+  if (!doorMesh || !doorMesh.position || !doorMesh.userData) {
+    throw new TypeError("Qayta tiklash uchun 3D eshik mesh'i kerak.");
+  }
+
+  const { collider, originalCollider, animationFrameId } = doorMesh.userData;
+  if (
+    animationFrameId !== null &&
+    typeof animationFrameId !== "undefined" &&
+    typeof cancelAnimationFrame === "function"
+  ) {
+    cancelAnimationFrame(animationFrameId);
+  }
+
+  doorMesh.userData.animationFrameId = null;
+  doorMesh.userData.isOpen = false;
+  if (Number.isFinite(doorMesh.userData.originalPositionY)) {
+    doorMesh.position.y = doorMesh.userData.originalPositionY;
+  }
+  if (collider && originalCollider && typeof collider.copy === "function") {
+    collider.copy(originalCollider);
+  }
 }
 
 export function buildLaboratoryRooms(scene) {

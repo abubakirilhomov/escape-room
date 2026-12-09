@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { getWorldContext } from "./scene.js";
-import { open3DDoor } from "./rooms3d.js";
+import { open3DDoor, reset3DDoor } from "./rooms3d.js";
 
 // ============================================
 // 3D RAYCASTER & INTERACTIONS (Ibrohim — feature/3d-highlight)
@@ -279,7 +279,9 @@ export function reset3DInteractions() {
 
   seenObjects.forEach(function (obj) {
     obj.visible = true;
-    if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
+    if (obj.userData && (obj.userData.actionType === "door" || obj.userData.actionType === "exit")) {
+      reset3DDoor(obj);
+    } else if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
       obj.userData.collider.copy(obj.userData.originalCollider);
     }
   });
