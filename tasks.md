@@ -278,3 +278,17 @@
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
 
 ---
+
+## Stage 13 — Containment Monster Chase (rejalashtirilgan optional extension)
+
+### Sarvar — Monster chase (`feature/monster-chase`)
+
+**Boshlash sharti:** Sarvar `feature/3d-end-to-end-qa` Stage 12 brauzer testlarini yakunlab, teamlead branchni qabul qilgandan keyin.
+
+- [ ] `src/world/monster3d.js`: Three.js primitive geometry bilan maxluq yaratish, oddiy chase update (`deltaSeconds`) va `resetMonster()`.
+- [ ] Mavjud colliders yordamida devor va yopiq eshiklarda to'xtash; yo'l topish uchun pathfinding qo'shmaslik.
+- [ ] `src/main.js`/`src/world/scene.js`: update callback'ga frame vaqtini uzatish; tekkanda `takeDamage(20)` ni 4 soniyalik cooldown bilan chaqirish.
+- [ ] Puzzle ochiq bo'lganda yoki o'yin `won`/`lost` holatida quvishni to'xtatish; restartda maxluqni startga qaytarish.
+- [ ] 6 m ichida rangga bog'liq bo'lmagan, o'qiladigan ogohlantirish ko'rsatish.
+- [ ] `docs/TEST_PLAN.md` dagi monster chase tekshiruvlarini bajarish va `npm run build` ni tekshirish.
+- [ ] Batafsil AI agent prompti: `team/sarvar.md`
