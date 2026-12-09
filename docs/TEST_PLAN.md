@@ -60,3 +60,12 @@ Testing should be performed in the browser. The browser console should remain op
 ## 7. Regression test
 
 After each new stage, replay the previously completed stages. A new feature must not break item collection, navigation, puzzles or restart.
+
+## 8. QA kuzatuvlari (`feature/3d-end-to-end-qa`)
+
+- **Muhit cheklovi:** Ushbu kompyuterda Node.js/`npm` va `node_modules` o'rnatilmagani sababli `npm run dev` (brauzer testi) va `npm run build` bajarilmadi. Yuqoridagi brauzer checkboxlari brauzerda tekshirilgandan keyin belgilanishi uchun `[ ]` holatida qoldirildi.
+- **Node simulyatsiyasi:** `src/main.js` dagi boshlash, inventar (`access_card`), xona navigatsiyasi, terminal jumboqi (`ORION` va 3 xatoda `-15 HP`), simlar mini-o'yini, g'alaba/mag'lubiyat va `restartGame()` oqimlari mock DOM muhitida tekshirildi.
+- **Topilgan aniq nuqsonlar (teamlead bilan kelishish uchun):**
+  1. `index.html` (`140` va `154`-qatorlar): `#sequence-puzzle`, `#sequence-title` va `#sequence-progress` ID lari HTML da ikki marta takrorlangan.
+  2. `src/world/interactions.js` (`280-285`-qatorlar) va `src/world/rooms3d.js` (`351-359`-qatorlar): `reset3DInteractions()` eshik colliderini tiklaydi, ammo `obj.userData.isOpen` va `obj.position.y` ni yopiq holatga qaytarmaydi.
+  3. `src/world/interactions.js` (`199-208`-qatorlar) va `src/main.js` (`687-694`-qatorlar): oldingi xonadagi obyekt/tuzoq bosilganda `inspectObject()` rad etsa ham 3D obyekt `visible = false` bo'lib yashirinib qoladi.
