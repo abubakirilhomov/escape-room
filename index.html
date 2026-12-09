@@ -10,6 +10,9 @@
   <!-- ===== 3D DUNYO (Three.js Canvas) ===== -->
   <canvas id="game-canvas" class="fixed inset-0 z-0 block h-full w-full"></canvas>
 
+  <!-- ===== ZARAR EFFEKTI (Qizil ekran miltillashi) ===== -->
+  <div id="damage-flash" class="hidden fixed inset-0 z-40 pointer-events-none bg-red-600/35"></div>
+
   <!-- ===== IBROHIM / JAHONGIR: 3D Crosshair va Prompt ===== -->
   <div id="crosshair" class="hidden fixed inset-0 z-20 pointer-events-none flex flex-col items-center justify-center">
     <div class="w-2 h-2 rounded-full bg-cyan-300 ring-2 ring-cyan-950/80"></div>
@@ -176,6 +179,16 @@
         <p id="feedback-text" class="text-gray-400 text-sm">
           Maxfiy laboratoriyaga xush kelibsiz...
         </p>
+      </section>
+
+      <section id="minimap-panel" class="bg-gray-900 rounded-lg border border-cyan-700/50 p-4" aria-labelledby="minimap-title">
+        <h3 id="minimap-title" class="text-md font-bold text-cyan-300 mb-3">🗺️ Xarita</h3>
+        <ol class="grid grid-cols-2 gap-2 text-sm">
+          <li data-room="reception" class="rounded-lg border px-3 py-2 text-center transition-colors">Qabulxona</li>
+          <li data-room="research_lab" class="rounded-lg border px-3 py-2 text-center transition-colors">Laboratoriya</li>
+          <li data-room="security_room" class="rounded-lg border px-3 py-2 text-center transition-colors">Xavfsizlik</li>
+          <li data-room="emergency_exit" class="rounded-lg border px-3 py-2 text-center transition-colors">Chiqish</li>
+        </ol>
       </section>
 
     </aside>

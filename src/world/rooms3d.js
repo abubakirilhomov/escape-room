@@ -6,6 +6,9 @@ const WALL_THICKNESS = 0.3;
 const DOOR_WIDTH = 2;
 const STANDARD_DOOR_HEIGHT = 3;
 
+let roomLights = {};
+let roomLightPanels = {};
+
 const roomDefinitions = [
   {
     id: "reception",
@@ -149,6 +152,8 @@ function addRoomSurfaces(scene, room, materials, colliders) {
   const pointLight = new THREE.PointLight(room.lightColor, 4, 18, 2);
   pointLight.position.set(0, ROOM_HEIGHT - 0.35, centerZ);
   scene.add(pointLight);
+  roomLights[room.id] = pointLight;
+  roomLightPanels[room.id] = materials.lightPanel;
   lightPanel.userData.roomId = room.id;
 }
 
@@ -201,8 +206,8 @@ function addPartition(scene, z, materials, colliders, doorDefinition) {
   });
 
   addDoor(scene, {
-    width: DOOR_WIDTH - 0.2,
-    height: STANDARD_DOOR_HEIGHT,
+    width: DOOR_WIDTH - 0.24,
+    height: STANDARD_DOOR_HEIGHT - 0.12,
     z: z,
     meshZ: z,
     materials: materials,
@@ -221,21 +226,22 @@ function addDoorFrame(scene, z, materials, width, height) {
   const frameMaterial = materials.accent;
   const frameWidth = 0.12;
 
+  // Yon ustunlarni eshik teshigi ichki chetiga qo'yamiz (devor bilan Z-fighting bo'lmasligi uchun)
   [-1, 1].forEach(function (side) {
     addBox(
       scene,
-      new THREE.BoxGeometry(frameWidth, height + 0.08, WALL_THICKNESS + 0.08),
+      new THREE.BoxGeometry(frameWidth, height, WALL_THICKNESS + 0.04),
       frameMaterial,
-      { x: side * (width / 2 + frameWidth / 2), y: height / 2, z: z },
+      { x: side * (width / 2 - frameWidth / 2), y: height / 2, z: z },
       null
     );
   });
 
   addBox(
     scene,
-    new THREE.BoxGeometry(width + frameWidth * 2, frameWidth, WALL_THICKNESS + 0.08),
+    new THREE.BoxGeometry(width - frameWidth * 2, frameWidth, WALL_THICKNESS + 0.04),
     frameMaterial,
-    { x: 0, y: height + frameWidth / 2, z: z },
+    { x: 0, y: height - frameWidth / 2, z: z },
     null
   );
 }
@@ -256,9 +262,11 @@ function addDoor(scene, definition) {
     null
   );
 
+  const doorCollider = new THREE.Box3().setFromObject(door);
   door.userData = {
     ...definition.metadata,
-    collider: new THREE.Box3().setFromObject(door)
+    collider: doorCollider,
+    originalCollider: doorCollider.clone()
   };
   definition.colliders.push(door.userData.collider);
 }
@@ -313,11 +321,57 @@ function addExitWall(scene, materials, colliders) {
   addDoorFrame(scene, wallZ, materials, openingWidth, exitDoorHeight);
 }
 
+export function updateRoomsAtmosphere(timeSeconds) {
+  if (!Number.isFinite(timeSeconds)) {
+    throw new TypeError("Atmosfera animatsiyasi uchun vaqt soniya ko'rinishida bo'lishi kerak.");
+  }
+  if (!roomLights.reception || !roomLights.security_room) {
+    throw new Error("Atmosfera animatsiyasidan oldin laboratoriya xonalarini quring.");
+  }
+
+  roomLights.security_room.intensity = 2.2 + Math.sin(timeSeconds * 5);
+  roomLights.reception.intensity = 3.8 + Math.sin(timeSeconds * 2) * 0.2;
+  roomLightPanels.security_room.emissiveIntensity = 1.1 + (Math.sin(timeSeconds * 5) + 1) * 0.65;
+  roomLightPanels.reception.emissiveIntensity = 1.8 + Math.sin(timeSeconds * 2) * 0.25;
+}
+
+export function open3DDoor(doorMesh) {
+  if (!doorMesh || !doorMesh.position || !doorMesh.userData) {
+    throw new TypeError("Ochish uchun 3D eshik mesh'i kerak.");
+  }
+  if (doorMesh.userData.isOpen === true) {
+    return;
+  }
+
+  const collider = doorMesh.userData.collider;
+  if (collider && typeof collider.makeEmpty !== "function") {
+    throw new TypeError("Eshik collideri THREE.Box3 bo'lishi kerak.");
+  }
+
+  doorMesh.userData.isOpen = true;
+  if (collider) {
+    collider.makeEmpty();
+  }
+
+  const targetY = doorMesh.position.y + 2.8;
+
+  function raiseDoor() {
+    doorMesh.position.y = Math.min(doorMesh.position.y + 0.08, targetY);
+    if (doorMesh.position.y < targetY) {
+      requestAnimationFrame(raiseDoor);
+    }
+  }
+
+  requestAnimationFrame(raiseDoor);
+}
+
 export function buildLaboratoryRooms(scene) {
   if (!scene || typeof scene.add !== "function") {
     throw new TypeError("Laboratoriya xonalarini qurish uchun Three.js scene kerak.");
   }
 
+  roomLights = {};
+  roomLightPanels = {};
   const colliders = [];
 
   roomDefinitions.forEach(function (room) {
@@ -397,6 +451,10 @@ export function buildLaboratoryRooms(scene) {
     colliders
   );
   addExitWall(scene, partitionMaterials, colliders);
+
+  scene.onBeforeRender = function () {
+    updateRoomsAtmosphere(performance.now() / 1000);
+  };
 
   return colliders;
 }

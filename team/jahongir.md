@@ -1,17 +1,19 @@
-# 🥋 Jahongir — 3D Minimap (Xarita), Trevoga va Best Time (`localStorage`)
+# 🥋 Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log
 
-> Sening 3D HUD va rangli simlar mini-o'yining `main` ga qo'shildi! 👏 Endi o'yinga PUBG dagi kabi **Minimap (xarita)**, **60s trevoga effekti** va **eng yaxshi vaqtni saqlash (`localStorage` — Stage 8)** ni qo'shasan!
+> Sening Sound Toggle va 3 ta Hint tiziming `main` ga qo'shildi va sen **74 ball** bilan **1-o'rindasan**! 🥇 Endi **Stage 8 — Optional extensions** dan qolgan 2 ta muhim funksiyani qo'shasan (`src/main.js`):
+> 1. **Qiyinchilik darajasi (`Difficulty`):** Start screen da `Oson (30:00)`, `O'rta (20:00)`, `Qiyin (10:00)` tugmalari — tanlangan darajaga qarab taymer vaqti belgilanadi!
+> 2. **Event Log (Harakatlar tarixi):** `#feedback-panel` da oxirgi 5 ta muhim xabar ro'yxati ko'rinib tursin!
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-minimap-timer`
+**Branch:** `feature/difficulty-and-log`
 
-> ⚠️ **Muhim:** `index.html` da faqat `#minimap-panel` ni `#feedback-panel` ostiga qo'sh (boshqalarning sectionlariga tegma!).
+> ⚠️ **Muhim:** `index.html` ga tegmasdan, yangi elementlarni `src/main.js` orqali DOM ga qo'sh! Faqat `src/main.js` va `tasks.md` ni o'zgartir.
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-minimap-timer
+git checkout feature/difficulty-and-log
 ```
 
 ---
@@ -20,34 +22,36 @@ git checkout feature/3d-minimap-timer
 
 ```text
 AGENTS.md, docs/ROADMAP.md va team/jahongir.md ni o'qi.
-Biz feature/3d-minimap-timer branchida ishlayapmiz.
-Faqat index.html (#minimap-panel), src/main.js va tasks.md ni o'zgartir.
+Biz feature/difficulty-and-log branchida ishlayapmiz.
+Faqat src/main.js va tasks.md ni o'zgartir (index.html ga tegma!).
 
-Vazifa:
-1. index.html dagi <aside> ichida #feedback-panel dan keyin #minimap-panel qo'sh:
-   - Sarlavha: "🗺️ Xarita"
-   - 4 ta xona katagi (data-room="reception", "research_lab", "security_room", "emergency_exit"): Qabulxona, Laboratoriya, Xavfsizlik, Chiqish.
-2. src/main.js ga qo'sh:
-   - renderMinimap(): har bir [data-room] katagini tekshirib, joriy gameState.currentRoomId ga mos kelganiga yorqin cyan fon ("bg-cyan-600 text-white border-cyan-300") bersin, qolganlariga oddiy kulrang fon.
-   - moveToRoom() va initializeGame() ichida renderMinimap() chaqir.
-   - renderStatus() da agar gameState.timeLeft <= 60 va status === "playing" bo'lsa, #game-header ga "border-red-500 animate-pulse" klassini qo'shsin, aks holda olib tashlasin.
-   - Best Time (localStorage):
-     - const BEST_TIME_KEY = "escape_room_best_time_seconds";
-     - G'alaba qozonganda (endGame("won")) sarflangan vaqtni hisobla (elapsed = GAME_CONFIG.initialTimeSeconds - gameState.timeLeft). Agar oldingi best time yo'q bo'lsa yoki elapsed < oldingi best bo'lsa localStorage ga saqla.
-     - #ending-message da sarflangan vaqt va eng yaxshi natijani (MM:SS) ko'rsat!
-3. tasks.md da Jahongirning feature/3d-minimap-timer checkboxlarini [x] qil.
-4. npm run build bilan tekshir va feature/3d-minimap-timer branchiga commit & push qil (main ga tegma!).
+Vazifa (src/main.js da):
+1. Qiyinchilik darajasi (Difficulty):
+   - DIFFICULTY_LEVELS obyekti:
+     - easy: { label: "Oson (30:00)", seconds: 1800 }
+     - medium: { label: "O'rta (20:00)", seconds: 1200 }
+     - hard: { label: "Qiyin (10:00)", seconds: 600 }
+   - let currentDifficulty = "easy";
+   - createInitialState() ichida timeLeft: DIFFICULTY_LEVELS[currentDifficulty].seconds bo'lsin.
+   - renderDifficultySelector() funksiyasini yoz: #start-screen ichidagi #start-button dan oldin 3 ta tugmali konteyner (#difficulty-selector) yaratsin; bosilganda currentDifficulty o'zgarib, gameState.timeLeft va renderStatus() yangilansin.
+2. Event Log (So'nggi 5 ta xabar):
+   - let eventLog = []; (initializeGame() ichida eventLog = []; qilib tozala).
+   - renderFeedback(message) chaqirilganda message ni eventLog boshiga qo'sh (unshift) va maksimal 5 ta xabar saqla (slice(0, 5)).
+   - #feedback-panel ichida #event-log (<ul>) yaratib, eventLog dagi xabarlarni (birinchisi yorqin, qolganlari xiraroq) chiqar!
+3. initializeGame() ichida renderDifficultySelector() ni chaqir.
+4. tasks.md da Jahongirning feature/difficulty-and-log checkboxlarini [x] qil.
+5. npm run build bilan tekshir va feature/difficulty-and-log branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
 
 ## 🧪 Tekshirish
-1. `npm run dev` da o'ng panelda 4 xonali **🗺️ Xarita** ko'rinadi va xona o'zgarganda rang o'zgaradi.
-2. G'alaba ekranida sarflangan vaqt va Best Time chiqadi.
+1. `npm run dev` da Start ekranda `Oson (30:00)`, `O'rta (20:00)`, `Qiyin (10:00)` tugmalari ko'rinadi; `Qiyin` ni tanlab o'yinni boshlaganda taymer `10:00` dan boshlanadi!
+2. Harakatlar qilganda **📋 Log** panelida oxirgi 5 ta xabar tarixi ko'rinib turadi.
 3. `npm run build` xatosiz o'tsin.
 4. Commit va push:
    ```bash
-   git add index.html src/main.js tasks.md
-   git commit -m "feat(3d): 3D minimap, oxirgi 60s trevoga va Best Time (localStorage) qo'shildi"
-   git push origin feature/3d-minimap-timer
+   git add src/main.js tasks.md
+   git commit -m "Stage 8: difficulty darajalari va event log tizimi qo'shildi"
+   git push origin feature/difficulty-and-log
    ```

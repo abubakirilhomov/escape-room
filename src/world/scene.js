@@ -2,25 +2,37 @@ import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 // ============================================
-// 3D SCENE ENGINE (Sarvar — feature/3d-flashlight)
+// 3D SCENE ENGINE (Sarvar — feature/3d-zoom-shadows)
 // ============================================
 
 const SCENE_CONFIG = {
   eyeHeight: 1.6,
+  crouchHeight: 1.0,
   startX: 0,
   startZ: 5,
+  defaultFov: 75,
+  zoomFov: 42,
+  zoomSpeed: 10,
   walkSpeed: 4.5,
   sprintSpeed: 7.5,
+  crouchSpeed: 2.5,
   walkBobSpeed: 9,
   sprintBobSpeed: 14,
   bobAmplitude: 0.045,
   bobReturnSpeed: 10,
+  walkStepInterval: 0.45,
+  sprintStepInterval: 0.28,
+  footstepStartFreq: 95,
+  footstepEndFreq: 45,
+  footstepDuration: 0.06,
+  footstepGain: 0.04,
   flashlightColor: 0xe0f2fe,
   flashlightIntensity: 4.5,
   flashlightDistance: 18,
   flashlightAngle: Math.PI / 6,
   flashlightPenumbra: 0.45,
   flashlightDecay: 1.2,
+  ceilingThresholdY: 3.8,
   playerRadius: 0.4,
   playerMinY: 0.2,
   playerMaxY: 1.8,
@@ -32,11 +44,15 @@ let camera = null;
 let renderer = null;
 let controls = null;
 let flashlight = null;
+let footstepAudioContext = null;
 let colliders = [];
 let isInitialized = false;
 let isSprinting = false;
+let isCrouching = false;
+let isZooming = false;
 let isFlashlightOn = true;
 let bobTimer = 0;
+let footstepCooldown = 0;
 
 const movementState = {
   forward: false,
@@ -57,9 +73,49 @@ function resetMovementState() {
   movementState.left = false;
   movementState.right = false;
   isSprinting = false;
+  isZooming = false;
+  footstepCooldown = 0;
 }
 
-function handleKeyChange(eventCode, isPressed) {
+// Web Audio API orqali qisqa past chastotali qadam ovozini chaladi
+function playFootstepSound() {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    return;
+  }
+
+  try {
+    if (!footstepAudioContext) {
+      footstepAudioContext = new AudioContextConstructor();
+    }
+
+    if (footstepAudioContext.state === "suspended") {
+      footstepAudioContext.resume().catch(function () {});
+    }
+
+    const oscillator = footstepAudioContext.createOscillator();
+    const gainNode = footstepAudioContext.createGain();
+    const startTime = footstepAudioContext.currentTime;
+    const endTime = startTime + SCENE_CONFIG.footstepDuration;
+
+    oscillator.type = "triangle";
+    oscillator.frequency.setValueAtTime(SCENE_CONFIG.footstepStartFreq, startTime);
+    oscillator.frequency.exponentialRampToValueAtTime(SCENE_CONFIG.footstepEndFreq, endTime);
+
+    gainNode.gain.setValueAtTime(SCENE_CONFIG.footstepGain, startTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+    oscillator.connect(gainNode);
+    gainNode.connect(footstepAudioContext.destination);
+
+    oscillator.start(startTime);
+    oscillator.stop(endTime);
+  } catch (error) {
+    console.warn("Qadam ovozini chalishda xatolik:", error);
+  }
+}
+
+function handleKeyChange(eventCode, isPressed, isRepeat = false) {
   if (eventCode === "KeyW" || eventCode === "ArrowUp") {
     movementState.forward = isPressed;
   } else if (eventCode === "KeyS" || eventCode === "ArrowDown") {
@@ -70,6 +126,10 @@ function handleKeyChange(eventCode, isPressed) {
     movementState.right = isPressed;
   } else if (eventCode === "ShiftLeft" || eventCode === "ShiftRight") {
     isSprinting = isPressed;
+  } else if (eventCode === "KeyC" && isPressed && !isRepeat) {
+    isCrouching = !isCrouching;
+  } else if (eventCode === "KeyZ" && isPressed && !isRepeat) {
+    isZooming = !isZooming;
   }
 }
 
@@ -97,23 +157,26 @@ function collidesAt(targetX, targetZ) {
   return false;
 }
 
-// Yurish paytida kamera tebranishini (head bobbing) va to'xtaganda silliq qaytishni boshqaradi
+// Yurish paytida kamera tebranishini (head bobbing), o'tirish balandligini va silliq qaytishni boshqaradi
 function updateHeadBobbing(deltaSeconds, isMoving) {
   if (!camera) {
     return;
   }
 
+  const targetHeight = isCrouching ? SCENE_CONFIG.crouchHeight : SCENE_CONFIG.eyeHeight;
+
   if (controls && controls.isLocked === true && isMoving) {
-    const bobSpeed = isSprinting ? SCENE_CONFIG.sprintBobSpeed : SCENE_CONFIG.walkBobSpeed;
+    const effectiveSprint = isSprinting && !isCrouching;
+    const bobSpeed = effectiveSprint ? SCENE_CONFIG.sprintBobSpeed : SCENE_CONFIG.walkBobSpeed;
     bobTimer += deltaSeconds * bobSpeed;
-    camera.position.y = SCENE_CONFIG.eyeHeight + Math.sin(bobTimer) * SCENE_CONFIG.bobAmplitude;
+    camera.position.y = targetHeight + Math.sin(bobTimer) * SCENE_CONFIG.bobAmplitude;
   } else {
     const returnFactor = Math.min(1, deltaSeconds * SCENE_CONFIG.bobReturnSpeed);
-    camera.position.y += (SCENE_CONFIG.eyeHeight - camera.position.y) * returnFactor;
+    camera.position.y += (targetHeight - camera.position.y) * returnFactor;
   }
 }
 
-// Qulflangan rejimda WASD + Shift bo'yicha kamerani harakatlantiradi
+// Qulflangan rejimda WASD + Shift + Crouch bo'yicha kamerani harakatlantiradi
 function updatePlayerMovement(deltaSeconds) {
   if (!camera) {
     return;
@@ -124,8 +187,19 @@ function updatePlayerMovement(deltaSeconds) {
   const isMoving = forwardInput !== 0 || rightInput !== 0;
 
   if (!controls || controls.isLocked !== true || !isMoving) {
+    footstepCooldown = 0;
     updateHeadBobbing(deltaSeconds, false);
     return;
+  }
+
+  const effectiveSprint = isSprinting && !isCrouching;
+
+  footstepCooldown -= deltaSeconds;
+  if (footstepCooldown <= 0) {
+    playFootstepSound();
+    footstepCooldown = effectiveSprint
+      ? SCENE_CONFIG.sprintStepInterval
+      : SCENE_CONFIG.walkStepInterval;
   }
 
   const forwardVector = new THREE.Vector3();
@@ -148,7 +222,13 @@ function updatePlayerMovement(deltaSeconds) {
     moveDirection.normalize();
   }
 
-  const currentSpeed = isSprinting ? SCENE_CONFIG.sprintSpeed : SCENE_CONFIG.walkSpeed;
+  let currentSpeed = SCENE_CONFIG.walkSpeed;
+  if (isCrouching) {
+    currentSpeed = SCENE_CONFIG.crouchSpeed;
+  } else if (effectiveSprint) {
+    currentSpeed = SCENE_CONFIG.sprintSpeed;
+  }
+
   const stepDistance = currentSpeed * deltaSeconds;
   const nextX = camera.position.x + moveDirection.x * stepDistance;
   if (!collidesAt(nextX, camera.position.z)) {
@@ -161,6 +241,62 @@ function updatePlayerMovement(deltaSeconds) {
   }
 
   updateHeadBobbing(deltaSeconds, true);
+}
+
+// Z tugmasi bosilganda kamera FOV qiymatini silliq yaqinlashtiradi yoki asl holiga qaytaradi
+function updateCameraZoom(deltaSeconds) {
+  if (!camera) {
+    return;
+  }
+
+  const targetFov = isZooming ? SCENE_CONFIG.zoomFov : SCENE_CONFIG.defaultFov;
+  if (Math.abs(camera.fov - targetFov) < 0.01) {
+    if (camera.fov !== targetFov) {
+      camera.fov = targetFov;
+      camera.updateProjectionMatrix();
+    }
+    return;
+  }
+
+  const zoomFactor = Math.min(1, deltaSeconds * SCENE_CONFIG.zoomSpeed);
+  camera.fov += (targetFov - camera.fov) * zoomFactor;
+  camera.updateProjectionMatrix();
+}
+
+// Sahnadagi barcha 3D obyektlarga soya qabul qilish va tashlash xususiyatini beradi
+function enableSceneShadows(targetScene) {
+  if (!targetScene || typeof targetScene.traverse !== "function") {
+    return;
+  }
+
+  targetScene.traverse(function (child) {
+    if (!child || !child.isMesh) {
+      return;
+    }
+
+    child.receiveShadow = true;
+    const isFloorOrCeiling =
+      child.parent === targetScene &&
+      (child.position.y < 0 || child.position.y > SCENE_CONFIG.ceilingThresholdY);
+    if (!isFloorOrCeiling) {
+      child.castShadow = true;
+    }
+  });
+}
+
+// Restart bosilganda o'yinchi pozitsiyasini va holatini boshlang'ich nuqtaga qaytaradi
+export function resetPlayerPosition() {
+  isCrouching = false;
+  isZooming = false;
+  bobTimer = 0;
+  resetMovementState();
+
+  if (camera) {
+    camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
+    camera.rotation.set(0, 0, 0);
+    camera.fov = SCENE_CONFIG.defaultFov;
+    camera.updateProjectionMatrix();
+  }
 }
 
 export function getWorldContext() {
@@ -182,7 +318,7 @@ export function init3DScene(options = {}) {
   scene.fog = new THREE.FogExp2(0x030712, 0.045);
 
   camera = new THREE.PerspectiveCamera(
-    75,
+    SCENE_CONFIG.defaultFov,
     window.innerWidth / window.innerHeight,
     0.1,
     100
@@ -201,6 +337,12 @@ export function init3DScene(options = {}) {
   flashlight.position.set(0, 0, 0);
   flashlight.target.position.set(0, 0, -1);
   flashlight.visible = isFlashlightOn;
+  flashlight.castShadow = true;
+  if (flashlight.shadow && flashlight.shadow.mapSize) {
+    flashlight.shadow.mapSize.width = 1024;
+    flashlight.shadow.mapSize.height = 1024;
+    flashlight.shadow.bias = -0.0005;
+  }
   camera.add(flashlight);
   camera.add(flashlight.target);
 
@@ -232,7 +374,7 @@ export function init3DScene(options = {}) {
       return;
     }
 
-    handleKeyChange(event.code, true);
+    handleKeyChange(event.code, true, Boolean(event.repeat));
   });
 
   window.addEventListener("keyup", function (event) {
@@ -244,6 +386,10 @@ export function init3DScene(options = {}) {
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
+  if (renderer.shadowMap) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
 
   const ambientLight = new THREE.AmbientLight(0x99d5ff, 0.7);
   scene.add(ambientLight);
@@ -260,6 +406,8 @@ export function init3DScene(options = {}) {
     options.onReady({ scene, camera, renderer, controls, setColliders });
   }
 
+  enableSceneShadows(scene);
+
   window.addEventListener("resize", function () {
     if (!camera || !renderer) {
       return;
@@ -275,6 +423,7 @@ export function init3DScene(options = {}) {
     requestAnimationFrame(animate);
     const delta = Math.min(clock.getDelta(), SCENE_CONFIG.maxDeltaSeconds);
     updatePlayerMovement(delta);
+    updateCameraZoom(delta);
     if (typeof options.onUpdate === "function") {
       options.onUpdate();
     }

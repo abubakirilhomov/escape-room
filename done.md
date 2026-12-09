@@ -1,5 +1,18 @@
 # Bajarilgan ishlar
 
+## Stage 10 va 11 — 3D atmosfera, kamera va soyalar — 2026-12-08
+
+- [x] **Anisaxon** (`feature/3d-atmosphere`, `f1e3bdc`) — Reception/Security Room chiroq animatsiyalari va `open3DDoor()` qo'shildi; `main` ga toza birlashdi.
+- [x] `open3DDoor()` muvaffaqiyatli yo'lak eshigi interactionidan chaqiriladigan qilindi; eshik ko'tariladi, collideri esa animatsiya boshlanishida bo'shatiladi.
+- [x] **Sarvar** (`feature/3d-zoom-shadows`, `dcab356`) — `Z` kamera zoomi, projection reseti va shadow map sozlamalari qo'shildi; `main` ga toza birlashdi.
+- [x] `npm run build` muvaffaqiyatli tugadi. Vite faqat bundle size bo'yicha 500 kB ogohlantirishini chiqardi.
+- [ ] Interaktiv browser playtest — browser host mavjud bo'lmagani sababli o'tkazilmadi; Stage 12 vazifalariga kiritildi.
+
+### Keyingi vazifalar
+
+- [ ] **Sarvar** — `feature/3d-controls-qa`: Roadmap Stage 7 bo'yicha boshqaruv, kamera, soyalar va restart regressiyasi.
+- [ ] **Anisaxon** — `feature/3d-atmosphere-qa`: chiroqlar, 3 yo'lak eshigi, collider va restart regressiyasi.
+
 ## Documentation arxitekturasi — 2026-11-23
 
 **Maqsad:** Loyiha dokumentatsiyasini Vite + Tailwind CSS v4 stackiga moslashtirish.
@@ -108,3 +121,10 @@
 - [x] **Sarvar** (`feature/3d-camera-fx`) — `Shift` bilan sprint va `Math.sin` head bobbing kamera effekti (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Ibrohim** (`feature/3d-interactions`) — `THREE.Raycaster`, `[E]` prompt, `E` / click bilan 3D obyektlarni olish va eshik ochish (`src/world/interactions.js`) qo'shildi va `main` ga birlashtirildi
 - [x] **Sarvar** (`feature/3d-flashlight`) — `THREE.SpotLight` 3D fonar va `F` tugmasi (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Sarvar** (`feature/3d-footsteps`) — Web Audio `playFootstepSound()` yurish va sprint qadam ovozlari (`src/world/scene.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Jahongir** (`feature/3d-minimap-timer`) — 4 xonali `#minimap-panel`, oxirgi 60s trevoga effekti va `localStorage` Best Time qo'shildi va `main` ga birlashtirildi
+- [x] **Ibrohim** (`feature/3d-highlight`) — Nishon ostidagi obyektni yoritish (`setHighlight`) va olingan buyumni 3D sahnadan yashirish qo'shildi va `main` ga birlashtirildi
+- [x] **Sarvar** (`feature/3d-crouch-restart`) — `C` tugmasi bilan o'tirish (Crouch) va `resetPlayerPosition()` qo'shildi va `main` ga birlashtirildi
+- [x] **QA Bug Fix (4 ta):** Eshik Z-fighting tuzatildi, Haqiqiy 3D Erlenmeyer kolbasi + proximity tuzoq, `#damage-flash` qizil ekran effekti va to'liq 3D `restartGame()` reseti qo'shildi
+- [x] **Jahongir** (`feature/3d-sound-and-hint`) — `#sound-toggle-btn` va cheklangan 3 ta `#hint-btn` tizimi (`src/main.js`) qo'shildi va `main` ga birlashtirildi
+- [x] **Abdurahmon** (`feature/3d-gltf-models`) — `GLTFLoader` (`.glb` modellar + fallback) va `updatePropsAnimation()` (`src/world/props3d.js`) qo'shildi va `main` ga birlashtirildi
