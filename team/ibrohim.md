@@ -9,6 +9,8 @@
 
 **Branch:** `feature/3d-inspect-ui`
 
+**Boshlash sharti:** Anisaxon Stage 12 eshik regressionini yakunlab, `src/world/interactions.js` o'zgarishlari teamlead tomonidan qabul qilingach. Joriy remote branch `main`dan ortda; teamlead topshirig'i bilan eng yangi `main`ga fast-forward yangilab ol, force push yoki history rewrite qilma. Agar branchni xavfsiz yangilashda konflikt chiqsa, to'xta va teamleadga xabar ber.
+
 > ⚠️ **Muhim:** Faqat `src/world/interactions.js` va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:

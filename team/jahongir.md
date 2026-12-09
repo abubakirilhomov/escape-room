@@ -6,6 +6,8 @@
 
 **Branch:** `feature/difficulty-log-qa`
 
+**Joriy holat:** Bu branch remote'da hali mavjud emas. Eng yangi `main`dan quyidagi branchni yaratib, Stage 12 manual regressiyasini bajar; boshqa kod fayllarini o'zgartirma.
+
 Faqat `tasks.md` ni o'zgartir. Test natijalari yoki kamchiliklarni teamlead bilan kelishmasdan kodga tuzatish kiritma.
 
 ```bash

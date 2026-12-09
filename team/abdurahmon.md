@@ -9,14 +9,16 @@
 
 **Branch:** `feature/3d-lab-details`
 
+**Joriy holat:** Vazifa commitlari `origin/feature/3d-lab-details` ga push qilingan (`5f9b8a3`); branch `main`dan 3 commit oldinda va hali merge qilinmagan. Yangi ish boshlashdan oldin `npm run build` va brauzer checklistini yakunla, natijani taskda qayd et va teamlead review'iga yubor.
+
 > ⚠️ **Muhim:** Faqat `src/world/props3d.js` va `tasks.md` ni o'zgartir!
 
-Ishni faqat `feature/3d-lab-details` branchida olib bor. Oxirgi push `feature/3d-gltf-models` ga tushgan, ammo bu eski vazifa branchi; `origin/feature/3d-lab-details` esa `main` dan 10 commit ortda. Pushdan oldin teamlead ko'rsatmasi bilan aktiv branchni yangila:
+Ishni faqat `feature/3d-lab-details` branchida olib bor. Branchni yangilash uchun avval teamlead bilan kelish; u so'ragandagina eng yangi `main`ni olib kir:
 ```bash
 git fetch origin
 git checkout feature/3d-lab-details
 git pull origin feature/3d-lab-details
-git pull origin main
+git pull origin main  # faqat teamlead branchni yangilashni so'ragach
 ```
 
 Konflikt chiqsa force push qilma. To'g'ri kodni saqlab, markerlarni olib tashla va teamleadga tekshirtir; keyin commit va push qil.
