@@ -35,6 +35,7 @@ let listenersAttached = false;
 let highlightedMesh = null;
 let originalEmissiveIntensity = 0;
 let originalEmissiveHex = null;
+let crosshairPulseTimeout = null;
 
 function isObjectVisible(object) {
   let current = object;
@@ -80,25 +81,58 @@ function findTargetObject() {
       continue;
     }
     // Birinchi ko'rinib turgan sirt devor yoki oddiy mebel bo'lsa, orqasidagi obyektga o'tmaymiz
-    return findInteractableAncestor(hitObject, worldScene);
+    const targetObject = findInteractableAncestor(hitObject, worldScene);
+    if (targetObject) {
+      return { object: targetObject, distance: intersections[i].distance };
+    }
   }
 
   return null;
 }
 
-function renderInteractionPrompt(targetObject) {
+function renderInteractionPrompt(target, handlers) {
   const promptElement = document.querySelector("#interaction-prompt");
   if (!promptElement) {
     return;
   }
 
-  if (targetObject) {
-    const label = (targetObject.userData && targetObject.userData.label) || "Tekshirish";
-    promptElement.textContent = "[E] " + label;
+  if (target) {
+    const targetObject = target.object;
+    const userData = targetObject.userData || {};
+    const label = userData.label || "Tekshirish";
+    const distanceText = target.distance.toFixed(1);
+    let doorIndicator = "";
+
+    if (userData.actionType === "door") {
+      const isOpen = typeof userData.isOpen === "boolean"
+        ? userData.isOpen
+        : typeof handlers.canEnterRoom === "function"
+          ? handlers.canEnterRoom(userData.targetRoomId)
+          : false;
+      doorIndicator = isOpen ? "🔓 " : "🔒 ";
+    }
+
+    promptElement.textContent = "[E] " + doorIndicator + label + " (" + distanceText + "m)";
     promptElement.classList.remove("hidden");
   } else {
     promptElement.classList.add("hidden");
   }
+}
+
+function pulseCrosshair() {
+  const crosshair = document.querySelector("#crosshair");
+  if (!crosshair) {
+    return;
+  }
+
+  crosshair.classList.add("scale-150", "text-amber-300");
+  if (crosshairPulseTimeout !== null) {
+    window.clearTimeout(crosshairPulseTimeout);
+  }
+  crosshairPulseTimeout = window.setTimeout(function () {
+    crosshair.classList.remove("scale-150", "text-amber-300");
+    crosshairPulseTimeout = null;
+  }, 150);
 }
 
 function setHighlight(targetObject) {
@@ -196,7 +230,14 @@ function triggerActiveInteraction() {
     return;
   }
 
+  pulseCrosshair();
+
   const userData = activeObject.userData || {};
+
+  if (userData.actionType === "door") {
+    userData.isOpen = typeof activeHandlers.canEnterRoom === "function"
+      && activeHandlers.canEnterRoom(userData.targetRoomId);
+  }
 
   if (userData.objectId) {
     if (typeof activeHandlers.inspectObject === "function") {
@@ -240,6 +281,9 @@ function attachInteractionListeners() {
 
   window.addEventListener("keydown", function (event) {
     if (event.code === "KeyE" && !event.repeat) {
+      if (document.pointerLockElement && activeObject) {
+        pulseCrosshair();
+      }
       triggerActiveInteraction();
     }
   });
@@ -260,6 +304,10 @@ export function reset3DInteractions() {
   setHighlight(null);
   activeObject = null;
   renderInteractionPrompt(null);
+  if (crosshairPulseTimeout !== null) {
+    window.clearTimeout(crosshairPulseTimeout);
+    crosshairPulseTimeout = null;
+  }
 
   const worldContext = getWorldContext();
   const rootScene = worldContext && worldContext.scene;
@@ -297,8 +345,13 @@ export function init3DInteractions(camera, interactableMeshes, handlers) {
   attachInteractionListeners();
 
   return function updateInteractions() {
-    activeObject = findTargetObject();
+    const target = findTargetObject();
+    activeObject = target ? target.object : null;
+    if (activeObject && activeObject.userData.actionType === "door") {
+      activeObject.userData.isOpen = typeof activeHandlers.canEnterRoom === "function"
+        && activeHandlers.canEnterRoom(activeObject.userData.targetRoomId);
+    }
     setHighlight(activeObject);
-    renderInteractionPrompt(activeObject);
+    renderInteractionPrompt(target, activeHandlers);
   };
 }
