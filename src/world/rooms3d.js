@@ -374,6 +374,31 @@ export function open3DDoor(doorMesh) {
   doorMesh.userData.openAnimationFrameId = requestAnimationFrame(raiseDoor);
 }
 
+export function reset3DDoor(doorMesh) {
+  if (!doorMesh || !doorMesh.position || !doorMesh.userData) {
+    throw new TypeError("Qayta tiklash uchun 3D eshik mesh'i kerak.");
+  }
+
+  const { collider, originalCollider, openAnimationFrameId } = doorMesh.userData;
+  if (
+    openAnimationFrameId !== null &&
+    typeof openAnimationFrameId !== "undefined" &&
+    typeof cancelAnimationFrame === "function"
+  ) {
+    cancelAnimationFrame(openAnimationFrameId);
+  }
+
+  doorMesh.userData.openAnimationFrameId = null;
+  doorMesh.userData.isOpen = false;
+  if (Number.isFinite(doorMesh.userData.originalPositionY)) {
+    doorMesh.position.y = doorMesh.userData.originalPositionY;
+    doorMesh.updateMatrixWorld(true);
+  }
+  if (collider && originalCollider && typeof collider.copy === "function") {
+    collider.copy(originalCollider);
+  }
+}
+
 export function buildLaboratoryRooms(scene) {
   if (!scene || typeof scene.add !== "function") {
     throw new TypeError("Laboratoriya xonalarini qurish uchun Three.js scene kerak.");

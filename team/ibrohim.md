@@ -1,5 +1,7 @@
 # 🏟️ Ibrohim — 3D Masofa Ko'rsatkichi va Eshik Qulfi Indikatori
 
+> Ushbu sprintdagi Stage 11 Inspect UI vazifasi Anisaxonga qayta taqsimlandi. Yangi vazifa berilmaguncha `feature/3d-inspect-ui` branchiga o'zgartirish kiritma.
+
 > Sening Highlight va olingan buyumlarni yashirish ishing `main` ga qo'shildi! 🔥 Endi **Stage 11** da o'yinchiga 3D nishon (`+`) orqali yanada aniqroq ma'lumot beramiz (`src/world/interactions.js`):
 > 1. **Masofa ko'rsatkichi:** Nishon biror obyektga qaraganda `[E] Access Card ni olish (1.8m)` ko'rinishida masofani ko'rsatish!
 > 2. **Eshik qulfi indikatori:** Qulflangan eshiklarda `🔒`, ochiq/ochiladigan eshiklarda `🔓` belgisini ko'rsatish.
