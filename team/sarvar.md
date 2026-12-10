@@ -42,7 +42,7 @@ o'zgartirma. `npm run build` ni bajar, keyin test natijalarini commit va push qi
 
 ## Keyingi vazifa — Stage 13 Monster Chase
 
-**Boshlash sharti:** Stage 12 end-to-end QA brauzer tekshiruvlari qabul qilingach.
+**Boshlash sharti:** Stage 12 E2E browser QA va Difficulty/Event Log regression testlari ikkalasi ham teamlead tomonidan qabul qilingach.
 
 **Branch:** `feature/monster-chase`
 
@@ -72,8 +72,8 @@ Laboratoriyada player ortidan quvadigan bitta maxluq qo'sh. Kodni yangi `src/wor
 AGENTS.md, docs/ROADMAP.md, docs/GAME_DESIGN.md, docs/DATA_MODEL.md,
 docs/ARCHITECTURE.md, docs/TEST_PLAN.md va team/sarvar.md ni o'qi.
 
-Stage 13 / feature/monster-chase vazifasi faqat Stage 12 brauzer QA qabul
-qilingandan keyin boshlanadi. Rejadagi monster chase'ni kichik bo'laklarda
+Stage 13 / feature/monster-chase vazifasi faqat Stage 12 E2E va Difficulty/Event Log
+QA testlari qabul qilingandan keyin boshlanadi. Rejadagi monster chase'ni kichik bo'laklarda
 amalga oshir: oddiy funksiya, vector harakati va mavjud colliderlar; pathfinding,
 class, yangi dependency yoki qurol/combat tizimi qo'shma. O'yinchi health'ini
 bevosita o'zgartirma — faqat main.js dagi takeDamage(20) ni chaqir. G'alaba,
