@@ -83,3 +83,13 @@ After each new stage, replay the previously completed stages. A new feature must
 - [ ] Chase pauses while a puzzle is open and stops after victory or defeat.
 - [ ] Restart returns the monster behind the starting position and clears the damage cooldown.
 - [ ] No new console errors; `npm run build` passes.
+
+## 10. Stage 11 Inspect UI manual QA
+
+- [ ] Looking at an interactable object shows its label and distance in meters.
+- [ ] A locked door shows `🔒`; an accessible door shows `🔓`.
+- [ ] Interacting with a locked door does not start the opening animation.
+- [ ] Interacting with an accessible door opens it and allows passage.
+- [ ] Pressing `E` on an interactable object briefly pulses the crosshair.
+- [ ] Rejected room-object interactions do not hide the object; restart restores doors.
+- [ ] No new browser console errors.

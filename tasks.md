@@ -5,12 +5,12 @@
 | Egasi | Vazifa / branch | Hozirgi holat | Keyingi qadam |
 |---|---|---|---|
 | Abdurahmon | Stage 11 lab details / `feature/3d-lab-details` | Push qilingan (`e876e99`); feature main'ga kirmagan | EXIT yozuvini qo'shish; outlet yashirilganda uchqun animatsiyasini o'chirish; build va browser QA |
-| Ibrohim | Stage 11 Inspect UI / `feature/3d-inspect-ui-fix` | Eski branchda 2 commit push qilingan (`787d652`); build o'tgan, door-state bug bor | Eng yangi main'dan continuation branch ochib, `isOpen` indikatorini animatsiya holatidan ajratish |
+| Ibrohim | Stage 11 Inspect UI / `feature/3d-inspect-ui` | Kod main'ga qo'shildi (`7036740`); build o'tdi, browser QA ochiq | `docs/TEST_PLAN.md` dagi masofa, lock/unlock, eshik animatsiyasi va crosshair testlarini o'tkazish |
 | Jahongir | Stage 12 Difficulty/Event Log QA / `feature/difficulty-log-qa` | Remote branch yo'q | Eng yangi main'dan branch yaratib, browser regression va build natijasini qayd etish |
 | Sarvar | Stage 12 E2E QA / `feature/3d-end-to-end-qa` | Branch main bilan bir xil; browser checkboxlari ochiq | E2E browser QA'ni yakunlash; keyin Stage 13 Monster Chase |
 | Anisaxon | Stage 12 Atmosphere/Door QA / `feature/3d-atmosphere-qa` | Qabul qilinib main'ga qo'shilgan | Hozircha qo'shimcha vazifa yo'q |
 
-**Tartib:** Ibrohim avval `interactions.js` dagi Inspect UI va door-state bugni tuzatadi. Abdurahmon props/sign ishini parallel boshlashi mumkin, lekin `interactions.js` dagi spark-disable qismini Ibrohimning branchi qabul qilingandan keyin oladi. Jahongir Difficulty/Event Log QA'ni alohida branchda bajaradi. Sarvar integratsiyadan keyin E2E browser QA'ni yakunlaydi. Stage 13 Monster Chase Stage 12 QA qabul qilingandan keyin boshlanadi.
+**Tartib:** Ibrohimning Inspect UI kodi `main`ga kirdi; u browser QA'ni yakunlaydi. Abdurahmon props/sign ishini va `interactions.js` dagi spark-disable hookni o'z branchida bajarishi mumkin. Jahongir Difficulty/Event Log QA'ni alohida branchda bajaradi. Sarvar integratsiyadan keyin E2E browser QA'ni yakunlaydi. Stage 13 Monster Chase Stage 12 QA qabul qilingandan keyin boshlanadi.
 
 ## Stage 0 — Project foundation ✅ TAYYOR
 
@@ -248,10 +248,11 @@
 - [x] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
+### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`) — kod merge qilindi
 - [x] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
 - [x] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
 - [x] Door `isOpen` holatini kirish ruxsati indikatoridan ajratish; faqat kirish ruxsati bo'lganda eshik animatsiyasini ochish (`src/world/interactions.js`)
+- [ ] `docs/TEST_PLAN.md` dagi Inspect UI manual browser QA'ni bajarish
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
