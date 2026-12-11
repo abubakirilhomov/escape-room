@@ -431,7 +431,7 @@ export function init3DScene(options = {}) {
     updatePlayerMovement(delta);
     updateCameraZoom(delta);
     if (typeof options.onUpdate === "function") {
-      options.onUpdate();
+      options.onUpdate(delta);
     }
     renderer.render(scene, camera);
   }

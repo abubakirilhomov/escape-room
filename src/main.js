@@ -3,6 +3,7 @@ import { init3DScene, resetPlayerPosition } from "./world/scene.js";
 import { buildLaboratoryRooms } from "./world/rooms3d.js";
 import { buildLaboratoryProps, updatePropsAnimation } from "./world/props3d.js";
 import { init3DInteractions, hide3DObjectById, reset3DInteractions } from "./world/interactions.js";
+import { createMonster, updateMonster, resetMonster } from "./world/monster3d.js";
 
 // ============================================
 // ESCAPE ROOM: SECRET LABORATORY
@@ -983,6 +984,43 @@ function updatePointerLockHint() {
   hintElement.classList.toggle("hidden", !shouldShow);
 }
 
+// Maxluq yaqinlashganda rangga bog'liq bo'lmagan matnli ogohlantirishni ko'rsatadi
+function renderMonsterWarning(isVisible, distance) {
+  const warningElement = document.querySelector("#monster-warning");
+  if (!warningElement) {
+    return;
+  }
+
+  const shouldShow = Boolean(isVisible) && gameState.status === "playing";
+  warningElement.classList.toggle("hidden", !shouldShow);
+  if (shouldShow && Number.isFinite(distance)) {
+    warningElement.textContent = "⚠️ XAVF: Maxluq " + distance.toFixed(1) + " m masofada! Yuguring!";
+  }
+}
+
+// Jumboq oynasi ochiq yoki kiritish maydoni faol bo'lganda maxluq quvishini to'xtatib turadi
+function isMonsterChasePaused() {
+  if (gameState.status !== "playing") {
+    return true;
+  }
+
+  const puzzleBox = document.querySelector("#puzzle-box");
+  const sequencePuzzle = document.querySelector("#sequence-puzzle");
+  const puzzleInput = document.querySelector("#puzzle-input");
+  const isPuzzleBoxVisible = Boolean(puzzleBox && !puzzleBox.classList.contains("hidden"));
+  const isSequenceVisible = Boolean(sequencePuzzle && !sequencePuzzle.classList.contains("hidden"));
+
+  if (puzzleInput && document.activeElement === puzzleInput) {
+    return true;
+  }
+
+  if ((isPuzzleBoxVisible || isSequenceVisible) && !document.pointerLockElement) {
+    return true;
+  }
+
+  return false;
+}
+
 // O'yinni bir marta tugatadi va yakuniy oynani ko'rsatadi
 function endGame(resultStatus) {
   if (resultStatus !== "won" && resultStatus !== "lost") {
@@ -1033,6 +1071,7 @@ function endGame(resultStatus) {
   }
 
   gameState.status = resultStatus;
+  renderMonsterWarning(false, Infinity);
   renderStatus();
   endingSection.classList.remove("hidden");
   updatePointerLockHint();
@@ -1045,6 +1084,7 @@ function restartGame() {
   }
   resetPlayerPosition();
   reset3DInteractions();
+  resetMonster();
   initializeGame();
   startTimer();
   updatePointerLockHint();
@@ -1053,6 +1093,7 @@ function restartGame() {
 // O'yinni boshlang'ich holatda ishga tushiradi
 function initializeGame() {
   stopTimer();
+  renderMonsterWarning(false, Infinity);
   eventLog = [];
   gameState = createInitialState();
   wrongAttempts = 0;
@@ -1106,6 +1147,7 @@ function startGame() {
 
   let updateInteractions = null;
   let activeHazardZones = [];
+  let activeColliders = [];
   let activeWorldCamera = null;
 
   init3DScene({
@@ -1118,6 +1160,12 @@ function startGame() {
         : (propsResult && propsResult.interactableMeshes) || [];
       const propColliders = (propsResult && propsResult.colliders) || [];
       activeHazardZones = (propsResult && propsResult.hazardZones) || [];
+      activeColliders = [
+        ...(Array.isArray(wallColliders) ? wallColliders : []),
+        ...propColliders
+      ];
+
+      createMonster(ctx.scene);
 
       updateInteractions = init3DInteractions(ctx.camera, interactableMeshes, {
         inspectObject: inspectObject,
@@ -1126,16 +1174,32 @@ function startGame() {
         openPuzzle: renderPuzzle
       });
       if (ctx.setColliders) {
-        ctx.setColliders([
-          ...(Array.isArray(wallColliders) ? wallColliders : []),
-          ...propColliders
-        ]);
+        ctx.setColliders(activeColliders);
       }
     },
-    onUpdate: function () {
+    onUpdate: function (deltaSeconds) {
       updatePropsAnimation(performance.now() / 1000);
       if (typeof updateInteractions === "function") {
         updateInteractions();
+      }
+      if (activeWorldCamera) {
+        const monsterResult = updateMonster(
+          deltaSeconds,
+          activeWorldCamera.position,
+          activeColliders,
+          {
+            isPaused: isMonsterChasePaused(),
+            onAttack: function () {
+              if (gameState.status !== "playing") {
+                return;
+              }
+              playSound("damage");
+              renderFeedback("👹 Maxluq sizga hujum qildi! (-20 HP)");
+              takeDamage(20);
+            }
+          }
+        );
+        renderMonsterWarning(monsterResult.isWarningVisible, monsterResult.distance);
       }
       if (gameState.status === "playing" && activeWorldCamera && activeHazardZones.length > 0) {
         activeHazardZones.forEach(function (zone) {

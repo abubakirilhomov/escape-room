@@ -298,10 +298,10 @@
 
 **Boshlash sharti:** Sarvar Stage 12 E2E browser QA va Jahongirning Difficulty/Event Log regressioni qabul qilingandan keyin.
 
-- [ ] `src/world/monster3d.js`: Three.js primitive geometry bilan maxluq yaratish, oddiy chase update (`deltaSeconds`) va `resetMonster()`.
-- [ ] Mavjud colliders yordamida devor va yopiq eshiklarda to'xtash; yo'l topish uchun pathfinding qo'shmaslik.
-- [ ] `src/main.js`/`src/world/scene.js`: update callback'ga frame vaqtini uzatish; tekkanda `takeDamage(20)` ni 4 soniyalik cooldown bilan chaqirish.
-- [ ] Puzzle ochiq bo'lganda yoki o'yin `won`/`lost` holatida quvishni to'xtatish; restartda maxluqni startga qaytarish.
-- [ ] 6 m ichida rangga bog'liq bo'lmagan, o'qiladigan ogohlantirish ko'rsatish.
+- [x] `src/world/monster3d.js`: Three.js primitive geometry bilan maxluq yaratish, oddiy chase update (`deltaSeconds`) va `resetMonster()`.
+- [x] Mavjud colliders yordamida devor va yopiq eshiklarda to'xtash; yo'l topish uchun pathfinding qo'shmaslik.
+- [x] `src/main.js`/`src/world/scene.js`: update callback'ga frame vaqtini uzatish; tekkanda `takeDamage(20)` ni 4 soniyalik cooldown bilan chaqirish.
+- [x] Puzzle ochiq bo'lganda yoki o'yin `won`/`lost` holatida quvishni to'xtatish; restartda maxluqni startga qaytarish.
+- [x] 6 m ichida rangga bog'liq bo'lmagan, o'qiladigan ogohlantirish ko'rsatish.
 - [ ] `docs/TEST_PLAN.md` dagi monster chase tekshiruvlarini bajarish va `npm run build` ni tekshirish.
 - [ ] Batafsil AI agent prompti: `team/sarvar.md`

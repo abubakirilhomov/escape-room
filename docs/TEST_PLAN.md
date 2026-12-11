@@ -83,3 +83,4 @@ After each new stage, replay the previously completed stages. A new feature must
 - [ ] Chase pauses while a puzzle is open and stops after victory or defeat.
 - [ ] Restart returns the monster behind the starting position and clears the damage cooldown.
 - [ ] No new console errors; `npm run build` passes.
+- **Eslatma (`feature/monster-chase`):** `npm run build` (16 modul, xatosiz) va `monster3d.js` Node fizika/collider simulyatsiyasi (`3.4 m/s`, yopiq/ochiq eshik, 6m ogohlantirish, 1m / 4s cooldown, restart) o'tdi; `chrome_devtools` MCP brauzer vositasi mavjud bo'lmagani uchun brauzer checkboxlari `[ ]` holatida qoldirildi.
