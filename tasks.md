@@ -238,7 +238,7 @@
 ### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
 - [x] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
 - [x] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
-- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
+- [x] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
 - [ ] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
