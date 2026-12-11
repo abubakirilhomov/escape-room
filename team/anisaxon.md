@@ -1,6 +1,6 @@
 # 🌸 Anisaxon — Stage 12: xona atmosferasi va eshik playtesti
 
-> Stage 12 atmosfera/eshik vazifasi `main`ga qabul qilindi. Yangi vazifa: Ibrohimning Stage 11 Inspect UI qismini alohida `feature/3d-inspect-ui-anisaxon` branchida bajar.
+> Stage 12 atmosfera/eshik vazifasi `main`ga qabul qilindi. Hozircha yangi vazifa tayinlanmagan.
 
 > `feature/3d-atmosphere` qabul qilindi va `main` ga birlashtirildi. Endi Roadmap Stage 7 doirasida chiroqlar va eshiklarning to'liq ishlashini regressiya qilib tekshir.
 
@@ -47,24 +47,3 @@ So'ng branchga commit va push qil; main ga tegma.
 4. `main` branchiga merge qilma.
 
 ---
-
-## Keyingi vazifa — Stage 11 Inspect UI
-
-**Branch:** `feature/3d-inspect-ui-anisaxon`
-
-Stage 12 atmosfera/eshik vazifasi `main`ga qabul qilindi. Endi Ibrohimning tugallanmagan Inspect UI ishini ol. Faqat `src/world/interactions.js` va `tasks.md` ni o'zgartir.
-
-- Nishonga olingan obyektgacha bo'lgan masofani metrda ko'rsat.
-- Eshik ochiq/yopiq/qulflangan holatini tushunarli belgi va matn bilan ko'rsat.
-- `E` orqali interaction bo'lganda `#crosshair` ga qisqa pulse effect ber.
-- Access denied/inspect rejected olinsa obyektni yashirmaslik; eshik restart fixlarini saqlash.
-- `npm run build` bajar; browserda access card, qulflangan/ochiq eshik, masofa va interaction holatini tekshir.
-
-```bash
-git fetch origin
-git checkout main
-git pull origin main
-git checkout -b feature/3d-inspect-ui-anisaxon
-```
-
-AI agent prompti: `AGENTS.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` va `team/anisaxon.md` ni o'qi. Yuqoridagi scope'da ishlagin, boshqa feature fayllariga tegma, natijalarni task checkboxlarida qayd et, feature branchga commit/push qil; `main`ga tegma.

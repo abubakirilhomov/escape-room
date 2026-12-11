@@ -4,11 +4,11 @@
 
 | Ism | Yosh | Qiziqishlari | Branch | 3D Sprint Vazifasi |
 |---|---|---|---|---|
-| Sarvar | 14 | IT, YouTube | `feature/3d-end-to-end-qa` | Stage 12: E2E browser QA; keyin difficulty/log QA, so'ng Stage 13 |
-| Anisaxon | 13 | Mushuklar, gullar, sayr | `feature/3d-inspect-ui-anisaxon` | Stage 11: masofa, eshik qulfi indikatori va crosshair; Stage 12 qabul qilindi |
-| Ibrohim | 15 | Futbol, PUBG | — | Stage 11 Inspect UI vazifasi Anisaxonga o'tkazildi |
-| Abdurahmon | 13 | Futbol, PUBG | `feature/3d-lab-details` | Stage 11: EXIT yozuvi va uchqun o'chishi acceptance'ini yakunlash |
-| Jahongir | 12 | Taekwondo, PUBG | — | Difficulty/log regression vazifasi Sarvarga o'tkazildi |
+| Sarvar | 14 | IT, YouTube | `feature/3d-end-to-end-qa` | Stage 12 E2E browser QA; keyin Stage 13 Monster Chase |
+| Anisaxon | 13 | Mushuklar, gullar, sayr | — | Stage 12 Atmosphere/Door QA qabul qilindi |
+| Ibrohim | 15 | Futbol, PUBG | `feature/3d-inspect-ui-fix` | Stage 11 Inspect UI door-state bug fix |
+| Abdurahmon | 13 | Futbol, PUBG | `feature/3d-lab-details` | Stage 11 lab details acceptance fix |
+| Jahongir | 12 | Taekwondo, PUBG | `feature/difficulty-log-qa` | Stage 12 Difficulty/Event Log regression |
 
 ## Ish tartibi
 
@@ -18,12 +18,12 @@ Sarvarning Stage 12 E2E va Difficulty/Event Log regression testlari qabul qiling
 
 ### Qolgan vazifalar tartibi
 
-1. **Anisaxon** Stage 12 atmosfera/eshik vazifasini yakunladi va qabul qilindi; endi Stage 11 Inspect UI'ni alohida branchda bajaradi.
-2. **Abdurahmon** pushed lab-details vazifasidagi EXIT matni va spark disable acceptance'ini tugatadi.
-3. **Sarvar** avval E2E browser QA'ni yopadi, keyin Jahongirning difficulty/log regression vazifasini oladi.
-4. Ibrohim va Jahongirning shu sprintdagi vazifalari yuqoridagi tartib bo'yicha qayta taqsimlandi.
+1. **Ibrohim:** avval `interactions.js` dagi Inspect UI door-state bugni tuzat.
+2. **Abdurahmon:** props3d/EXIT ishini parallel bajar; `interactions.js` dagi spark-disable ulanishiga Ibrohim merge qilgandan keyin o't.
+3. **Jahongir:** `feature/difficulty-log-qa` da Difficulty/Event Log regressionini bajar.
+4. **Sarvar:** feature merge'laridan keyin E2E browser QA'ni bajar; Stage 13 monster faqat Stage 12 QA qabul qilingach.
 
-Sarvarning Stage 13 Monster Chase vazifasi Stage 12'dagi E2E va difficulty/log QA'lar qabul qilinganidan keyin boshlanadi.
+Sarvarning Stage 13 Monster Chase vazifasi Stage 12 E2E va Jahongirning regression QA'si qabul qilingandan keyin boshlanadi.
 
 1. `main` branch dan o'z branch ingni ol:
    ```bash

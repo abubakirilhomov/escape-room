@@ -1,16 +1,16 @@
 # Vazifalar
 
-## Hozirgi qolgan vazifalar — taqsimot va ketma-ketlik (2026-12-10)
+## Hozirgi qolgan vazifalar — taqsimot va ketma-ketlik (2026-12-11)
 
 | Egasi | Vazifa / branch | Hozirgi holat | Keyingi qadam |
 |---|---|---|---|
-| Abdurahmon | Stage 11 lab details / `feature/3d-lab-details` | Push qilingan (`e876e99`); 3D detallari `main`ga kirmagan, acceptance nuqtalari ochiq | `EXIT` yozuvi va spark disable'ni tuzatish; build/brauzer tekshirib push qilish |
-| Anisaxon | Stage 12 atmosphere QA / `feature/3d-atmosphere-qa` | Qabul qilindi; Vite build passed | Keyin Stage 11 Inspect UI'ni `feature/3d-inspect-ui-anisaxon` branchida bajarish |
-| Ibrohim | Stage 11 inspect UI / `feature/3d-inspect-ui` | Feature o'zgarishi push qilinmagan | Vazifa Anisaxonga o'tkazildi; ushbu sprintda alohida ish yo'q |
-| Jahongir | Stage 12 difficulty/log QA / `feature/difficulty-log-qa` | Remote branch topilmadi | Vazifa Sarvarga o'tkazildi; yangi branch yaratmaydi |
-| Sarvar | Stage 12 end-to-end QA / `feature/3d-end-to-end-qa` | Fixlar `main`da; manual browser QA ochiq | E2E QA'ni tugatish, keyin difficulty/log QA'ni `feature/difficulty-log-qa` da bajarish |
+| Abdurahmon | Stage 11 lab details / `feature/3d-lab-details` | Push qilingan (`e876e99`); feature main'ga kirmagan | EXIT yozuvini qo'shish; outlet yashirilganda uchqun animatsiyasini o'chirish; build va browser QA |
+| Ibrohim | Stage 11 Inspect UI / `feature/3d-inspect-ui-fix` | Eski branchda 2 commit push qilingan (`787d652`); build o'tgan, door-state bug bor | Eng yangi main'dan continuation branch ochib, `isOpen` indikatorini animatsiya holatidan ajratish |
+| Jahongir | Stage 12 Difficulty/Event Log QA / `feature/difficulty-log-qa` | Remote branch yo'q | Eng yangi main'dan branch yaratib, browser regression va build natijasini qayd etish |
+| Sarvar | Stage 12 E2E QA / `feature/3d-end-to-end-qa` | Branch main bilan bir xil; browser checkboxlari ochiq | E2E browser QA'ni yakunlash; keyin Stage 13 Monster Chase |
+| Anisaxon | Stage 12 Atmosphere/Door QA / `feature/3d-atmosphere-qa` | Qabul qilinib main'ga qo'shilgan | Hozircha qo'shimcha vazifa yo'q |
 
-**Tartib:** Anisaxonning eshik regressioni `main`ga qabul qilindi; endi u Inspect UI vazifasini oladi. Abdurahmon o'z vazifasidagi ochiq acceptance nuqtalarini tuzatadi. Sarvar avval E2E browser QA'ni, keyin Jahongirning difficulty/log regressionini bajaradi. Stage 13 Monster Chase Stage 12 QA'lari qabul qilingandan keyin boshlanadi.
+**Tartib:** Ibrohim avval `interactions.js` dagi Inspect UI va door-state bugni tuzatadi. Abdurahmon props/sign ishini parallel boshlashi mumkin, lekin `interactions.js` dagi spark-disable qismini Ibrohimning branchi qabul qilingandan keyin oladi. Jahongir Difficulty/Event Log QA'ni alohida branchda bajaradi. Sarvar integratsiyadan keyin E2E browser QA'ni yakunlaydi. Stage 13 Monster Chase Stage 12 QA qabul qilingandan keyin boshlanadi.
 
 ## Stage 0 — Project foundation ✅ TAYYOR
 
@@ -248,10 +248,11 @@
 - [x] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Anisaxon — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui-anisaxon`)
+### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui-fix`)
 - [ ] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
 - [ ] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+- [ ] Door `isOpen` holatini kirish ruxsati indikatoridan ajratish; ochiladigan eshik animatsiyasi ishlashini ta'minlash
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
 - [ ] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
@@ -284,10 +285,10 @@
 - [x] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
 - [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
-### Sarvar — Difficulty va Event Log regressiya testi (`feature/difficulty-log-qa`)
+### Jahongir — Difficulty va Event Log regressiya testi (`feature/difficulty-log-qa`)
 - [ ] Oson/O'rta/Qiyin tanlovlarida taymer mos ravishda 30/20/10 daqiqadan boshlanishini tekshirish
 - [ ] Logda so'nggi 5 xabar ko'rinishini, tanlov restartda saqlanishini va log restartda tozalanishini tekshirish
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+- [ ] Batafsil va AI agent prompti: `team/jahongir.md`
 
 ---
 
@@ -295,7 +296,7 @@
 
 ### Sarvar — Monster chase (`feature/monster-chase`)
 
-**Boshlash sharti:** Sarvar Stage 12 E2E browser QA va Difficulty/Event Log regressionini yakunlab, teamlead ikkalasini ham qabul qilgandan keyin.
+**Boshlash sharti:** Sarvar Stage 12 E2E browser QA va Jahongirning Difficulty/Event Log regressioni qabul qilingandan keyin.
 
 - [ ] `src/world/monster3d.js`: Three.js primitive geometry bilan maxluq yaratish, oddiy chase update (`deltaSeconds`) va `resetMonster()`.
 - [ ] Mavjud colliders yordamida devor va yopiq eshiklarda to'xtash; yo'l topish uchun pathfinding qo'shmaslik.
