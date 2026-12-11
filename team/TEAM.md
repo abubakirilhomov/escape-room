@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Sarvar | 14 | IT, YouTube | `feature/3d-end-to-end-qa` | Stage 12 E2E browser QA; keyin Stage 13 Monster Chase |
 | Anisaxon | 13 | Mushuklar, gullar, sayr | — | Stage 12 Atmosphere/Door QA qabul qilindi |
-| Ibrohim | 15 | Futbol, PUBG | `feature/3d-inspect-ui-fix` | Stage 11 Inspect UI door-state bug fix |
+| Ibrohim | 15 | Futbol, PUBG | — | Stage 11 Inspect UI merged; manual browser QA pending |
 | Abdurahmon | 13 | Futbol, PUBG | `feature/3d-lab-details` | Stage 11 lab details acceptance fix |
 | Jahongir | 12 | Taekwondo, PUBG | `feature/difficulty-log-qa` | Stage 12 Difficulty/Event Log regression |
 
@@ -18,8 +18,8 @@ Sarvarning Stage 12 E2E va Difficulty/Event Log regression testlari qabul qiling
 
 ### Qolgan vazifalar tartibi
 
-1. **Ibrohim:** avval `interactions.js` dagi Inspect UI door-state bugni tuzat.
-2. **Abdurahmon:** props3d/EXIT ishini parallel bajar; `interactions.js` dagi spark-disable ulanishiga Ibrohim merge qilgandan keyin o't.
+1. **Ibrohim:** `docs/TEST_PLAN.md` dagi Inspect UI manual QA'ni bajar.
+2. **Abdurahmon:** props3d/EXIT ishini hamda `interactions.js` dagi spark-disable ulanishini bajar.
 3. **Jahongir:** `feature/difficulty-log-qa` da Difficulty/Event Log regressionini bajar.
 4. **Sarvar:** feature merge'laridan keyin E2E browser QA'ni bajar; Stage 13 monster faqat Stage 12 QA qabul qilingach.
 
