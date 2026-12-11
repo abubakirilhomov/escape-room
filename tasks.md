@@ -248,10 +248,10 @@
 - [x] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui-fix`)
-- [ ] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
-- [ ] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
-- [ ] Door `isOpen` holatini kirish ruxsati indikatoridan ajratish; ochiladigan eshik animatsiyasi ishlashini ta'minlash
+### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
+- [x] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
+- [x] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
+- [x] Door `isOpen` holatini kirish ruxsati indikatoridan ajratish; faqat kirish ruxsati bo'lganda eshik animatsiyasini ochish (`src/world/interactions.js`)
 - [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
