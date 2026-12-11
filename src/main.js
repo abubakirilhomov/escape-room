@@ -18,9 +18,16 @@ const GAME_CONFIG = {
   lowHealthThreshold: 25,
   warningTimeSeconds: 60,
   timerTickMs: 1000,
-  initialHints: 3
+  initialHints: 3,
+  maxEventLogItems: 5
 };
 const BEST_TIME_KEY = "escape_room_best_time_seconds";
+
+const DIFFICULTY_LEVELS = {
+  easy: { label: "Oson (30:00)", seconds: 1800 },
+  medium: { label: "O'rta (20:00)", seconds: 1200 },
+  hard: { label: "Qiyin (10:00)", seconds: 600 }
+};
 
 // Buyumlar ro'yxati
 const items = [
@@ -201,7 +208,7 @@ function createInitialState() {
       inventory: []
     },
     currentRoomId: GAME_CONFIG.startingRoomId,
-    timeLeft: GAME_CONFIG.initialTimeSeconds,
+    timeLeft: DIFFICULTY_LEVELS[currentDifficulty].seconds,
     status: "playing",
     inspectedObjectIds: [],
     progress: {
@@ -211,6 +218,8 @@ function createInitialState() {
   };
 }
 
+let currentDifficulty = "easy";
+let eventLog = [];
 let gameState = createInitialState();
 let wrongAttempts = 0;
 let timerIntervalId = null;
@@ -311,6 +320,35 @@ function getItemById(itemId) {
   });
 }
 
+// Oxirgi 5 ta harakat xabarini #feedback-panel ichida ko'rsatadi
+function renderEventLog() {
+  const feedbackPanel = document.querySelector("#feedback-panel");
+  if (!feedbackPanel) {
+    return;
+  }
+
+  let logList = document.querySelector("#event-log");
+  if (!logList) {
+    logList = document.createElement("ul");
+    logList.id = "event-log";
+    logList.className = "mt-3 space-y-1 border-t border-gray-800 pt-2 text-xs";
+    const controlsContainer = document.querySelector("#feedback-controls");
+    if (controlsContainer) {
+      feedbackPanel.insertBefore(logList, controlsContainer);
+    } else {
+      feedbackPanel.appendChild(logList);
+    }
+  }
+
+  logList.textContent = "";
+  eventLog.forEach(function (entry, index) {
+    const item = document.createElement("li");
+    item.textContent = "• " + entry;
+    item.className = index === 0 ? "text-amber-200 font-medium" : "text-gray-500";
+    logList.appendChild(item);
+  });
+}
+
 // Feedback paneliga xavfsiz tarzda matn chiqaradi
 function renderFeedback(message) {
   const feedbackElement = document.querySelector("#feedback-text");
@@ -318,6 +356,51 @@ function renderFeedback(message) {
     throw new Error("Feedback panel uchun kerakli HTML elementi topilmadi.");
   }
   feedbackElement.textContent = message;
+
+  eventLog.unshift(message);
+  eventLog = eventLog.slice(0, GAME_CONFIG.maxEventLogItems);
+  renderEventLog();
+}
+
+// Start ekranida qiyinchilik darajasi tugmalarini yaratadi va holatini yangilaydi
+function renderDifficultySelector() {
+  const startScreen = document.querySelector("#start-screen");
+  const startButton = document.querySelector("#start-button");
+  if (!startScreen || !startButton || !startButton.parentElement) {
+    return;
+  }
+
+  let selectorContainer = document.querySelector("#difficulty-selector");
+  if (!selectorContainer) {
+    selectorContainer = document.createElement("div");
+    selectorContainer.id = "difficulty-selector";
+    selectorContainer.className = "mt-6 flex flex-wrap items-center justify-center gap-2";
+
+    Object.keys(DIFFICULTY_LEVELS).forEach(function (difficultyKey) {
+      const level = DIFFICULTY_LEVELS[difficultyKey];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-difficulty", difficultyKey);
+      button.textContent = level.label;
+      button.addEventListener("click", function () {
+        currentDifficulty = difficultyKey;
+        gameState.timeLeft = DIFFICULTY_LEVELS[currentDifficulty].seconds;
+        renderStatus();
+        renderDifficultySelector();
+      });
+      selectorContainer.appendChild(button);
+    });
+
+    startButton.parentElement.insertBefore(selectorContainer, startButton);
+  }
+
+  selectorContainer.querySelectorAll("[data-difficulty]").forEach(function (button) {
+    const isSelected = button.getAttribute("data-difficulty") === currentDifficulty;
+    button.setAttribute("aria-pressed", String(isSelected));
+    button.className = isSelected
+      ? "rounded-xl border border-cyan-300 bg-cyan-600 px-4 py-2 text-sm font-bold text-white shadow-md shadow-cyan-950/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+      : "rounded-xl border border-white/15 bg-slate-900/70 px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-slate-800 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300";
+  });
 }
 
 // Feedback paneli ostidagi boshqaruv tugmalari konteynerini qaytaradi
@@ -681,7 +764,7 @@ function activateExit() {
 
 function inspectObject(objectId) {
   if (gameState.status !== "playing") {
-    return;
+    return false;
   }
 
   const object = roomObjects.find(function (roomObject) {
@@ -690,7 +773,7 @@ function inspectObject(objectId) {
   if (!object) {
     playSound("error");
     renderFeedback("Bu xona obyekti topilmadi.");
-    return;
+    return false;
   }
 
   if (object.type === "item") {
@@ -700,18 +783,18 @@ function inspectObject(objectId) {
     } else {
       playSound("error");
     }
-    return;
+    return true;
   }
 
   if (object.type === "clue") {
     renderFeedback("💡 " + object.message);
-    return;
+    return true;
   }
 
   if (object.type === "trap") {
     if (gameState.inspectedObjectIds.includes(object.id)) {
       renderFeedback("✅ Bu tuzoq allaqachon zararsizlantirilgan.");
-      return;
+      return true;
     }
 
     gameState.inspectedObjectIds.push(object.id);
@@ -728,7 +811,10 @@ function inspectObject(objectId) {
     }
 
     renderRoom();
+    return true;
   }
+
+  return false;
 }
 
 function createActionButton(label, onClickHandler) {
@@ -927,7 +1013,8 @@ function endGame(resultStatus) {
 
   if (resultStatus === "won") {
     endingTitle.textContent = "🏆 Tabriklaymiz!";
-    const elapsedTime = GAME_CONFIG.initialTimeSeconds - gameState.timeLeft;
+    const totalTimeSeconds = DIFFICULTY_LEVELS[currentDifficulty].seconds;
+    const elapsedTime = Math.max(0, totalTimeSeconds - gameState.timeLeft);
     const storedBestTime = localStorage.getItem(BEST_TIME_KEY);
     const previousBestTime = storedBestTime === null || storedBestTime.trim() === "" ? null : Number(storedBestTime);
     const isNewBestTime = !Number.isInteger(previousBestTime) || previousBestTime < 0 || elapsedTime < previousBestTime;
@@ -966,6 +1053,7 @@ function restartGame() {
 // O'yinni boshlang'ich holatda ishga tushiradi
 function initializeGame() {
   stopTimer();
+  eventLog = [];
   gameState = createInitialState();
   wrongAttempts = 0;
   enteredSequence = [];
@@ -974,6 +1062,7 @@ function initializeGame() {
   renderStatus();
   renderMinimap();
   renderInventory();
+  renderDifficultySelector();
   renderFeedback("Laboratoriya qulflandi. Chiqish yo'lini toping!");
   renderSoundToggle();
   renderHintButton();

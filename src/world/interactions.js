@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { getWorldContext } from "./scene.js";
+import { open3DDoor, reset3DDoor } from "./rooms3d.js";
 
 // ============================================
 // 3D RAYCASTER & INTERACTIONS (Ibrohim — feature/3d-highlight)
@@ -104,12 +105,9 @@ function renderInteractionPrompt(target, handlers) {
     let doorIndicator = "";
 
     if (userData.actionType === "door") {
-      const isOpen = typeof userData.isOpen === "boolean"
-        ? userData.isOpen
-        : typeof handlers.canEnterRoom === "function"
-          ? handlers.canEnterRoom(userData.targetRoomId)
-          : false;
-      doorIndicator = isOpen ? "🔓 " : "🔒 ";
+      const canEnter = typeof handlers.canEnterRoom === "function"
+        && handlers.canEnterRoom(userData.targetRoomId);
+      doorIndicator = canEnter ? "🔓 " : "🔒 ";
     }
 
     promptElement.textContent = "[E] " + doorIndicator + label + " (" + distanceText + "m)";
@@ -216,10 +214,7 @@ function handleDoorInteraction(doorObject) {
 
   if (didMoveSucceed) {
     setHighlight(null);
-    doorObject.visible = false;
-    if (doorObject.userData.collider && typeof doorObject.userData.collider.makeEmpty === "function") {
-      doorObject.userData.collider.makeEmpty();
-    }
+    open3DDoor(doorObject);
     activeObject = null;
     renderInteractionPrompt(null);
   }
@@ -235,15 +230,18 @@ function triggerActiveInteraction() {
   const userData = activeObject.userData || {};
 
   if (userData.actionType === "door") {
-    userData.isOpen = typeof activeHandlers.canEnterRoom === "function"
+    const canEnter = typeof activeHandlers.canEnterRoom === "function"
       && activeHandlers.canEnterRoom(userData.targetRoomId);
+    if (!canEnter) {
+      handleDoorInteraction(activeObject);
+      return;
+    }
   }
 
   if (userData.objectId) {
-    if (typeof activeHandlers.inspectObject === "function") {
-      activeHandlers.inspectObject(userData.objectId);
-    }
-    if (HIDE_ON_INSPECT_IDS.includes(userData.objectId)) {
+    const inspectionAccepted = typeof activeHandlers.inspectObject === "function" &&
+      activeHandlers.inspectObject(userData.objectId) !== false;
+    if (inspectionAccepted && HIDE_ON_INSPECT_IDS.includes(userData.objectId)) {
       setHighlight(null);
       hideObjectById(userData.objectId, activeObject);
       activeObject = null;
@@ -329,7 +327,9 @@ export function reset3DInteractions() {
 
   seenObjects.forEach(function (obj) {
     obj.visible = true;
-    if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
+    if (obj.userData && (obj.userData.actionType === "door" || obj.userData.actionType === "exit")) {
+      reset3DDoor(obj);
+    } else if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
       obj.userData.collider.copy(obj.userData.originalCollider);
     }
   });
@@ -347,10 +347,6 @@ export function init3DInteractions(camera, interactableMeshes, handlers) {
   return function updateInteractions() {
     const target = findTargetObject();
     activeObject = target ? target.object : null;
-    if (activeObject && activeObject.userData.actionType === "door") {
-      activeObject.userData.isOpen = typeof activeHandlers.canEnterRoom === "function"
-        && activeHandlers.canEnterRoom(activeObject.userData.targetRoomId);
-    }
     setHighlight(activeObject);
     renderInteractionPrompt(target, activeHandlers);
   };

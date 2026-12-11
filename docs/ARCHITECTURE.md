@@ -87,10 +87,13 @@ escape-room/
         ├── scene.js         ← Three.js scene, camera, PointerLockControls, WASD
         ├── rooms3d.js       ← 4 ta 3D laboratoriya xonasi va devor colliderlari
         ├── props3d.js       ← 3D buyumlar, mebellar va tuzoqlar
-        └── interactions.js  ← Raycaster (+ nishon) va E/click o'zaro ta'sir
+        ├── interactions.js  ← Raycaster (+ nishon) va E/click o'zaro ta'sir
+        └── monster3d.js    ← planned optional monster model, chase and reset
 ```
 
 Existing `gameState` remains the single source of truth; the 3D world reads state and calls existing game logic functions (`inspectObject`, `moveToRoom`, `collectItem`, `takeDamage`).
+
+The planned monster extension keeps its position and cooldown in `monster3d.js`. The animation loop passes frame delta time to its update function. On contact, the module reports a hit to `main.js`, which calls `takeDamage()`; the world module does not edit player health directly.
 
 ## 4. Responsibilities
 

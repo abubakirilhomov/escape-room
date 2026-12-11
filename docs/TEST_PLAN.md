@@ -60,3 +60,26 @@ Testing should be performed in the browser. The browser console should remain op
 ## 7. Regression test
 
 After each new stage, replay the previously completed stages. A new feature must not break item collection, navigation, puzzles or restart.
+
+## 8. QA kuzatuvlari (`feature/3d-end-to-end-qa`)
+
+- **Muhit cheklovi:** Ushbu kompyuterda Node.js/`npm` va `node_modules` o'rnatilmagani sababli `npm run dev` (brauzer testi) va `npm run build` bajarilmadi. Yuqoridagi brauzer checkboxlari brauzerda tekshirilgandan keyin belgilanishi uchun `[ ]` holatida qoldirildi.
+- **Node simulyatsiyasi:** `src/main.js` dagi boshlash, inventar (`access_card`), xona navigatsiyasi, terminal jumboqi (`ORION` va 3 xatoda `-15 HP`), simlar mini-o'yini, g'alaba/mag'lubiyat va `restartGame()` oqimlari mock DOM muhitida tekshirildi.
+- **Topilgan aniq nuqsonlar (teamlead bilan kelishish uchun):**
+  1. `index.html` (`140` va `154`-qatorlar): `#sequence-puzzle`, `#sequence-title` va `#sequence-progress` ID lari HTML da ikki marta takrorlangan.
+  2. `src/world/interactions.js` (`280-285`-qatorlar) va `src/world/rooms3d.js` (`351-359`-qatorlar): `reset3DInteractions()` eshik colliderini tiklaydi, ammo `obj.userData.isOpen` va `obj.position.y` ni yopiq holatga qaytarmaydi.
+  3. `src/world/interactions.js` (`199-208`-qatorlar) va `src/main.js` (`687-694`-qatorlar): oldingi xonadagi obyekt/tuzoq bosilganda `inspectObject()` rad etsa ham 3D obyekt `visible = false` bo'lib yashirinib qoladi.
+- **Teamlead fix:** duplikat sequence panel olib tashlandi; restart eshik mesh, animation frame va colliderni original holatga qaytaradi; `inspectObject()` rad etsa xona obyekti yashirilmaydi.
+- **Local verification:** `npm run build` muvaffaqiyatli tugadi; HTML `id` larida takror qolmadi; `git diff --check` xatosiz. Bundle-size warning saqlanib qoldi.
+- **Manual browser QA:** hali bajarilmagan; browser host mavjud bo'lmagani sababli brauzer checkboxlari ochiq qoldi.
+
+## 9. Planned monster chase extension
+
+- [ ] Monster spawns behind the player in Reception and begins moving only after the game starts.
+- [ ] Monster follows the player through all four rooms without crossing walls or closed doors.
+- [ ] Opening a door lets the monster continue through it.
+- [ ] Monster contact within `1 m` deals `20` health once; a second hit cannot occur for `4 seconds`.
+- [ ] Monster can be outrun while moving; a readable warning appears within `6 m`.
+- [ ] Chase pauses while a puzzle is open and stops after victory or defeat.
+- [ ] Restart returns the monster behind the starting position and clears the damage cooldown.
+- [ ] No new console errors; `npm run build` passes.

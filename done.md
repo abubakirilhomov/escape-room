@@ -1,5 +1,35 @@
 # Bajarilgan ishlar
 
+## Stage 10 va 11 — 3D atmosfera, kamera va soyalar — 2026-12-08
+
+- [x] **Anisaxon** (`feature/3d-atmosphere`, `f1e3bdc`) — Reception/Security Room chiroq animatsiyalari va `open3DDoor()` qo'shildi; `main` ga toza birlashdi.
+- [x] `open3DDoor()` muvaffaqiyatli yo'lak eshigi interactionidan chaqiriladigan qilindi; eshik ko'tariladi, collideri esa animatsiya boshlanishida bo'shatiladi.
+- [x] **Sarvar** (`feature/3d-zoom-shadows`, `dcab356`) — `Z` kamera zoomi, projection reseti va shadow map sozlamalari qo'shildi; `main` ga toza birlashdi.
+- [x] **Sarvar** (`feature/3d-controls-qa`, `80766e1`) — restart paytida fonar boshlang'ich holatga qaytadi; resize paytida nol balandlik xavfsiz tekshiriladi va device pixel ratio qayta qo'llanadi; `main` ga toza birlashdi.
+- [x] `npm run build` muvaffaqiyatli tugadi. Vite faqat bundle size bo'yicha 500 kB ogohlantirishini chiqardi.
+- [ ] Interaktiv browser playtest — browser host mavjud bo'lmagani sababli o'tkazilmadi; Stage 12 vazifalariga kiritildi.
+
+### Keyingi vazifalar
+
+- [ ] **Sarvar** — `feature/3d-controls-qa`: Roadmap Stage 7 bo'yicha boshqaruv, kamera, soyalar va restart regressiyasi.
+- [ ] **Sarvar** — `feature/3d-end-to-end-qa`: Roadmap Stage 7 bo'yicha to'liq o'yin oqimini `docs/TEST_PLAN.md` asosida tekshirish.
+- [ ] **Anisaxon** — `feature/3d-atmosphere-qa`: chiroqlar, 3 yo'lak eshigi, collider va restart regressiyasi.
+
+## Stage 8 — Difficulty va Event Log — 2026-12-09
+
+- [x] **Jahongir** (`feature/difficulty-and-log`, `489308c`) — Oson/O'rta/Qiyin taymer tanlovi va so'nggi 5 ta xabar logi qo'shildi; `npm run build` muvaffaqiyatli.
+- [x] `tasks.md` merge conflict'i hal qilinib, Jahongirning tugallangan vazifalari va Stage 12 topshiriqlari birga saqlandi; bonus ball berilmadi.
+- [ ] Brauzer playtest bajarilmadi; regressiya testi yangi `feature/difficulty-log-qa` vazifasiga berildi.
+
+## Stage 12 — End-to-end QA hisobot — 2026-12-09
+
+- [x] **Sarvar** (`feature/3d-end-to-end-qa`, `94eebd9`) — brauzer va npm muhiti yo'qligini qayd etdi, mock DOM simulyatsiya qildi va 3 ta aniq nuqson topdi.
+- [x] Teamlead fix — takrorlangan `sequence-puzzle` HTML bloki olib tashlandi.
+- [x] Teamlead fix — restart eshikning animation frame'ini bekor qilib, mesh, `isOpen` va colliderini boshlang'ich holatiga qaytaradi.
+- [x] Teamlead fix — inspection callback `false` qaytarganda 3D obyekt yashirilmaydi.
+- [x] `npm run build`, HTML ID uniqueness va `git diff --check` lokal tekshiruvlari muvaffaqiyatli; browser test hali o'tkazilmadi.
+- [ ] **Jahongir** — `feature/difficulty-log-qa`: qiyinlik darajasi va event log regressiya testi.
+
 ## Documentation arxitekturasi — 2026-11-23
 
 **Maqsad:** Loyiha dokumentatsiyasini Vite + Tailwind CSS v4 stackiga moslashtirish.

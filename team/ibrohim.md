@@ -1,5 +1,7 @@
 # 🏟️ Ibrohim — 3D Masofa Ko'rsatkichi va Eshik Qulfi Indikatori
 
+> Dastlabki Inspect UI commitlaring push qilingan (`fb44a55`, `787d652`). Build o'tdi, ammo reviewda `isOpen` access indikatori va eshik animatsiya holati sifatida birga ishlatilgani uchun eshik ochilmay qolishi aniqlandi. Davomini yangi `feature/3d-inspect-ui-fix` branchida, eng yangi `main`dan bajar.
+
 > Sening Highlight va olingan buyumlarni yashirish ishing `main` ga qo'shildi! 🔥 Endi **Stage 11** da o'yinchiga 3D nishon (`+`) orqali yanada aniqroq ma'lumot beramiz (`src/world/interactions.js`):
 > 1. **Masofa ko'rsatkichi:** Nishon biror obyektga qaraganda `[E] Access Card ni olish (1.8m)` ko'rinishida masofani ko'rsatish!
 > 2. **Eshik qulfi indikatori:** Qulflangan eshiklarda `🔒`, ochiq/ochiladigan eshiklarda `🔓` belgisini ko'rsatish.
@@ -7,14 +9,18 @@
 
 ## 📋 Vazifa
 
-**Branch:** `feature/3d-inspect-ui`
+**Branch:** `feature/3d-inspect-ui-fix`
+
+**Boshlash sharti:** Anisaxonning Stage 12 eshik regressioni `main`ga qabul qilindi. Eski branch `main`dan ancha ortda; eng yangi `main`dan continuation branch och.
 
 > ⚠️ **Muhim:** Faqat `src/world/interactions.js` va `tasks.md` ni o'zgartir!
 
 Avval yangi branchga o't:
 ```bash
 git fetch origin
-git checkout feature/3d-inspect-ui
+git checkout main
+git pull origin main
+git checkout -b feature/3d-inspect-ui-fix
 ```
 
 ---
@@ -23,7 +29,7 @@ git checkout feature/3d-inspect-ui
 
 ```text
 AGENTS.md va team/ibrohim.md ni o'qi.
-Biz feature/3d-inspect-ui branchida ishlayapmiz.
+Biz feature/3d-inspect-ui-fix branchida ishlayapmiz.
 Faqat src/world/interactions.js va tasks.md ni o'zgartir.
 
 Vazifa (src/world/interactions.js da):
@@ -32,12 +38,13 @@ Vazifa (src/world/interactions.js da):
    - #interaction-prompt matnini "[E] " + label + " (" + distanceText + "m)" ko'rinishida chiqar.
 2. Eshik qulfi indikatori:
    - Agar activeObject.userData.actionType === "door" bo'lsa:
-     - Eshik ochiq yoki qulflanganligini userData.isOpen (yoki canEnterRoom callback / gameState holati) ga qarab "🔓 " yoki "🚪 " bilan ko'rsat; agar qulflangan bo'lsa "🔒 " qo'sh.
+     - Kirish ruxsatini `canEnterRoom` callback orqali aniqlab indikator ko'rsat.
+     - `userData.isOpen` ni faqat eshik jismonan ochilgan animatsiya holati uchun ishlat; indikator yoki E interaction vaqtida uni o'zgartirma.
 3. #crosshair pulse effekti:
    - pulseCrosshair() funksiyasini yoz: #crosshair elementiga vaqtincha scale-150 text-amber-300 classlarini qo'shib 150ms dan keyin olib tashlasin.
    - E tugmasi yoki sichqoncha bosilib obyekt bilan o'zaro ta'sir qilinganda pulseCrosshair() ni chaqir.
-4. tasks.md da Ibrohimning feature/3d-inspect-ui checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-inspect-ui branchiga commit & push qil (main ga tegma!).
+4. Bug va barcha Inspect UI acceptance tekshiruvlari tugagach, tegishli checkboxlarni [x] qil.
+5. npm run build bilan tekshir va feature/3d-inspect-ui-fix branchiga commit & push qil (main ga tegma!).
 ```
 
 ---
@@ -50,5 +57,5 @@ Vazifa (src/world/interactions.js da):
    ```bash
    git add src/world/interactions.js tasks.md
    git commit -m "feat(3d): masofa ko'rsatkichi, eshik indikatori va crosshair animatsiyasi qo'shildi"
-   git push origin feature/3d-inspect-ui
+   git push origin feature/3d-inspect-ui-fix
    ```

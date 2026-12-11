@@ -1,5 +1,17 @@
 # Vazifalar
 
+## Hozirgi qolgan vazifalar — taqsimot va ketma-ketlik (2026-12-11)
+
+| Egasi | Vazifa / branch | Hozirgi holat | Keyingi qadam |
+|---|---|---|---|
+| Abdurahmon | Stage 11 lab details / `feature/3d-lab-details` | Push qilingan (`e876e99`); feature main'ga kirmagan | EXIT yozuvini qo'shish; outlet yashirilganda uchqun animatsiyasini o'chirish; build va browser QA |
+| Ibrohim | Stage 11 Inspect UI / `feature/3d-inspect-ui-fix` | Eski branchda 2 commit push qilingan (`787d652`); build o'tgan, door-state bug bor | Eng yangi main'dan continuation branch ochib, `isOpen` indikatorini animatsiya holatidan ajratish |
+| Jahongir | Stage 12 Difficulty/Event Log QA / `feature/difficulty-log-qa` | Remote branch yo'q | Eng yangi main'dan branch yaratib, browser regression va build natijasini qayd etish |
+| Sarvar | Stage 12 E2E QA / `feature/3d-end-to-end-qa` | Branch main bilan bir xil; browser checkboxlari ochiq | E2E browser QA'ni yakunlash; keyin Stage 13 Monster Chase |
+| Anisaxon | Stage 12 Atmosphere/Door QA / `feature/3d-atmosphere-qa` | Qabul qilinib main'ga qo'shilgan | Hozircha qo'shimcha vazifa yo'q |
+
+**Tartib:** Ibrohim avval `interactions.js` dagi Inspect UI va door-state bugni tuzatadi. Abdurahmon props/sign ishini parallel boshlashi mumkin, lekin `interactions.js` dagi spark-disable qismini Ibrohimning branchi qabul qilingandan keyin oladi. Jahongir Difficulty/Event Log QA'ni alohida branchda bajaradi. Sarvar integratsiyadan keyin E2E browser QA'ni yakunlaydi. Stage 13 Monster Chase Stage 12 QA qabul qilingandan keyin boshlanadi.
+
 ## Stage 0 — Project foundation ✅ TAYYOR
 
 - [x] Vite + Tailwind CSS v4 loyiha yaratildi
@@ -185,10 +197,11 @@
 - [x] Yurishda kamera tebranishi (head bobbing `Math.sin`)
 - [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
-### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`)
-- [ ] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
-- [ ] `open3DDoor()` — silliq eshik ochilish animatsiyasi
-- [ ] Batafsil va AI agent prompti: `team/anisaxon.md`
+### Anisaxon — 3D Avariya Chiroqlari va Eshik Animatsiyasi (`feature/3d-atmosphere`) ✅ TAYYOR
+- [x] `updateRoomsAtmosphere()` — miltillovchi avariya chiroqlari (`src/world/rooms3d.js`)
+- [x] `open3DDoor()` — silliq eshik ochilish animatsiyasi
+- [x] `open3DDoor()` muvaffaqiyatli eshik interactioniga ulandi (`src/world/interactions.js`)
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Jahongir — 3D Minimap, Trevoga va Best Time (`feature/3d-minimap-timer`) ✅ TAYYOR
 - [x] `#minimap-panel` (4 ta xona xaritasi) va `renderMinimap()`
@@ -230,15 +243,16 @@
 
 ## Stage 11 — 3D Sifat, Detallar va Qiyinchilik Darajasi (Yangi sprint)
 
-### Sarvar — 3D Kamera Zoom (`Z`) va Soyalar (`feature/3d-zoom-shadows`)
-- [ ] `Z` tugmasi bilan silliq kamera Zoom (`fov: 75` ↔ `fov: 42`) (`src/world/scene.js`)
-- [ ] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
-- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+### Sarvar — 3D Kamera Zoom (`Z`) va Soyalar (`feature/3d-zoom-shadows`) ✅ TAYYOR
+- [x] `Z` tugmasi bilan silliq kamera Zoom (`fov: 75` ↔ `fov: 42`) (`src/world/scene.js`)
+- [x] `renderer.shadowMap.enabled = true` va `castShadow` / `receiveShadow` sozlash
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
 
 ### Ibrohim — 3D Masofa va Qulf Indikatori (`feature/3d-inspect-ui`)
 - [x] `#interaction-prompt` da obyektgacha masofa (`1.8m`) va eshiklar uchun `🔒` / `🔓` belgisi (`src/world/interactions.js`)
 - [x] `E` bosilganda qisqa nishon animatsiyasi (`#crosshair`)
-- [x] Batafsil va AI agent prompti: `team/ibrohim.md`
+- [x] Door `isOpen` holatini kirish ruxsati indikatoridan ajratish; faqat kirish ruxsati bo'lganda eshik animatsiyasini ochish (`src/world/interactions.js`)
+- [ ] Batafsil va AI agent prompti: `team/ibrohim.md`
 
 ### Abdurahmon — 3D Laboratoriya Detallari va EXIT Belgisi (`feature/3d-lab-details`)
 - [ ] Security Room da 3D Server shkaflari (`collider` bilan) (`src/world/props3d.js`)
@@ -246,7 +260,48 @@
 - [ ] `broken_outlet` yashirilgandan keyin `animatedSpark` qayta ko'rinmasligini ta'minlash
 - [ ] Batafsil va AI agent prompti: `team/abdurahmon.md`
 
-### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`)
-- [ ] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
-- [ ] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
+### Jahongir — Qiyinchilik Darajasi (`Difficulty`) va Event Log (`feature/difficulty-and-log`) ✅ TAYYOR
+- [x] Start screen da qiyinchilik tanlash (`Oson 30:00`, `O'rta 20:00`, `Qiyin 10:00`) (`src/main.js`)
+- [x] `#feedback-panel` da so'nggi 5 ta harakat tarixi (`eventLog` ro'yxati)
+- [x] Batafsil va AI agent prompti: `team/jahongir.md`
+
+---
+
+## Stage 12 — 3D Integratsion Playtest (Roadmap Stage 7 regressiya)
+
+### Sarvar — 3D Boshqaruv va Grafika Playtest (`feature/3d-controls-qa`) ✅ TAYYOR
+- [x] WASD, sprint (`Shift`), crouch (`C`), fonar (`F`), zoom (`Z`) va restartni tekshirish
+- [x] Soyalar, oyna o'lchami o'zgarishi va restartdan keyingi 3D holatni tekshirish; topilgan muammolarni tuzatish (`src/world/scene.js`)
+- [x] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Sarvar — To'liq o'yin oqimini regressiya qilish (`feature/3d-end-to-end-qa`)
+- [ ] Boshlashdan g'alaba va mag'lubiyatgacha bo'lgan oqimlarni `docs/TEST_PLAN.md` bo'yicha tekshirish
+- [x] Item, jumboq, xona almashish va restart muammolarini qayd etish
+- [x] Teamlead Sarvar topgan uchta nuqsonni tuzatdi (HTML ID, eshik restarti, rad etilgan xona obyekti)
+- [ ] Batafsil va AI agent prompti: `team/sarvar.md`
+
+### Anisaxon — Xona Atmosferasi va Eshik Playtest (`feature/3d-atmosphere-qa`)
+- [x] Reception/Security Room chiroq animatsiyalarini va restartdan keyin holatini tekshirish
+- [x] Ochish sharti bajarilgan uchta yo'lak eshigini raycast, collider va animatsiya bilan tekshirish; topilgan muammolarni tuzatish (`src/world/rooms3d.js`, `src/world/interactions.js`)
+- [x] Batafsil va AI agent prompti: `team/anisaxon.md`
+
+### Jahongir — Difficulty va Event Log regressiya testi (`feature/difficulty-log-qa`)
+- [ ] Oson/O'rta/Qiyin tanlovlarida taymer mos ravishda 30/20/10 daqiqadan boshlanishini tekshirish
+- [ ] Logda so'nggi 5 xabar ko'rinishini, tanlov restartda saqlanishini va log restartda tozalanishini tekshirish
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
+
+---
+
+## Stage 13 — Containment Monster Chase (rejalashtirilgan optional extension)
+
+### Sarvar — Monster chase (`feature/monster-chase`)
+
+**Boshlash sharti:** Sarvar Stage 12 E2E browser QA va Jahongirning Difficulty/Event Log regressioni qabul qilingandan keyin.
+
+- [ ] `src/world/monster3d.js`: Three.js primitive geometry bilan maxluq yaratish, oddiy chase update (`deltaSeconds`) va `resetMonster()`.
+- [ ] Mavjud colliders yordamida devor va yopiq eshiklarda to'xtash; yo'l topish uchun pathfinding qo'shmaslik.
+- [ ] `src/main.js`/`src/world/scene.js`: update callback'ga frame vaqtini uzatish; tekkanda `takeDamage(20)` ni 4 soniyalik cooldown bilan chaqirish.
+- [ ] Puzzle ochiq bo'lganda yoki o'yin `won`/`lost` holatida quvishni to'xtatish; restartda maxluqni startga qaytarish.
+- [ ] 6 m ichida rangga bog'liq bo'lmagan, o'qiladigan ogohlantirish ko'rsatish.
+- [ ] `docs/TEST_PLAN.md` dagi monster chase tekshiruvlarini bajarish va `npm run build` ni tekshirish.
+- [ ] Batafsil AI agent prompti: `team/sarvar.md`

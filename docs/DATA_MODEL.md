@@ -111,3 +111,7 @@ Changing a display name should not break game logic. Changing an ID requires upd
 - Inventory may contain only valid item IDs.
 - A room cannot be entered if its requirement is not met.
 - A completed puzzle must not become incomplete unless the game is restarted.
+
+## 7. Planned monster extension
+
+The monster's 3D position and damage cooldown are world behavior state owned by `src/world/monster3d.js`. The module reports contact to `src/main.js`; only the existing `takeDamage()` function changes `gameState.player.health`. Monster state resets through `resetMonster()` when the game restarts. No monster data is saved between runs.

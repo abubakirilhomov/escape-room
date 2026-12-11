@@ -1,57 +1,83 @@
-# 💻 Sarvar — 3D Kamera Zoom (`Z`) va Realistik Soyalar
+# 💻 Sarvar — Stage 12: to'liq o'yin oqimini regressiya qilish
 
-> Sening Crouch (`C`) va `resetPlayerPosition()` ishing `main` ga qo'shildi! 👏 Endi **Stage 11** doirasida 3D grafikani yanada sifatli qilamiz (`src/world/scene.js`):
-> 1. **`Z` tugmasi bilan Kamera Zoom:** Uzoqdagi jurnal, monitor yoki eshik yozuvini yaqindan ko'rish uchun `Z` ni bosganda kamera silliq yaqinlashadi (`fov: 75` → `42`).
-> 2. **Realistik 3D Soyalar (`shadowMap`):** Stol, terminal va devorlardan yerga tushadigan soyalarni yoqamiz!
+> `feature/3d-controls-qa` qabul qilindi va `main` ga qo'shildi. Endi MVP yo'llarini boshidan oxirigacha `docs/TEST_PLAN.md` asosida tekshir.
 
-## 📋 Vazifa
+## Vazifa
 
-**Branch:** `feature/3d-zoom-shadows`
+**Branch:** `feature/3d-end-to-end-qa`
 
-> ⚠️ **Muhim:** Faqat `src/world/scene.js` va `tasks.md` ni o'zgartir!
+`docs/TEST_PLAN.md` dagi manual testlarni bajar. Natijalarni test planidagi tegishli checkboxlarda qayd et. Avvalgi bosqichlar bilan bog'liq kodni o'zgartirishdan oldin teamlead bilan kelish.
 
-Avval yangi branchga o't:
+Branchni yarat:
 ```bash
 git fetch origin
-git checkout feature/3d-zoom-shadows
+git checkout main
+git pull origin main
+git checkout -b feature/3d-end-to-end-qa
 ```
 
----
-
-## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
+## AI agent prompti
 
 ```text
-AGENTS.md va team/sarvar.md ni o'qi.
-Biz feature/3d-zoom-shadows branchida ishlayapmiz.
-Faqat src/world/scene.js va tasks.md ni o'zgartir.
+AGENTS.md, docs/ROADMAP.md, docs/TEST_PLAN.md va team/sarvar.md ni o'qi.
+feature/3d-end-to-end-qa branchida Roadmap Stage 7 regressiya playtestini bajar.
 
-Vazifa (src/world/scene.js da):
-1. SCENE_CONFIG ga defaultFov: 75 va zoomFov: 42 qo'sh.
-2. let isZooming = false; qo'sh:
-   - handleKeyChange() da "KeyZ" bosilganda (va !event.repeat && isPressed) isZooming = !isZooming; (yoki ushlab turganda: isZooming = isPressed).
-   - updateCameraZoom(deltaSeconds) funksiyasini yarat:
-     - targetFov = isZooming ? SCENE_CONFIG.zoomFov : SCENE_CONFIG.defaultFov;
-     - camera.fov ni silliq (camera.fov += (targetFov - camera.fov) * Math.min(1, deltaSeconds * 10)) o'zgartirsin va camera.updateProjectionMatrix() chaqirsin!
-   - animate() ichida updateCameraZoom(deltaSeconds) ni chaqir.
-   - resetPlayerPosition() ichida isZooming = false; va camera.fov = SCENE_CONFIG.defaultFov; camera.updateProjectionMatrix(); qil.
-3. Soyalar (ShadowMap):
-   - renderer.shadowMap.enabled = true;
-   - renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-   - flashlight.castShadow = true;
-   - scene yaratilgandan keyin sahnadagi Mesh larni traverse qilib receiveShadow = true (va pol/shift bo'lmagan stol/buyumlarga castShadow = true) berib chiq.
-4. tasks.md da Sarvarning feature/3d-zoom-shadows checkboxlarini [x] qil.
-5. npm run build bilan tekshir va feature/3d-zoom-shadows branchiga commit & push qil (main ga tegma!).
+`docs/TEST_PLAN.md` dagi startup, inventory, navigation, puzzles, timer/endings,
+accessibility va regression bo'limlarini brauzerda tekshir. Faqat o'zing kuzatgan
+natijalarni belgila. Aniq nuqson topilsa, uni teamleadga yozib, kodni o'zgartirish
+uchun ko'rsatma ol; mustaqil ravishda boshqa feature egalarining fayllarini
+o'zgartirma. `npm run build` ni bajar, keyin test natijalarini commit va push qil.
+`main` ga tegma.
 ```
+
+## Yakunlash
+
+1. `npm run dev` da test planidagi oqimlarni brauzerda ketma-ket sinab ko'r.
+2. `npm run build` xatosiz tugasin.
+3. Faqat o'tkazilgan testlarni checkbox bilan belgila; topilgan xatolarni alohida yoz.
+4. Natijalarni `feature/3d-end-to-end-qa` branchiga commit va push qil.
+5. `main` branchiga merge qilma.
 
 ---
 
-## 🧪 Tekshirish
-1. `npm run dev` da `Z` tugmasini bosganda kamera silliq yaqinlashadi (`Zoom`), yana bosganda (yoki qo'yib yuborganda) asl holiga qaytadi.
-2. Fonar (`F`) yoqilganda stol va obyektlar soyasi polga tushadi.
-3. `npm run build` xatosiz o'tsin.
-4. Commit va push:
-   ```bash
-   git add src/world/scene.js tasks.md
-   git commit -m "feat(3d): Z tugmasi bilan kamera zoom va 3D soyalar qo'shildi"
-   git push origin feature/3d-zoom-shadows
-   ```
+## Keyingi vazifa — Stage 13 Monster Chase
+
+**Boshlash sharti:** Stage 12 E2E browser QA va Difficulty/Event Log regression testlari ikkalasi ham teamlead tomonidan qabul qilingach.
+
+**Branch:** `feature/monster-chase`
+
+### Reja
+
+Laboratoriyada player ortidan quvadigan bitta maxluq qo'sh. Kodni yangi `src/world/monster3d.js` modulida sodda funksiyalar va Three.js primitive geometry bilan yoz. Pathfinding эсвэл boshqa tashqi library qo'shma.
+
+- Maxluq Reception'da player boshlang'ich nuqtasidan bir necha metr orqada paydo bo'lsin.
+- `deltaSeconds` bilan player pozitsiyasiga qarab harakatlansin; mavjud wall/door colliderlari uni to'xtatsin. Ochiq eshikdan o'tsin.
+- Tezligi `3.4 m/s` bo'lsin, shuning uchun player yugurib qochishi mumkin; bir xonada qotib qolmasligi uchun X/Z bo'yicha sodda siljish tekshiruvini qo'lla.
+- `1 m` ichiga kelganda `takeDamage(20)` orqali zarar bersin; keyingi zarardan oldin `4` sekund kutish kerak.
+- `6 m` ichida rangga bog'liq bo'lmagan matnli ogohlantirish ko'rsat.
+- Puzzle ochiqda va o'yin tugagandan keyin quvish to'xtasin. Restart maxluqni va zarar cooldown'ini tiklasin.
+
+### O'zgartiradigan fayllar
+
+- `src/world/monster3d.js`
+- `src/world/scene.js` — frame delta vaqtini update callback'ga uzatish
+- `src/main.js` — maxluqni yaratish, o'yin logikasiga ulash va restart qilish
+- `index.html` — matnli yaqinlik ogohlantirishi
+- `docs/TEST_PLAN.md` — monster checklist natijalari
+- `tasks.md`
+
+### AI agent prompti
+
+```text
+AGENTS.md, docs/ROADMAP.md, docs/GAME_DESIGN.md, docs/DATA_MODEL.md,
+docs/ARCHITECTURE.md, docs/TEST_PLAN.md va team/sarvar.md ni o'qi.
+
+Stage 13 / feature/monster-chase vazifasi faqat Stage 12 E2E va Difficulty/Event Log
+QA testlari qabul qilingandan keyin boshlanadi. Rejadagi monster chase'ni kichik bo'laklarda
+amalga oshir: oddiy funksiya, vector harakati va mavjud colliderlar; pathfinding,
+class, yangi dependency yoki qurol/combat tizimi qo'shma. O'yinchi health'ini
+bevosita o'zgartirma — faqat main.js dagi takeDamage(20) ni chaqir. G'alaba,
+mag'lubiyat, puzzle oynasi va restart qoidalarini saqla. Manual browser test va
+npm run build qil; task checkboxlari va test natijalarini yangila. Feature
+branchga commit/push qil; main'ga tegma.
+```

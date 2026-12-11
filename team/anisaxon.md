@@ -1,52 +1,49 @@
-# 🌸 Anisaxon — 3D Avariya Chiroqlari va Eshik Ochilish Animatsiyasi
+# 🌸 Anisaxon — Stage 12: xona atmosferasi va eshik playtesti
 
-> Sening 4 ta 3D laboratoriya xonang `main` ga qo'shildi! 👏 Endi laboratoriyani yanada tirik va qo'rqinchli/sirli qilamiz:
-> 1. **Miltillovchi avariya chiroqlari** (Security Room da qizil alarm chirog'i, Reception da cyan chiroq pulsatsiyasi).
-> 2. **Silliq eshik ochilish animatsiyasi** (`open3DDoor(doorMesh)` — eshik birdan g'oyib bo'lmasdan tepaga silliq ko'tarilib ochiladi!).
+> Stage 12 atmosfera/eshik vazifasi `main`ga qabul qilindi. Hozircha yangi vazifa tayinlanmagan.
 
-## 📋 Vazifa
+> `feature/3d-atmosphere` qabul qilindi va `main` ga birlashtirildi. Endi Roadmap Stage 7 doirasida chiroqlar va eshiklarning to'liq ishlashini regressiya qilib tekshir.
 
-**Branch:** `feature/3d-atmosphere`
+## Vazifa
 
-> ⚠️ **Muhim:** Faqat `src/world/rooms3d.js` va `tasks.md` ni o'zgartir!
+**Branch:** `feature/3d-atmosphere-qa`
 
-Avval yangi branchga o't:
+Faqat `src/world/rooms3d.js`, `src/world/interactions.js` va `tasks.md` ni o'zgartir.
+
+Branchni yarat:
 ```bash
 git fetch origin
-git checkout feature/3d-atmosphere
+git checkout main
+git pull origin main
+git checkout -b feature/3d-atmosphere-qa
 ```
 
----
+Tekshir:
+- Reception cyan chirog'i va Security Room qizil chirog'i o'yin davomida pulsatsiya qilsin.
+- `E` bilan uchta yo'lak eshigi muvaffaqiyatli ochilganda eshik yuqoriga ko'tarilsin.
+- Eshik ochilgach collider tozalansin va o'yinchi undan o'ta olsin.
+- Qulflangan eshik muvaffaqiyatsiz bo'lsa animatsiya boshlanmasin.
+- Restart va yangi o'yin chiroq animatsiyasini yoki eshik holatini buzmasin.
+- Muammo topsang, faqat ko'rsatilgan fayllarda tuzat.
 
-## 🤖 AI Agent uchun tayyor instruksiya (Prompt)
+## AI agent prompti
 
 ```text
-AGENTS.md va team/anisaxon.md ni o'qi.
-Biz feature/3d-atmosphere branchida ishlayapmiz.
-Faqat src/world/rooms3d.js va tasks.md ni o'zgartir.
+AGENTS.md, docs/ROADMAP.md, docs/TEST_PLAN.md va team/anisaxon.md ni o'qi.
+feature/3d-atmosphere-qa branchida Stage 12 / Roadmap Stage 7 playtestini bajar.
+Faqat src/world/rooms3d.js, src/world/interactions.js va tasks.md ni o'zgartir.
 
-Vazifa (src/world/rooms3d.js da):
-1. Xonalardagi shift chiroqlariga animatsiya qo'sh:
-   - Export qilinadigan updateRoomsAtmosphere(timeSeconds) funksiyasini yarat:
-     - Security Room qizil chirog'i intensivligini Math.sin(timeSeconds * 5) bilan miltillat (masalan 1.2 dan 3.2 gacha).
-     - Reception cyan chirog'ini yengil pulsatsiya qildir.
-2. Export qilinadigan open3DDoor(doorMesh) funksiyasini yarat:
-   - Agar doorMesh.userData.isOpen === true bo'lsa to'xtasin.
-   - doorMesh.userData.isOpen = true;
-   - Agar doorMesh.userData.collider bo'lsa, uni chetga (bo'sh Box3 ga) surib qo'ysin (o'yinchi o'ta olishi uchun).
-   - requestAnimationFrame yordamida doorMesh.position.y ni hozirgi holatidan +2.8 metr tepaga silliq ko'tarsin (har kadrda +0.08, yetganda to'xtasin).
-3. tasks.md da Anisaxonning feature/3d-atmosphere checkboxlarini [x] qil.
-4. npm run build bilan tekshir va feature/3d-atmosphere branchiga commit & push qil (main ga tegma!).
+Reception/Security Room chiroqlarini, uchta yo'lak eshigining E interactionini,
+collider va animatsiyani, qulflangan eshik holatini va restartni tekshir.
+Topilgan xatolarni tuzat, task checkboxlarini yangila. npm run build bajar.
+So'ng branchga commit va push qil; main ga tegma.
 ```
 
----
+## Yakunlash
 
-## 🧪 Tekshirish
-1. `npm run dev` da `npm run build` xatosiz o'tsin.
-2. `src/world/rooms3d.js` da `updateRoomsAtmosphere` va `open3DDoor` eksport qilingan bo'lsin.
-3. Commit va push:
-   ```bash
-   git add src/world/rooms3d.js tasks.md
-   git commit -m "feat(3d): avariya chiroq animatsiyasi va silliq eshik ochilishi qo'shildi"
-   git push origin feature/3d-atmosphere
-   ```
+1. `npm run dev` da barcha eshiklar va chiroqlarni brauzerda tekshir.
+2. `npm run build` xatosiz tugasin.
+3. O'zgartirishlarni kichik commitlar bilan `feature/3d-atmosphere-qa` branchiga push qil.
+4. `main` branchiga merge qilma.
+
+---
