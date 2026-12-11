@@ -16,6 +16,10 @@ export function updatePropsAnimation(timeSeconds) {
   }
 
   if (animatedSpark) {
+    if (animatedSpark.userData.disabled === true) {
+      animatedSpark.visible = false;
+      return;
+    }
     const pulse = 0.8 + Math.sin(timeSeconds * 8) * 0.45;
     animatedSpark.visible = pulse > 0.35;
     animatedSpark.scale.setScalar(Math.max(0.65, pulse));
@@ -258,6 +262,39 @@ export function buildLaboratoryProps(scene) {
     return terminalFallback;
   }
 
+  function createServerRack(x, z) {
+    const rackMaterial = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      metalness: 0.65,
+      roughness: 0.45
+    });
+    const rack = createMesh(
+      new THREE.BoxGeometry(1.0, 2.4, 0.8),
+      rackMaterial,
+      { x: x, y: 1.2, z: z },
+      {}
+    );
+
+    for (let row = 0; row < 4; row += 1) {
+      for (let column = 0; column < 3; column += 1) {
+        const ledColor = (row + column) % 2 === 0 ? 0x22d3ee : 0x4ade80;
+        createMesh(
+          new THREE.BoxGeometry(0.08, 0.08, 0.025),
+          new THREE.MeshStandardMaterial({
+            color: ledColor,
+            emissive: ledColor,
+            emissiveIntensity: 1.8
+          }),
+          { x: x - 0.25 + column * 0.25, y: 0.48 + row * 0.48, z: z + 0.4125 },
+          {}
+        );
+      }
+    }
+
+    addColliderForBox(x, 1.2, z, 1.0, 2.4, 0.8);
+    return rack;
+  }
+
   // ===== RECEPTION (z: 0..10) =====
   const receptionDesk = createDesk(2.5, 5);
   loadOptionalModel("/models/desk.glb", receptionDesk, { x: 2.5, y: 0, z: 5 }, { x: 1, y: 1, z: 1 }, null);
@@ -362,6 +399,9 @@ export function buildLaboratoryProps(scene) {
     label: "🔐 Xavfsizlik kodini kiritish"
   });
   loadOptionalModel("/models/terminal.glb", securityTerminal, { x: 3.5, y: 0, z: -15 }, { x: 1, y: 1, z: 1 }, { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" });
+
+  createServerRack(-3.8, -12.5);
+  createServerRack(-3.8, -17.5);
 
   return { interactableMeshes, colliders, hazardZones };
 }

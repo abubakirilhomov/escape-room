@@ -35,6 +35,7 @@ let listenersAttached = false;
 let highlightedMesh = null;
 let originalEmissiveIntensity = 0;
 let originalEmissiveHex = null;
+let activeHitDistance = null;
 
 function isObjectVisible(object) {
   let current = object;
@@ -79,10 +80,14 @@ function findTargetObject() {
     if (!isObjectVisible(hitObject)) {
       continue;
     }
-    // Birinchi ko'rinib turgan sirt devor yoki oddiy mebel bo'lsa, orqasidagi obyektga o'tmaymiz
-    return findInteractableAncestor(hitObject, worldScene);
+    const interactable = findInteractableAncestor(hitObject, worldScene);
+    if (interactable) {
+      activeHitDistance = intersections[i].distance;
+      return interactable;
+    }
   }
 
+  activeHitDistance = null;
   return null;
 }
 
@@ -94,7 +99,17 @@ function renderInteractionPrompt(targetObject) {
 
   if (targetObject) {
     const label = (targetObject.userData && targetObject.userData.label) || "Tekshirish";
-    promptElement.textContent = "[E] " + label;
+    let lockIcon = "";
+    if (targetObject.userData.actionType === "door") {
+      const canEnter = targetObject.userData.isOpen === true
+        || (typeof activeHandlers.canEnterRoom === "function"
+          && activeHandlers.canEnterRoom(targetObject.userData.targetRoomId));
+      lockIcon = canEnter ? "🔓 " : "🔒 ";
+    }
+    const distanceText = activeHitDistance === null
+      ? ""
+      : " (" + activeHitDistance.toFixed(1) + "m)";
+    promptElement.textContent = "[E] " + lockIcon + label + distanceText;
     promptElement.classList.remove("hidden");
   } else {
     promptElement.classList.add("hidden");
@@ -160,8 +175,23 @@ function hideObjectById(objectId, clickedObject) {
   activeInteractableMeshes.forEach(function (mesh) {
     if (mesh && mesh.userData && mesh.userData.objectId === objectId) {
       mesh.visible = false;
+      if (objectId === "broken_outlet") {
+        mesh.userData.disabled = true;
+      }
     }
   });
+}
+
+export function pulseCrosshair() {
+  const crosshair = document.querySelector("#crosshair");
+  if (!crosshair) {
+    return;
+  }
+
+  crosshair.classList.add("scale-150", "text-amber-300");
+  window.setTimeout(function () {
+    crosshair.classList.remove("scale-150", "text-amber-300");
+  }, 150);
 }
 
 function handleDoorInteraction(doorObject) {
@@ -182,7 +212,11 @@ function handleDoorInteraction(doorObject) {
 
   if (didMoveSucceed) {
     setHighlight(null);
-    doorObject.visible = false;
+    if (typeof activeHandlers.openDoor === "function") {
+      activeHandlers.openDoor(doorObject);
+    } else {
+      doorObject.visible = false;
+    }
     if (doorObject.userData.collider && typeof doorObject.userData.collider.makeEmpty === "function") {
       doorObject.userData.collider.makeEmpty();
     }
@@ -195,6 +229,8 @@ function triggerActiveInteraction() {
   if (!document.pointerLockElement || !activeObject) {
     return;
   }
+
+  pulseCrosshair();
 
   const userData = activeObject.userData || {};
 
@@ -281,6 +317,12 @@ export function reset3DInteractions() {
 
   seenObjects.forEach(function (obj) {
     obj.visible = true;
+    if (obj.userData) {
+      obj.userData.disabled = false;
+      if (obj.userData.actionType === "door" || obj.userData.actionType === "exit") {
+        obj.userData.isOpen = false;
+      }
+    }
     if (obj.userData && obj.userData.collider && obj.userData.originalCollider) {
       obj.userData.collider.copy(obj.userData.originalCollider);
     }

@@ -8,6 +8,8 @@ import { PointerLockControls } from "three/addons/controls/PointerLockControls.j
 const SCENE_CONFIG = {
   eyeHeight: 1.6,
   crouchHeight: 1.0,
+  defaultFov: 75,
+  zoomFov: 42,
   startX: 0,
   startZ: 5,
   walkSpeed: 4.5,
@@ -46,6 +48,7 @@ let isInitialized = false;
 let isSprinting = false;
 let isCrouching = false;
 let isFlashlightOn = true;
+let isZooming = false;
 let bobTimer = 0;
 let footstepCooldown = 0;
 
@@ -122,7 +125,19 @@ function handleKeyChange(eventCode, isPressed, isRepeat = false) {
     isSprinting = isPressed;
   } else if (eventCode === "KeyC" && isPressed && !isRepeat) {
     isCrouching = !isCrouching;
+  } else if (eventCode === "KeyZ" && isPressed && !isRepeat) {
+    isZooming = !isZooming;
   }
+}
+
+function updateCameraZoom(deltaSeconds) {
+  if (!camera) {
+    return;
+  }
+
+  const targetFov = isZooming ? SCENE_CONFIG.zoomFov : SCENE_CONFIG.defaultFov;
+  camera.fov += (targetFov - camera.fov) * Math.min(1, deltaSeconds * 10);
+  camera.updateProjectionMatrix();
 }
 
 // O'yinchining (x, z) nuqtasidagi hitbox devor colliderlariga urilishini tekshiradi
@@ -240,7 +255,10 @@ export function resetPlayerPosition() {
   if (camera) {
     camera.position.set(SCENE_CONFIG.startX, SCENE_CONFIG.eyeHeight, SCENE_CONFIG.startZ);
     camera.rotation.set(0, 0, 0);
+    camera.fov = SCENE_CONFIG.defaultFov;
+    camera.updateProjectionMatrix();
   }
+  isZooming = false;
   isCrouching = false;
   bobTimer = 0;
   resetMovementState();
@@ -283,6 +301,7 @@ export function init3DScene(options = {}) {
   );
   flashlight.position.set(0, 0, 0);
   flashlight.target.position.set(0, 0, -1);
+  flashlight.castShadow = true;
   flashlight.visible = isFlashlightOn;
   camera.add(flashlight);
   camera.add(flashlight.target);
@@ -327,6 +346,17 @@ export function init3DScene(options = {}) {
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  scene.traverse(function (object) {
+    if (object.isMesh) {
+      object.receiveShadow = true;
+      if (object.geometry && object.geometry.type !== "PlaneGeometry") {
+        object.castShadow = true;
+      }
+    }
+  });
 
   const ambientLight = new THREE.AmbientLight(0x99d5ff, 0.7);
   scene.add(ambientLight);
@@ -358,6 +388,7 @@ export function init3DScene(options = {}) {
     requestAnimationFrame(animate);
     const delta = Math.min(clock.getDelta(), SCENE_CONFIG.maxDeltaSeconds);
     updatePlayerMovement(delta);
+    updateCameraZoom(delta);
     if (typeof options.onUpdate === "function") {
       options.onUpdate();
     }

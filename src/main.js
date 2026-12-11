@@ -1,6 +1,6 @@
 import "./style.css";
 import { init3DScene, resetPlayerPosition } from "./world/scene.js";
-import { buildLaboratoryRooms } from "./world/rooms3d.js";
+import { buildLaboratoryRooms, open3DDoor, updateRoomsAtmosphere } from "./world/rooms3d.js";
 import { buildLaboratoryProps, updatePropsAnimation } from "./world/props3d.js";
 import { init3DInteractions, hide3DObjectById, reset3DInteractions } from "./world/interactions.js";
 
@@ -1120,7 +1120,9 @@ function startGame() {
         inspectObject: inspectObject,
         moveToRoom: moveToRoom,
         activateExit: activateExit,
-        openPuzzle: renderPuzzle
+        openPuzzle: renderPuzzle,
+        openDoor: open3DDoor,
+        canEnterRoom: canEnterRoom
       });
       if (ctx.setColliders) {
         ctx.setColliders([
@@ -1128,8 +1130,17 @@ function startGame() {
           ...propColliders
         ]);
       }
+      ctx.scene.traverse(function (object) {
+        if (object.isMesh) {
+          object.receiveShadow = true;
+          if (object.geometry && object.geometry.type !== "PlaneGeometry") {
+            object.castShadow = true;
+          }
+        }
+      });
     },
     onUpdate: function () {
+      updateRoomsAtmosphere(performance.now() / 1000);
       updatePropsAnimation(performance.now() / 1000);
       if (typeof updateInteractions === "function") {
         updateInteractions();

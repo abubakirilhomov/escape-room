@@ -5,6 +5,8 @@ const ROOM_HEIGHT = 4;
 const WALL_THICKNESS = 0.3;
 const DOOR_WIDTH = 2;
 const STANDARD_DOOR_HEIGHT = 3;
+const roomLightPanels = [];
+let emergencyExitPanel = null;
 
 const roomDefinitions = [
   {
@@ -150,6 +152,7 @@ function addRoomSurfaces(scene, room, materials, colliders) {
   pointLight.position.set(0, ROOM_HEIGHT - 0.35, centerZ);
   scene.add(pointLight);
   lightPanel.userData.roomId = room.id;
+  roomLightPanels.push({ roomId: room.id, mesh: lightPanel, pointLight: pointLight });
 }
 
 function addPartition(scene, z, materials, colliders, doorDefinition) {
@@ -401,5 +404,58 @@ export function buildLaboratoryRooms(scene) {
   );
   addExitWall(scene, partitionMaterials, colliders);
 
+  emergencyExitPanel = addBox(
+    scene,
+    new THREE.BoxGeometry(2.1, 0.42, 0.12),
+    new THREE.MeshStandardMaterial({
+      color: 0x4ade80,
+      emissive: 0x22c55e,
+      emissiveIntensity: 2.4,
+      metalness: 0.2,
+      roughness: 0.25
+    }),
+    { x: 0, y: 3.58, z: -27.72 },
+    null
+  );
+  emergencyExitPanel.userData.label = "EXIT";
+
   return colliders;
+}
+
+export function updateRoomsAtmosphere(timeSeconds) {
+  roomLightPanels.forEach(function (entry) {
+    if (entry.roomId === "security_room") {
+      const intensity = 1.2 + (Math.sin(timeSeconds * 5) + 1) * 1;
+      entry.mesh.material.emissiveIntensity = intensity;
+      entry.pointLight.intensity = 2.5 + intensity;
+    } else if (entry.roomId === "reception") {
+      entry.mesh.material.emissiveIntensity = 1.8 + Math.sin(timeSeconds * 2) * 0.25;
+    }
+  });
+
+  if (emergencyExitPanel) {
+    emergencyExitPanel.material.emissiveIntensity = 2.2 + Math.sin(timeSeconds * 3) * 0.35;
+  }
+}
+
+export function open3DDoor(doorMesh) {
+  if (!doorMesh || doorMesh.userData.isOpen === true) {
+    return;
+  }
+
+  doorMesh.userData.isOpen = true;
+  if (doorMesh.userData.collider && typeof doorMesh.userData.collider.makeEmpty === "function") {
+    doorMesh.userData.collider.makeEmpty();
+  }
+
+  function raiseDoor() {
+    if (doorMesh.position.y >= 2.8) {
+      doorMesh.position.y = 2.8;
+      return;
+    }
+    doorMesh.position.y += 0.08;
+    requestAnimationFrame(raiseDoor);
+  }
+
+  requestAnimationFrame(raiseDoor);
 }
