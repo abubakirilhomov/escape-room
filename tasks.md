@@ -286,8 +286,12 @@
 - [x] Batafsil va AI agent prompti: `team/anisaxon.md`
 
 ### Jahongir — Difficulty va Event Log regressiya testi (`feature/difficulty-log-qa`)
-- [ ] Oson/O'rta/Qiyin tanlovlarida taymer mos ravishda 30/20/10 daqiqadan boshlanishini tekshirish
-- [ ] Logda so'nggi 5 xabar ko'rinishini, tanlov restartda saqlanishini va log restartda tozalanishini tekshirish
+- [x] Oson/O'rta/Qiyin tanlovlarida taymer mos ravishda 30/20/10 daqiqadan boshlanishini tekshirish
+- [x] Logda so'nggi 5 xabar ko'rinishini tekshirish
+- [ ] Tanlov restartda saqlanishini va log restartda tozalanishini tekshirish
+- [x] G'alaba/mag'lubiyatdan keyin log va taymer o'zgarishi to'xtashini tekshirish
+- **QA natijasi (2026-12-11):** Brauzerda `30:00`, `20:00`, `10:00`, oxirgi 5 ta log xabari hamda victory/defeat'dan keyin holatning o'zgarmasligi tasdiqlandi; `npm run build` muvaffaqiyatli, console xatolari yo'q.
+- **Topilgan muammo:** Restart tanlangan darajani saqlaydi (`easy`), ammo eski log yozuvi DOM'da qoladi (`1` ta o'rniga `0` ta bo'lishi kerak). Kod tuzatishi teamlead bilan kelishilishi kerak.
 - [ ] Batafsil va AI agent prompti: `team/jahongir.md`
 
 ---
