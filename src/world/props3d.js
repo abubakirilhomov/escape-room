@@ -8,6 +8,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 let animatedCard = null;
 let animatedSpark = null;
+let animatedSparkSource = null;
+let animatedExitSign = null;
+const animatedServerLeds = [];
 
 export function updatePropsAnimation(timeSeconds) {
   if (animatedCard) {
@@ -15,12 +18,30 @@ export function updatePropsAnimation(timeSeconds) {
     animatedCard.position.y = 1.21 + Math.sin(timeSeconds * 2) * 0.03;
   }
 
-  if (animatedSpark && !animatedSpark.userData.disabled) {
-    const pulse = 0.8 + Math.sin(timeSeconds * 8) * 0.45;
-    animatedSpark.visible = pulse > 0.35;
-    animatedSpark.scale.setScalar(Math.max(0.65, pulse));
-  } else if (animatedSpark && animatedSpark.userData.disabled) {
-    animatedSpark.visible = false;
+  if (animatedSpark) {
+    const sparkShouldBeHidden =
+      animatedSpark.userData.disabled === true ||
+      (animatedSparkSource && animatedSparkSource.visible === false);
+
+    if (sparkShouldBeHidden) {
+      animatedSpark.visible = false;
+      animatedSpark.userData.disabled = true;
+    } else {
+      const pulse = 0.8 + Math.sin(timeSeconds * 8) * 0.45;
+      animatedSpark.visible = pulse > 0.35;
+      animatedSpark.scale.setScalar(Math.max(0.65, pulse));
+    }
+  }
+
+  for (let index = 0; index < animatedServerLeds.length; index += 1) {
+    const led = animatedServerLeds[index];
+    const pulse = 1.3 + Math.sin(timeSeconds * 3 + index * 0.7) * 0.8;
+    led.material.emissiveIntensity = Math.max(0.6, pulse);
+  }
+
+  if (animatedExitSign) {
+    animatedExitSign.material.emissiveIntensity =
+      2.0 + Math.sin(timeSeconds * 2.5) * 0.65;
   }
 }
 
@@ -141,6 +162,7 @@ export function buildLaboratoryProps(scene) {
       led.position.set(0.52, 0.55 + row * 0.42, 0.2);
       led.userData = rackUserData;
       rack.add(led);
+      animatedServerLeds.push(led); // Animated LED qo'shildi
     }
 
     rack.position.set(x, 0, z);
@@ -184,7 +206,7 @@ export function buildLaboratoryProps(scene) {
   function createBrokenOutlet(x, y, z) {
     const userData = { objectId: "broken_outlet", label: "🔌 Buzilgan rozetka" };
     // Oq plastik korpus
-    createMesh(
+    animatedSparkSource = createMesh(
       new THREE.BoxGeometry(0.08, 0.36, 0.36),
       new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }),
       { x, y, z },
@@ -412,7 +434,7 @@ export function buildLaboratoryProps(scene) {
   });
   loadOptionalModel("/models/terminal.glb", securityTerminal, { x: 3.5, y: 0, z: -15 }, { x: 1, y: 1, z: 1 }, { actionType: "puzzle", label: "🔐 Xavfsizlik kodini kiritish" });
 
-  createMesh(
+  animatedExitSign = createMesh(
     new THREE.BoxGeometry(2.2, 0.55, 0.12),
     new THREE.MeshStandardMaterial({
       color: 0x22c55e,
