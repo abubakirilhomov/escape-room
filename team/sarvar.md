@@ -81,15 +81,3 @@ mag'lubiyat, puzzle oynasi va restart qoidalarini saqla. Manual browser test va
 npm run build qil; task checkboxlari va test natijalarini yangila. Feature
 branchga commit/push qil; main'ga tegma.
 ```
-
-## Stage 12 ning navbatdagi qismi — Difficulty va Event Log QA
-
-Sarvar avval yuqoridagi E2E qo'lda browser testlarini tugatadi. Shundan so'ng Jahongirning hali boshlanmagan regression vazifasi Sarvarga o'tadi.
-
-**Branch:** `feature/difficulty-log-qa` (`main`dan yaratiladi)
-
-- Oson/O'rta/Qiyin taymerlari 30/20/10 daqiqadan boshlanishini tekshir.
-- Event log oxirgi 5 xabar bilan cheklanishini, restartda tanlangan qiyinlik saqlanib log tozalanishini tekshir.
-- Game won/lost bo'lgandan keyin timer va log to'xtashini tekshir.
-- Faqat kuzatilgan natijalarni `tasks.md` va `docs/TEST_PLAN.md` da qayd et; build va browser QA qil.
-- Feature branchга push қил; `main`га merge қилма.

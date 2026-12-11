@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 🥇 **1** | **Sarvar** | 8 ta (`header-status`, `3d-engine`, `3d-camera-fx`, `3d-flashlight`, `3d-footsteps`, `3d-crouch-restart`, `3d-zoom-shadows`, `3d-controls-qa`) | **90** | `feature/3d-end-to-end-qa` |
 | 🥈 **2** | **Jahongir** | 8 ta (`feedback-ending`, `game-state`, `game-logic`, `sequence-puzzle`, `3d-hud-minigame`, `3d-minimap-timer`, `3d-sound-and-hint`, `difficulty-and-log`) | **84** | transferred this sprint task |
-| 🥉 **3** | **Anisaxon** | 7 ta (`start-screen`, `start-logic`, `room-navigation`, `interactive-rooms`, `3d-rooms`, `3d-atmosphere`, `3d-atmosphere-qa`) | **72** | `feature/3d-inspect-ui-anisaxon` |
+| 🥉 **3** | **Anisaxon** | 7 ta (`start-screen`, `start-logic`, `room-navigation`, `interactive-rooms`, `3d-rooms`, `3d-atmosphere`, `3d-atmosphere-qa`) | **72** | No active sprint task |
 | **4** | **Ibrohim** | 5 ta (`room-panel`, `puzzles`, `polish-playtest`, `3d-interactions`, `3d-highlight`) | **54** | transferred this sprint task |
 | **5** | **Abdurahmon** | 3 ta (`inventory-panel`, `3d-props`, `3d-gltf-models`) | **30** | `feature/3d-lab-details` |
 

@@ -1,7 +1,5 @@
 # 🥋 Jahongir — Stage 12: Difficulty va Event Log regressiya testi
 
-> Ushbu sprintdagi Difficulty/Event Log regression vazifasi Sarvarga qayta taqsimlandi. Yangi vazifa berilmaguncha `feature/difficulty-log-qa` branchini yaratma.
-
 > `feature/difficulty-and-log` `main` ga birlashtirildi. Endi yangi tanlovlar va logni brauzerda tekshir.
 
 ## Vazifa
