@@ -221,7 +221,7 @@ function handleDoorInteraction(doorObject) {
 }
 
 function triggerActiveInteraction() {
-  if (!document.pointerLockElement || !activeObject) {
+  if (!activeObject) {
     return;
   }
 
@@ -279,9 +279,6 @@ function attachInteractionListeners() {
 
   window.addEventListener("keydown", function (event) {
     if (event.code === "KeyE" && !event.repeat) {
-      if (document.pointerLockElement && activeObject) {
-        pulseCrosshair();
-      }
       triggerActiveInteraction();
     }
   });
