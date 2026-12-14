@@ -984,17 +984,32 @@ function updatePointerLockHint() {
   hintElement.classList.toggle("hidden", !shouldShow);
 }
 
-// Maxluq yaqinlashganda rangga bog'liq bo'lmagan matnli ogohlantirishni ko'rsatadi
+// Maxluq yaqinlashganda rangga bog'liq bo'lmagan matnli va masofali ogohlantirishni ko'rsatadi
 function renderMonsterWarning(isVisible, distance) {
   const warningElement = document.querySelector("#monster-warning");
+  const warningText = document.querySelector("#monster-warning-text");
+  const warningBar = document.querySelector("#monster-warning-bar");
   if (!warningElement) {
     return;
   }
 
   const shouldShow = Boolean(isVisible) && gameState.status === "playing";
   warningElement.classList.toggle("hidden", !shouldShow);
+
   if (shouldShow && Number.isFinite(distance)) {
-    warningElement.textContent = "⚠️ XAVF: Maxluq " + distance.toFixed(1) + " m masofada! Yuguring!";
+    const isCritical = distance <= 2.5;
+    warningElement.classList.toggle("animate-pulse", isCritical);
+    if (warningText) {
+      warningText.textContent = isCritical
+        ? "🚨 JUDA YAQIN: Maxluq " + distance.toFixed(1) + " m masofada! Qoching!"
+        : "⚠️ XAVF: Maxluq " + distance.toFixed(1) + " m masofada! Yuguring!";
+    }
+    if (warningBar) {
+      const proximityPercent = Math.round(Math.max(15, Math.min(100, ((6 - distance) / 5) * 100)));
+      warningBar.style.width = proximityPercent + "%";
+    }
+  } else if (warningBar) {
+    warningBar.style.width = "0%";
   }
 }
 
@@ -1170,6 +1185,7 @@ function startGame() {
       updateInteractions = init3DInteractions(ctx.camera, interactableMeshes, {
         inspectObject: inspectObject,
         moveToRoom: moveToRoom,
+        canEnterRoom: canEnterRoom,
         activateExit: activateExit,
         openPuzzle: renderPuzzle
       });
