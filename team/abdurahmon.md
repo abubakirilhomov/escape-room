@@ -9,9 +9,9 @@
 
 **Branch:** `feature/3d-lab-details`
 
-**Joriy holat:** Vazifa commitlari `origin/feature/3d-lab-details` ga push qilingan (`e876e99`); branch `main`dan 6 commit ortda va 5 commit oldinda, hali merge qilinmagan. Teamlead topshirig'i bilan eng yangi `main`ni branchga normal `git pull origin main` orqali olib kir; force push yoki history rewrite qilma. `interactions.js` dagi spark-disable hookni faqat Ibrohimning Inspect UI fixi main'ga kirgandan keyin qo'sh.
+**Joriy holat:** Vazifa commitlari `origin/feature/3d-lab-details` ga push qilingan (`e876e99`); branch hali merge qilinmagan. Ibrohimning Inspect UI fixi `main`ga `7036740` bilan kirdi, shuning uchun `interactions.js` dagi spark-disable hookni endi o'z branchingda bajarishing mumkin. Teamlead topshirig'i bilan eng yangi `main`ni branchga normal `git pull origin main` orqali olib kir; force push yoki history rewrite qilma.
 
-> ⚠️ **Muhim:** `src/world/props3d.js` va `tasks.md` ni o'zgartir. Sparkni obyekt yashirilganda o'chirish uchun `src/world/interactions.js` dagi hookni faqat Ibrohim Inspect UI fixini `main`ga merge qilgandan keyin alohida commitda qoʻsh.
+> ⚠️ **Muhim:** `src/world/props3d.js` va `tasks.md` ni o'zgartir. Sparkni obyekt yashirilganda o'chirish uchun `src/world/interactions.js` dagi hookni alohida commitda qo'sh; Inspect UI fixi allaqachon `main`ga merge qilingan.
 
 Ishni faqat `feature/3d-lab-details` branchida olib bor. Teamlead branchni yangilashni so'radi:
 ```bash
